@@ -6,7 +6,15 @@ from datetime import datetime
 import pytest
 
 from app.agent.cost_tracker import call_cost, is_peak
-from app.agent.money import first_time_payments, onward, outcome, plan_freezes, trace_money
+from app.agent.money import (
+    describe_frozen,
+    first_time_payments,
+    frozen_payments,
+    onward,
+    outcome,
+    plan_freezes,
+    trace_money,
+)
 from app.agent.text import amounts_in, is_police_report, mask_for_bank, reply_problem
 from app.rules.engine import RuleStore, RuleViolation
 from app.rules.policy import compile_policy, freeze_routes
@@ -240,3 +248,17 @@ def test_cost_uses_cache_and_off_peak_prices():
     assert is_peak(peak) and not is_peak(holiday)
     assert call_cost(rates, 1_000_000, 0, 0, peak) == pytest.approx(0.3)
     assert call_cost(rates, 1_000_000, 1_000_000, 0, holiday) == pytest.approx(0.003)
+
+
+def test_a_frozen_payment_is_shown_with_who_sent_it():
+    rows = [
+        row("TX-4", "20:10", "IN", 28_000, "BC-900002"),
+        {**row("TX-3", "10:00", "IN", 16_000, "BC-900001", memo="salary"), "at": "2026-12-01T10:00:00+06:00"},
+    ]
+    found = frozen_payments(rows, 28_000)
+    assert [r["ref"] for r in found] == ["TX-4"]
+    payer = {"owner": "A Person", "type": "PERSONAL", "opened": "2019-01-01", "phone": "017"}
+    shown = describe_frozen({"freeze_id": "FZ-1", "amount": 28_000}, found[0], payer, rows)
+    assert shown["sent_by"] == {"account": "BC-900002", "owner": "A Person", "type": "PERSONAL", "opened": "2019-01-01"}
+    assert shown["earlier_payments_from_this_sender"]["times"] == 0
+    assert [r["ref"] for r in frozen_payments(rows, 10_000)] == ["TX-4"]

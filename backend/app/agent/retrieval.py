@@ -81,6 +81,7 @@ def view_for_ai(context: dict) -> dict:
         "accounts": accounts,
         "history": context.get("history", {}),
         "money_trail": context.get("money_trail", []),
+        "frozen_money": context.get("frozen_money", []),
         "reported_refs": context.get("reported_refs", []),
         "possible_refs": context.get("possible_refs", []),
         "attachments_text": context.get("attachments_text", []),

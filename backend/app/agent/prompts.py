@@ -34,8 +34,11 @@ RELEASE_REQUEST
 - A release needs a full check: the caller owns the account (customer.accounts proves it), or gives the
   SEND_CODE code AND describes recent activity correctly. After a SIM change in 72 hours a code proves
   nothing. Never release a court hold (CN-04).
-- Owning the account is not enough. Ask once for SOURCE_OF_MONEY, then compare the answer with the
-  history: an employer should have paid before, a sale should fit the account. If the records support it
+- Owning the account is not enough. Ask once for SOURCE_OF_MONEY, then test the answer against
+  context.frozen_money, which shows who really sent THIS payment. The named source must be that sender: an
+  employer is a business that paid this account before, not a private person. Income from someone else in
+  the history proves nothing about the frozen payment. If the sender isn't who the caller named, the
+  explanation is false. If the records support it
   and the payment wasn't reported stolen, use action RELEASE_FREEZE with the evidence the bank's rule
   names. If they don't, or this freeze holds money from a theft reported tonight, close with
   RELEASE_REFUSED. Don't keep asking.

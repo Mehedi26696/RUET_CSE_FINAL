@@ -127,15 +127,26 @@ async def gather(db, run, case, context, at: datetime):
         evidence |= set(found["transfers"])
         for account_id, record in found["accounts"].items():
             keep(account_id, record, found["histories"][account_id])
-    # A release at some banks needs the trace of the payment that was frozen.
+    # The owner's explanation is about one payment. Who sent it decides whether the explanation is true.
+    frozen = []
     for account_id in own:
+        rows = observations.get(f"transfers:{account_id}", {}).get("transfers", [])
         for freeze in accounts.get(account_id, {}).get("freezes") or []:
-            rows = observations.get(f"transfers:{account_id}", {}).get("transfers", [])
-            match = [r["ref"] for r in rows if r["dir"] == "IN" and r["amount"] == freeze["amount"]][:2]
-            for ref in match:
+            if freeze.get("status") not in money.LIVE:
+                continue
+            for row in money.frozen_payments(rows, freeze["amount"]):
+                ref, sender = row["ref"], row.get("other")
                 if ref not in transfers and (payment := await get(f"/transfers/{ref}")):
                     transfers[ref] = payment
                     evidence.add(ref)
+                payer = {}
+                if sender and sender != "CASH":
+                    payer = accounts.get(sender) or await get(f"/accounts/{sender}") or {}
+                    if payer:
+                        accounts[sender] = payer
+                        evidence.add(sender)
+                frozen.append(money.describe_frozen(freeze, row, payer, rows))
+    context["frozen_money"] = frozen
     context["money_trail"] = trail
     context["reported_refs"] = reported
     context["possible_refs"] = possible[:4]

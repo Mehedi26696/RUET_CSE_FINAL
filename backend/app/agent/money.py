@@ -117,6 +117,34 @@ def digest(rows: list[dict], since: str, limited=False) -> dict:
     }
 
 
+def frozen_payments(rows: list[dict], amount: int) -> list[dict]:
+    """The received payments that a freeze of this amount is most likely about, newest first."""
+    received = sorted((r for r in rows if r["dir"] == "IN"), key=lambda r: r["at"], reverse=True)
+    exact = [r for r in received if r["amount"] == amount]
+    return exact[:2] or [r for r in received if r["amount"] > amount][:1]
+
+
+def describe_frozen(freeze: dict, row: dict, payer: dict, rows: list[dict]) -> dict:
+    """The frozen payment next to its sender, and how often that sender had paid before."""
+    earlier = [
+        r for r in rows if r["dir"] == "IN" and r.get("other") == row.get("other") and r["at"] < row["at"]
+    ]
+    return {
+        "freeze_id": freeze["freeze_id"],
+        "frozen_amount": freeze["amount"],
+        "payment": {k: row.get(k) for k in ("ref", "at", "amount", "memo")},
+        "sent_by": {
+            "account": row.get("other") or f"unknown account at {row.get('other_bank')}",
+            **{k: payer.get(k) for k in ("owner", "type", "opened") if payer.get(k)},
+        },
+        "earlier_payments_from_this_sender": {
+            "times": len(earlier),
+            "total": sum(r["amount"] for r in earlier),
+            "memos": sorted({r["memo"] for r in earlier if r.get("memo")})[:3],
+        },
+    }
+
+
 def first_time_payments(rows: list[dict], since: str) -> list[str]:
     """Tonight's payments to someone this account never paid before: possibly more of the same theft."""
     known = {r.get("other") for r in rows if r["at"] < since and r.get("other") not in (None, "CASH")}
