@@ -13,7 +13,14 @@ from app.agent.identity import verified_identity_factors
 from app.agent.llm_router import router
 from app.agent.pdf_ocr import extract
 from app.agent.prompts import SYSTEM
-from app.agent.retrieval import relevant_corrections, relevant_documents
+from app.agent.retrieval import (
+    core_documents,
+    library,
+    relevant_corrections,
+    relevant_documents,
+    view_for_ai,
+)
+from app.agent.text import reply_problem
 from app.city_client.client import action_key, city, record_error
 from app.city_client.schemas import CloseCase, NewAction
 from app.db.models import Action, Case, CaseStep, Correction, Document, Freeze, Notice, Run, TransferGraph
@@ -26,7 +33,19 @@ class Plan(BaseModel):
     model_config = ConfigDict(extra="forbid")
     intent: Literal["FRAUD_REPORT", "RELEASE_REQUEST", "GENERAL_INQUIRY", "UNCERTAIN"]
     target_assessment: Literal["SUSPECT", "HONEST_SHOP", "NORMAL", "UNCERTAIN", "UNASSESSED"] = "UNASSESSED"
-    operation: Literal["account", "transfers", "transfer", "attachment", "action", "reply", "close", "wait"]
+    operation: Literal[
+        "freeze_trail",
+        "link",
+        "read_documents",
+        "account",
+        "transfers",
+        "transfer",
+        "attachment",
+        "action",
+        "reply",
+        "close",
+        "wait",
+    ]
     arguments: dict = Field(default_factory=dict)
     summary: str
     unsure: bool
@@ -107,20 +126,95 @@ async def submit_action(case_uuid, payload, operation):
             action = Action(run_uuid=run.id, case_uuid=case.id, idempotency_key=key, payload=payload)
             db.add(action)
             await db.commit()  # Durable outbox before any network side effect.
-        if action.city_action_id:
+        if action.city_action_id or action.status != "PENDING":
             return action.city_action_id
+        return await send_action(db, run, case, action)
+
+
+async def send_action(db, run, case, action):
+    """Send one saved action, and record what is known when the bank doesn't answer normally."""
+    try:
         result = await city.request(
             "POST",
             f"/v1/runs/{run.city_run_id}/cases/{case.city_case_id}/actions",
             run_uuid=run.id,
-            key=key,
-            body=payload,
+            key=action.idempotency_key,
+            body=action.payload,
         )
-        action.city_action_id = result["action_id"]
-        action.ready_at = datetime.fromisoformat(result["ready_at"])
-        action.status = "STARTED"
+    except httpx.HTTPStatusError as exc:
+        code = exc.response.status_code
+        try:
+            reason = exc.response.json().get("error", str(code))
+        except ValueError:
+            reason = str(code)
+        if code == 503:  # It did not happen. The watcher plans it again.
+            action.status, action.result = "DONE", {"status": "UNAVAILABLE", "reason": reason}
+        elif code == 504:  # It may have happened. LIST_REQUESTS tells.
+            action.status = "UNKNOWN"
+        elif 400 <= code < 500 and code != 429:
+            action.status, action.result = "DONE", {"status": "REJECTED", "reason": reason}
+        else:
+            raise
         await db.commit()
-        return action.city_action_id
+        if reason == "RUN_FINISHED":
+            raise
+        if action.status == "DONE" and code != 503:
+            raise RuleViolation(f"The city refused this request: {reason}") from exc
+        return None
+    action.city_action_id = result["action_id"]
+    action.ready_at = datetime.fromisoformat(result["ready_at"])
+    action.status = "STARTED"
+    await db.commit()
+    return action.city_action_id
+
+
+def parse_plan(content: str) -> Plan:
+    """Read the first JSON object. A model sometimes adds words, or a second object, after it."""
+    start = content.find("{")
+    try:
+        value, _ = json.JSONDecoder().raw_decode(content[start:] if start >= 0 else content)
+    except ValueError:
+        value = content
+    return Plan.model_validate(value)
+
+
+def next_step(context: dict, event: dict) -> str | None:
+    progress = context.get("progress")
+    if event["kind"] == "DEADLINE":
+        return "The run is ending. Close this case now, or reply if no case is needed."
+    if not progress:
+        return None
+    if progress["unjudged_accounts"]:
+        return f"The money moved on. Use freeze_trail again and also judge {progress['unjudged_accounts']}."
+    step = f"All requests are finished. Close this case. Outcome so far: {progress['outcome_so_far']}."
+    if "SUSPECT" not in context.get("verdicts", {}).values():
+        step += " No account was judged SUSPECT: use REJECTED if the payment wasn't a theft, otherwise LOST."
+    return step
+
+
+async def other_cases(db, case) -> list[dict]:
+    """Other reports tonight, so that one theft becomes one case."""
+    rows = (
+        await db.scalars(
+            select(Case).where(Case.run_uuid == case.run_uuid, Case.id != case.id).order_by(Case.created_at)
+        )
+    ).all()
+    return [
+        {
+            "message_id": c.message_id,
+            "from": c.context.get("message", {}).get("customer", {}).get("name"),
+            "text": (c.context.get("message", {}).get("text") or "")[:220],
+            "reported_refs": c.context.get("reported_refs", []),
+            "amounts": [
+                c.context["transfers"][r]["amount"]
+                for r in c.context.get("reported_refs", [])
+                if r in c.context.get("transfers", {})
+            ],
+            "status": c.status,
+        }
+        for c in rows
+        if c.context.get("intent") != "GENERAL_INQUIRY" and c.status not in ("REPLIED", "LINKED")
+    ]
 
 
 async def investigate_step(state: State):
@@ -159,6 +253,10 @@ async def investigate_step(state: State):
         context["available_attachments"] = list({a["id"]: a for a in attachments}.values())
         store, changes = await get_rules(run.id)
         now = datetime.fromisoformat(state["event"]["at"])
+        active = store.active(now, changes)
+        context["other_cases"] = await other_cases(db, case)
+        context["library"] = library(active, case.bank)
+        context["next_step"] = next_step(context, state["event"])
         role = "triage" if state["iteration"] == 0 and not case.city_case_id else "decision"
         prior_steps = (
             await db.scalars(
@@ -181,6 +279,7 @@ async def investigate_step(state: State):
         if saved:
             plan = Plan.model_validate({"intent": context.get("intent", "UNCERTAIN"), **saved})
         else:
+            await db.commit()  # No open transaction while the AI thinks.
             response = await router(role).ainvoke(
                 [
                     SystemMessage(
@@ -191,15 +290,20 @@ async def investigate_step(state: State):
                         + json.dumps(NewAction.model_json_schema())
                         + "\nClose schema: "
                         + json.dumps(CloseCase.model_json_schema())
+                        # Same text in every call of every case, so the provider's cache pays for it.
+                        + "\nOfficial documents in force: "
+                        + json.dumps(core_documents(active), ensure_ascii=False)
                     ),
                     HumanMessage(
                         content=json.dumps(
                             {
-                                "context": context,
-                                "event": state["event"],
-                                "documents": relevant_documents(
-                                    store.active(now, changes), context, state["event"]
-                                ),
+                                "more_documents": relevant_documents(active, context, state["event"]),
+                                "context": view_for_ai(context),
+                                "event": {
+                                    k: v
+                                    for k, v in state["event"].items()
+                                    if state["event"]["kind"] != "MESSAGE" or k in ("kind", "at")
+                                },
                             },
                             default=str,
                             ensure_ascii=False,
@@ -212,7 +316,7 @@ async def investigate_step(state: State):
             if isinstance(content, list):
                 content = "".join(c.get("text", "") for c in content if isinstance(c, dict))
             try:
-                plan = Plan.model_validate_json(content)
+                plan = parse_plan(content)
             except ValidationError as exc:
                 fields = ", ".join(
                     ".".join(map(str, error["loc"])) or "response"
@@ -252,6 +356,52 @@ async def investigate_step(state: State):
         await db.commit()
         args = plan.arguments
         op = plan.operation
+        context.pop("last_validation_error", None)
+        if op == "read_documents":
+            wanted = [i for i in args.get("ids", []) if i in {d["id"] for d in active}][:3]
+            if not wanted or set(wanted) <= set(context.get("requested_documents", [])):
+                raise RuleViolation("Those documents are already here or don't exist. Answer with what is known.")
+            context["requested_documents"] = [*context.get("requested_documents", []), *wanted]
+            case.set_context(context)
+            await db.commit()
+            return {"iteration": state["iteration"] + 1, "done": False}
+        if op == "freeze_trail":
+            refs = [r for r in args.get("stolen_refs", []) if r in context.get("transfers", {})]
+            if not refs:
+                raise RuleViolation("stolen_refs must name payments from context.money_trail")
+            verdicts = {**context.get("verdicts", {}), **args.get("verdicts", {})}
+            if not set(verdicts.values()) <= {"SUSPECT", "HONEST_SHOP", "NORMAL"}:
+                raise RuleViolation("Each verdict must be SUSPECT, HONEST_SHOP or NORMAL. Decide now.")
+            on_trail = {
+                n["account"]
+                for n in context.get("money_trail", [])
+                if n["stolen_ref"] in refs and n["account"] != "CASH"
+            }
+            if on_trail - set(verdicts):
+                raise RuleViolation(f"Also judge these accounts: {sorted(on_trail - set(verdicts))}")
+            context.update(
+                intent="FRAUD_REPORT",
+                stolen_refs=refs,
+                verdicts=verdicts,
+                reasons={**context.get("reasons", {}), **args.get("reasons", {})},
+                considered_refs=context.get("reported_refs", []),
+            )
+            case.set_context(context)
+            await db.commit()
+            from app.agent.casework import advance
+
+            working = await advance(case.id, state["event"]) == "WORKING"
+            return {"iteration": state["iteration"] + 1, "done": working}
+        if op == "link":
+            from app.agent.casework import link_case
+
+            message = args.get("message", "")
+            if problem := reply_problem(message, context, context["notices"]):
+                raise RuleViolation(f"Rewrite the message: {problem}")
+            case.set_context(context)
+            await db.commit()
+            await link_case(case.id, args.get("message_id", ""), message)
+            return {"iteration": state["iteration"] + 1, "done": True}
         base = f"/v1/runs/{run.city_run_id}"
         if op == "attachment":
             file_id = args["file_id"]
@@ -334,7 +484,20 @@ async def investigate_step(state: State):
             await db.commit()
             return {"iteration": state["iteration"] + 1, "done": False}
         if op == "action":
-            args = NewAction.model_validate(args).model_dump(mode="json", exclude_none=True)
+            try:
+                args = NewAction.model_validate(args).model_dump(mode="json", exclude_none=True)
+            except ValidationError as exc:
+                raise RuleViolation("The action doesn't match the NewAction schema") from exc
+            if args["type"] in ("REQUEST_FREEZE", "ESCALATE") and context.get("money_trail"):
+                raise RuleViolation("Use freeze_trail. Code writes the freeze requests and the escalation.")
+            if args["type"] == "ASK_CALLER":
+                from app.agent.casework import action_rows, case_rows
+                from app.agent.money import asked
+
+                if asked(action_rows((await case_rows(db, case))[0]), args["info"]):
+                    raise RuleViolation(
+                        f"{args['info']} was already asked. Decide with the answer, or without it if there is none."
+                    )
             submissions = [args]
             observed = set(context.get("evidence", []))
             if args["type"] == "REQUEST_FREEZE":
@@ -445,6 +608,12 @@ async def investigate_step(state: State):
                         recent_activity=recent,
                         owned_accounts=context["message"]["customer"].get("accounts", []),
                     )
+                    payments = [e for e in args["evidence"] if e.startswith("TX-")]
+                    args["evidence"] = [
+                        e
+                        for e in args["evidence"]
+                        if e not in payments or context["transfers"].get(e, {}).get("to_account") == account_id
+                    ]
                     validate_release(
                         account["bank"],
                         account_id,
@@ -526,28 +695,53 @@ async def investigate_step(state: State):
                     case.id, submission, f"event:{state['event']['n']}:step:{state['iteration']}:part:{index}"
                 )
         elif op == "reply":
-            if context.get("intent") in ("FRAUD_REPORT", "RELEASE_REQUEST") or case.city_case_id:
+            unfinished = (
+                case.city_case_id
+                or context.get("intent") == "RELEASE_REQUEST"
+                or context.get("intent") == "FRAUD_REPORT"
+                and (context.get("money_trail") or context["message"].get("transfer_ref"))
+            )
+            if unfinished:
                 raise RuleViolation(
                     "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release."
                 )
-            # Privacy boundary: generated details are never returned to an unverified customer.
-            message = "Your message has been received. Please contact your bank for account-specific details."
+            message = checked_message(args.get("message", ""), context, active, state)
             await city.request(
                 "POST", f"{base}/messages/{case.message_id}/reply", run_uuid=run.id, body={"message": message}
             )
             case.status = "REPLIED"
+            db.add(CaseStep(case_uuid=case.id, kind="REPLY", summary=message, data={}))
         elif op == "close":
             if case.status != "OPEN":
                 return {"iteration": state["iteration"] + 1, "done": True}
-            payload = CloseCase.model_validate(args).model_dump(mode="json")
+            try:
+                payload = CloseCase.model_validate(args).model_dump(mode="json")
+            except ValidationError as exc:
+                raise RuleViolation("close needs outcome, message_to_caller, report_to_bank, evidence") from exc
             if not set(payload["evidence"]) <= set(context.get("evidence", [])):
                 raise RuleViolation("Unobserved evidence")
             pending = await db.scalar(
                 select(Action).where(Action.case_uuid == case.id, Action.status != "DONE")
             )
-            if pending:
+            if pending and state["event"]["kind"] != "DEADLINE":
                 raise RuleViolation("Cannot close with pending actions")
-            if payload["outcome"] in ("RECOVERED", "PARTIAL"):
+            from app.agent.casework import case_rows, close_case, freeze_rows
+            from app.agent.money import outcome
+
+            rows = freeze_rows((await case_rows(db, case))[1])
+            result, _, held_now = outcome(context, rows)
+            if context.get("stolen_refs") and payload["outcome"] in ("RECOVERED", "PARTIAL", "LOST"):
+                payload["outcome"] = result
+            elif payload["outcome"] in ("RECOVERED", "PARTIAL") or held_now and payload["outcome"] == "LOST":
+                if not context.get("stolen_refs"):
+                    raise RuleViolation("No stolen payment was followed: freeze_trail decides the recovery")
+            if payload["outcome"] == "RELEASED" and not any(f["status"] == "RELEASED" for f in rows):
+                external = await db.scalar(
+                    select(Freeze).where(Freeze.case_uuid == case.id, Freeze.status == "RELEASED")
+                )
+                if not external:
+                    raise RuleViolation("Nothing was released. Use RELEASE_FREEZE first or RELEASE_REFUSED")
+            if payload["outcome"] in ("RECOVERED", "PARTIAL") and not context.get("stolen_refs"):
                 held = (
                     await db.scalars(
                         select(Freeze).where(
@@ -567,17 +761,68 @@ async def investigate_step(state: State):
                     raise RuleViolation(
                         "Only part of the traced amount is permanently frozen; report PARTIAL or continue tracing."
                     )
+            payload["message_to_caller"] = checked_message(
+                payload["message_to_caller"], context, active, state, rows
+            )
             await ensure_city_case(db, run, case)
-            payload["message_to_caller"] = (
-                "Your report has been reviewed. Your bank can help with the next steps."
-            )
-            await city.request(
-                "POST", f"{base}/cases/{case.city_case_id}/close", run_uuid=run.id, body=payload
-            )
-            case.status = payload["outcome"]
+            held = [f for f in rows if f["status"] in ("ACTIVE", "UNDER_REVIEW")]
+            if held and state["event"]["kind"] != "DEADLINE":
+                # CN-01 6: a rule change can undo a freeze, and a closed case can't confirm it again.
+                # Tell the caller now, keep watch, and close just before the run ends.
+                if not context.get("ready_close"):
+                    await city.request(
+                        "POST",
+                        f"{base}/messages/{case.message_id}/reply",
+                        run_uuid=run.id,
+                        body={"message": payload["message_to_caller"]},
+                    )
+                    db.add(
+                        CaseStep(
+                            case_uuid=case.id,
+                            kind="MONEY_HELD",
+                            summary="The money is held and the caller was told. The case stays open so that "
+                            "the freeze can be confirmed again if a bank changes its rule tonight.",
+                            data={"message_to_caller": payload["message_to_caller"]},
+                        )
+                    )
+                context["ready_close"] = payload
+            else:
+                case.set_context(context)
+                await db.commit()
+                await close_case(case.id, payload)
+                return {"iteration": state["iteration"] + 1, "done": True}
         case.set_context(context)
         await db.commit()
         return {"iteration": state["iteration"] + 1, "done": True}
+
+
+def checked_message(text: str, context: dict, active, state, freezes=()) -> str:
+    """Send the AI's words only if they are private and every number has a source."""
+    from app.agent.casework import SAFE_REPLY
+
+    extra = relevant_documents(active, context, state["event"])
+    sources = [*context.get("notices", []), *(d["text"] for d in [*core_documents(active), *extra])]
+    refs = context.get("reported_refs", []) + context.get("stolen_refs", [])
+    amounts = [context["transfers"][r]["amount"] for r in refs if r in context.get("transfers", {})]
+    held = [f["amount"] for f in freezes if f["status"] == "ACTIVE"]
+    # An owner may hear the amount that is frozen in their own account.
+    for account in context["message"].get("customer", {}).get("accounts", []):
+        own = context.get("accounts", {}).get(account, {}).get("freezes") or []
+        amounts += [f["amount"] for f in own if f.get("amount")]
+    amounts += [*held, sum(held), sum(amounts), max(0, sum(amounts) - sum(held))]
+    problem = reply_problem(text, context, sources, amounts)
+    if not problem:
+        return text
+    if context.get("message_blocks", 0) >= 2:
+        return SAFE_REPLY
+    context["message_blocks"] = context.get("message_blocks", 0) + 1
+    raise MessageProblem(f"Rewrite the message to the caller: {problem}", context["message_blocks"])
+
+
+class MessageProblem(RuleViolation):
+    def __init__(self, text, count):
+        super().__init__(text)
+        self.count = count
 
 
 async def investigate(state: State):
@@ -590,7 +835,10 @@ async def investigate(state: State):
     except RuleViolation as exc:
         async with Session.begin() as db:
             case = await db.get(Case, state["case_uuid"])
-            case.set_context({**case.context, "last_validation_error": str(exc)})
+            blocks = case.context.get("blocks", 0) + 1
+            case.set_context({**case.context, "last_validation_error": str(exc), "blocks": blocks})
+            if isinstance(exc, MessageProblem):
+                case.set_context({**case.context, "message_blocks": exc.count})
             db.add(CaseStep(case_uuid=case.id, kind="VALIDATION_BLOCK", summary=str(exc), data={}))
         return {"iteration": state["iteration"] + 1, "done": False}
 
@@ -600,6 +848,6 @@ def build_graph(checkpointer):
     graph.add_node("investigate", investigate)
     graph.add_edge(START, "investigate")
     graph.add_conditional_edges(
-        "investigate", lambda s: END if s["done"] or s["iteration"] >= 16 else "investigate"
+        "investigate", lambda s: END if s["done"] or s["iteration"] >= 8 else "investigate"
     )
     return graph.compile(checkpointer=checkpointer)

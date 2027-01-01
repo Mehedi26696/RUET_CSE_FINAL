@@ -67,11 +67,21 @@ export type Hop = {
 };
 export type CaseDetail = {
   id: string;
+  city_case_id: string | null;
   status: string;
+  message: string | null;
+  progress: { stolen: number; held: number; guarding_freeze: boolean };
   timeline: {
     id: string;
     kind: string;
     summary: string;
+    operation: string | null;
+    reasons: string[];
+    evidence: string[];
+    basis: string[];
+    uncertain: string | null;
+    result: string | null;
+    message_to_caller: string | null;
     created_at: string;
     correction_influenced?: boolean;
   }[];

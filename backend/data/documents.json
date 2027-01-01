@@ -25,7 +25,7 @@
         "content_type": "application/pdf",
         "url": "/v1/documents/BC-C08/file"
       },
-      "extracted_text": ""
+      "extracted_text": "**Byte City Bank**  \nEstablished 1978\n\nCircular  \nBC-C08\n\n---\n\n# Circular 8: Lessons from a past case\n\n| Reference | Issued | In force from |\n| :--- | :--- | :--- |\n| BC-C08 | 3 August 2026 | 10 August 2026 |\n\nTo all fraud desk staff. Names have been removed.\n\n**What happened.** In June, a customer lost 64,000 Tk after giving a one-time code to a caller. The desk checked the receiving account and closed the case. The account was six years old with a normal salary history, so it looked safe.\n\n**What we missed.**\n\n* The SIM on the account had been changed three days earlier.\n* That week, the account received money from four people who had never paid it before.\n* Each time, most of the money left within the hour. About 6% stayed behind.\n* Its registered phone number was also on a second account, where part of the money went.\n\n**What we learned.** The owner had sold the account. Its long history was real, but it belonged to someone who no longer used it.\n\n**What to remember.** A shared phone number alone means little, because families often share one. In this case, it mattered together with everything else.\n\nThis circular does not change any rule in the manual.\n\n*(Circular seal on the right:)*  \nBYTE CITY BANK  \nHEAD OFFICE\n\n---\n\nIn force from 10 August 2026  \nPage 1 of 1"
     },
     {
       "id": "BC-C09",

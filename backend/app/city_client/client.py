@@ -82,6 +82,8 @@ class CityClient:
                 continue
             if response.status_code in (429, 503, 504):
                 await record_error(f"CITY_{response.status_code}", response.text, run_uuid)
+                if response.status_code == 504 and (body or {}).get("type") == "REQUEST_FREEZE":
+                    response.raise_for_status()  # It may have worked: the caller checks LIST_REQUESTS.
                 if attempt < 4 and (method == "GET" or key or response.status_code in (429, 503)):
                     await asyncio.sleep(min(2, 0.15 * 2**attempt))
                     continue

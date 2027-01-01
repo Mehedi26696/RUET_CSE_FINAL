@@ -6,6 +6,7 @@ from pathlib import Path
 from pypdf import PdfReader
 from sqlalchemy import select
 
+from app.agent.pdf_ocr import ocr_endpoint
 from app.city_client.client import city
 from app.db.models import Document
 from app.db.session import Session
@@ -45,6 +46,8 @@ async def sync():
             doc["extracted_text"] = "\n".join(
                 p.extract_text() or "" for p in PdfReader(io.BytesIO(content)).pages
             )
+            if len(doc["extracted_text"].strip()) < 40:  # A scan: there is no text layer to read.
+                doc["extracted_text"] = await ocr_endpoint(content)
     await store(documents)
     temp = DATA / "documents.tmp"
     temp.write_text(

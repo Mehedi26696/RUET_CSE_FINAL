@@ -42,7 +42,8 @@ async function proxy(
         headers.append(
           "Set-Cookie",
           process.env.NODE_ENV === "production" &&
-            request.nextUrl.protocol === "https:"
+            (request.headers.get("x-forwarded-proto") === "https" ||
+              request.nextUrl.protocol === "https:")
             ? `${cookie}; Secure`
             : cookie,
         ),

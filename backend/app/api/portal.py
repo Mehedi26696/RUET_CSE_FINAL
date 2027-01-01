@@ -3,6 +3,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 
 from app.agent.currency import cost_bdt, exchange_metadata
+from app.agent.text import mask_for_bank
 from app.api.auth import require_approved_bank
 from app.db.models import Case, CaseStep, Correction, Document, Freeze, LLMUsage, Notice, TransferGraph
 from app.db.session import Session
@@ -35,6 +36,58 @@ def masked_hop(hop, bank):
         "to_bank": hop.to_bank,
         "amount": hop.amount,
     }
+
+
+def case_progress(case):
+    """What is stolen and held so far, and whether the case is only kept open to guard the freeze."""
+    progress = case.context.get("progress") or {}
+    return {
+        "stolen": progress.get("stolen", 0),
+        "held": progress.get("held_permanently", 0),
+        "guarding_freeze": case.status == "OPEN" and bool(case.context.get("ready_close")),
+    }
+
+
+def timeline(case, steps, bank=None):
+    """Every step with its reason, evidence and doubts. An officer doesn't see other banks' details."""
+
+    def show(value):
+        value = str(value)
+        return mask_for_bank(value, case.context, bank) if bank else value
+
+    shown = []
+    for step in steps:
+        data = step.data or {}
+        plan = data.get("plan") or {}
+        arguments = plan.get("arguments") or data.get("arguments") or {}
+        evidence = data.get("evidence") or data.get("used_evidence") or arguments.get("evidence") or []
+        evidence += [e for r in data.get("requests", []) for e in r.get("evidence", []) if e not in evidence]
+        reasons = {**(arguments.get("reasons") or {})}
+        shown.append(
+            {
+                "id": step.id,
+                "kind": step.kind,
+                "summary": show(step.summary),
+                "operation": data.get("operation"),
+                "reasons": [
+                    show(f"{account}: {(arguments.get('verdicts') or {}).get(account, '')}. {why}")
+                    for account, why in reasons.items()
+                ],
+                "evidence": [show(e) for e in evidence],
+                "basis": sorted(
+                    {r["basis"] for r in data.get("requests", []) if r.get("basis")}
+                    | ({arguments["basis"]} if arguments.get("basis") else set())
+                ),
+                "uncertain": show(data["evidence_gap"]) if data.get("evidence_gap") else None,
+                "result": show(data.get("reason") or data.get("status") or "")
+                if step.kind == "ACTION_RESULT"
+                else None,
+                "message_to_caller": show(data["message_to_caller"]) if data.get("message_to_caller") else None,
+                "created_at": step.created_at,
+                "correction_influenced": bool(data.get("influenced_correction_ids")),
+            }
+        )
+    return shown
 
 
 @router.get("/cases")
@@ -82,21 +135,6 @@ async def case_detail(case_uuid: str, user=Depends(require_approved_bank)):
                 select(CaseStep).where(CaseStep.case_uuid == case.id).order_by(CaseStep.created_at)
             )
         ).all()
-        # Free-form AI summaries can contain other banks' customer information. Only admins see raw text.
-        timeline = [
-            {
-                "id": s.id,
-                "kind": s.kind,
-                "summary": (
-                    "Additional evidence required"
-                    if s.kind in ("UNSURE", "VALIDATION_BLOCK")
-                    else f"{s.data.get('operation', s.kind).replace('_', ' ').capitalize()} recorded"
-                ),
-                "created_at": s.created_at,
-                "correction_influenced": bool(s.data.get("influenced_correction_ids")),
-            }
-            for s in steps
-        ]
         own_accounts = [a for a in case.context.get("accounts", {}).values() if a["bank"] == user.bank]
         linked_ids = select(TransferGraph.case_uuid).where(
             TransferGraph.to_account.in_([h.to_account for h in hops])
@@ -117,7 +155,12 @@ async def case_detail(case_uuid: str, user=Depends(require_approved_bank)):
         return {
             "id": case.id,
             "status": case.status,
-            "timeline": timeline,
+            "city_case_id": case.city_case_id,
+            "message": (
+                case.context.get("message", {}).get("text") if case.bank == user.bank else None
+            ),
+            "progress": case_progress(case),
+            "timeline": timeline(case, steps, user.bank),
             "accounts": own_accounts,
             "hops": [
                 {

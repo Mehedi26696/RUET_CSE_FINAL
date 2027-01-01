@@ -94,8 +94,8 @@ export function Dashboard({ admin = false }: { admin?: boolean }) {
     allowed && !admin && view === "documents",
   );
   const detail = useAPI<CaseDetail>(
-    `portal/cases/${selected}`,
-    allowed && !admin && !!selected,
+    `${admin ? "admin" : "portal"}/cases/${selected}`,
+    allowed && !!selected,
   );
   useEffect(() => {
     if (me.error?.status === 401) router.replace("/login");
@@ -392,15 +392,13 @@ export function Dashboard({ admin = false }: { admin?: boolean }) {
                             )}
                           </td>
                           <td>
-                            {!admin && (
-                              <button
-                                className="table-action"
-                                aria-label={`Open case ${c.city_case_id || c.id}`}
-                                onClick={() => setSelected(c.id)}
-                              >
-                                <ArrowUpRight size={17} />
-                              </button>
-                            )}
+                            <button
+                              className="table-action"
+                              aria-label={`Open case ${c.city_case_id || c.id}`}
+                              onClick={() => setSelected(c.id)}
+                            >
+                              <ArrowUpRight size={17} />
+                            </button>
                           </td>
                         </tr>
                       ))}
@@ -634,7 +632,7 @@ export function Dashboard({ admin = false }: { admin?: boolean }) {
           </footer>
         </main>
       </div>
-      {selected && !admin && (
+      {selected && (
         <div className="modal-backdrop" onClick={() => setSelected(null)}>
           <section
             className="case-modal"
@@ -646,7 +644,9 @@ export function Dashboard({ admin = false }: { admin?: boolean }) {
             <div className="panel-heading">
               <div>
                 <span className="eyebrow">INVESTIGATION RECORD</span>
-                <h2 id="case-title">{selected.slice(0, 8)}</h2>
+                <h2 id="case-title">
+                  {detail.data?.city_case_id || selected.slice(0, 8)}
+                </h2>
               </div>
               <button
                 aria-label="Close case details"
@@ -660,12 +660,29 @@ export function Dashboard({ admin = false }: { admin?: boolean }) {
               <>
                 <div className="detail-heading">
                   <h3>Money Map</h3>
-                  <Status value={detail.data.status} />
+                  <Status
+                    value={
+                      detail.data.progress.guarding_freeze
+                        ? "MONEY_HELD"
+                        : detail.data.status
+                    }
+                  />
                 </div>
+                {detail.data.message && (
+                  <p className="step-message">“{detail.data.message}”</p>
+                )}
+                {detail.data.progress.stolen > 0 && (
+                  <p>
+                    <strong>{money(detail.data.progress.held)}</strong> held of{" "}
+                    {money(detail.data.progress.stolen)} reported stolen
+                  </p>
+                )}
                 <MoneyMap hops={detail.data.hops} />
                 <h3>Bank freezes</h3>
                 {!detail.data.freezes.length && (
-                  <p className="muted">No freezes at your bank.</p>
+                  <p className="muted">
+                    {admin ? "No freezes." : "No freezes at your bank."}
+                  </p>
                 )}
                 {detail.data.freezes.map((f) => (
                   <div className="list-row" key={f.id}>
@@ -688,6 +705,38 @@ export function Dashboard({ admin = false }: { admin?: boolean }) {
                       <div>
                         <strong>{step.kind.replaceAll("_", " ")}</strong>
                         <p>{step.summary}</p>
+                        {step.reasons.map((reason) => (
+                          <p className="step-detail" key={reason}>
+                            <b>Why</b> {reason}
+                          </p>
+                        ))}
+                        {step.result && (
+                          <p className="step-detail">
+                            <b>Result</b>{" "}
+                            {step.result.replaceAll("_", " ").toLowerCase()}
+                          </p>
+                        )}
+                        {step.basis.length > 0 && (
+                          <p className="step-detail">
+                            <b>Rule</b> {step.basis.join(", ")}
+                          </p>
+                        )}
+                        {step.evidence.length > 0 && (
+                          <p className="step-detail">
+                            <b>Evidence</b>{" "}
+                            {[...new Set(step.evidence)].join(", ")}
+                          </p>
+                        )}
+                        {step.uncertain && (
+                          <p className="step-detail unsure">
+                            <b>Unsure</b> {step.uncertain}
+                          </p>
+                        )}
+                        {step.message_to_caller && (
+                          <p className="step-message">
+                            “{step.message_to_caller}”
+                          </p>
+                        )}
                         {step.correction_influenced && (
                           <small>
                             Officer correction informed this decision
@@ -714,36 +763,40 @@ export function Dashboard({ admin = false }: { admin?: boolean }) {
                     <ArrowUpRight size={14} />
                   </Button>
                 ))}
-                <h3>Officer correction</h3>
-                <form
-                  className="notice-form"
-                  onSubmit={async (e) => {
-                    e.preventDefault();
-                    const form = e.currentTarget;
-                    await mutate(
-                      `portal/cases/${selected}/corrections`,
-                      "POST",
-                      {
-                        explanation: new FormData(form).get("explanation"),
-                        tags: [],
-                      },
-                    );
-                    form.reset();
-                  }}
-                >
-                  <textarea
-                    name="explanation"
-                    minLength={8}
-                    required
-                    maxLength={4000}
-                    aria-label="Correction explanation"
-                    placeholder="Explain what the decision missed. This informs future investigations."
-                  />
-                  <Button type="submit" variant="outline">
-                    Record correction
-                  </Button>
-                </form>
-                <ErrorBox error={actionError} />
+                {!admin && (
+                  <>
+                    <h3>Officer correction</h3>
+                    <form
+                      className="notice-form"
+                      onSubmit={async (e) => {
+                        e.preventDefault();
+                        const form = e.currentTarget;
+                        await mutate(
+                          `portal/cases/${selected}/corrections`,
+                          "POST",
+                          {
+                            explanation: new FormData(form).get("explanation"),
+                            tags: [],
+                          },
+                        );
+                        form.reset();
+                      }}
+                    >
+                      <textarea
+                        name="explanation"
+                        minLength={8}
+                        required
+                        maxLength={4000}
+                        aria-label="Correction explanation"
+                        placeholder="Explain what the decision missed. This informs future investigations."
+                      />
+                      <Button type="submit" variant="outline">
+                        Record correction
+                      </Button>
+                    </form>
+                    <ErrorBox error={actionError} />
+                  </>
+                )}
               </>
             ) : (
               !detail.error && <Empty>Loading investigation…</Empty>

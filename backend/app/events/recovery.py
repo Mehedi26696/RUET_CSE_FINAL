@@ -54,7 +54,7 @@ async def recover():
                 await persist_event(adapter.validate_python(payload).model_dump(mode="json"), run.id)
             async with Session() as db:
                 actions = (
-                    await db.scalars(select(Action).where(Action.run_uuid == run.id, Action.status != "DONE"))
+                    await db.scalars(select(Action).where(Action.run_uuid == run.id, Action.status == "PENDING"))
                 ).all()
             for action in actions:
                 if not action.city_action_id and remote["status"] != "ENDED":

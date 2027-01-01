@@ -6,7 +6,8 @@ from sqlalchemy import func, select
 
 from app.agent.currency import cost_bdt, exchange_metadata
 from app.api.auth import public_user, require_admin
-from app.db.models import Case, ErrorLog, Freeze, LLMUsage, Run, User
+from app.api.portal import case_progress, timeline
+from app.db.models import Case, CaseStep, ErrorLog, Freeze, LLMUsage, Run, TransferGraph, User
 from app.db.session import Session
 
 router = APIRouter(prefix="/api/admin", dependencies=[Depends(require_admin)], tags=["Administration"])
@@ -77,6 +78,64 @@ async def overview():
                     "output_tokens": o,
                 }
                 for c, m, v, i, o in grouped
+            ],
+        }
+
+
+@router.get("/cases/{case_uuid}")
+async def case_detail(case_uuid: str):
+    """The whole record of one case, for the administrator."""
+    async with Session() as db:
+        case = await db.get(Case, case_uuid)
+        if not case:
+            raise HTTPException(404, "Case not found")
+        steps = (
+            await db.scalars(select(CaseStep).where(CaseStep.case_uuid == case.id).order_by(CaseStep.created_at))
+        ).all()
+        hops = (await db.scalars(select(TransferGraph).where(TransferGraph.case_uuid == case.id))).all()
+        freezes = (await db.scalars(select(Freeze).where(Freeze.case_uuid == case.id))).all()
+        linked = (
+            await db.scalars(
+                select(TransferGraph.case_uuid)
+                .join(Case, Case.id == TransferGraph.case_uuid)
+                .where(
+                    TransferGraph.to_account.in_([h.to_account for h in hops if h.to_account != "CASH"]),
+                    Case.run_uuid == case.run_uuid,
+                    Case.id != case.id,
+                )
+                .distinct()
+            )
+        ).all()
+        active = {f.account_id for f in freezes if f.status == "ACTIVE"}
+        return {
+            "id": case.id,
+            "city_case_id": case.city_case_id,
+            "status": case.status,
+            "message": case.context.get("message", {}).get("text"),
+            "progress": case_progress(case),
+            "timeline": timeline(case, steps),
+            "accounts": list(case.context.get("accounts", {}).values()),
+            "hops": [
+                {
+                    **{
+                        k: getattr(h, k)
+                        for k in ("id", "ref", "from_account", "from_bank", "to_account", "to_bank", "amount")
+                    },
+                    "status": "ACTIVE" if h.to_account in active else "TRACED",
+                }
+                for h in hops
+            ],
+            "linked_cases": sorted({*linked, *filter(None, [case.context.get("linked_to")])}),
+            "freezes": [
+                {
+                    "id": f.city_freeze_id,
+                    "account_id": f.account_id,
+                    "amount": f.amount,
+                    "status": f.status,
+                    "kind": f.kind,
+                    "basis": f.basis,
+                }
+                for f in freezes
             ],
         }
 

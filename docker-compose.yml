@@ -1,6 +1,7 @@
 services:
   postgres:
     image: postgres:17-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_DB: golden
       POSTGRES_USER: golden
@@ -14,6 +15,7 @@ services:
       retries: 20
   backend:
     build: ./backend
+    restart: unless-stopped
     env_file: ./backend/.env
     ports: ["8000:8000"]
     extra_hosts: ["host.docker.internal:host-gateway"]
@@ -27,6 +29,7 @@ services:
       retries: 12
   frontend:
     build: ./frontend
+    restart: unless-stopped
     environment:
       BACKEND_URL: http://backend:8000
       HOSTNAME: 0.0.0.0
