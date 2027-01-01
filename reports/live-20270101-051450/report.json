@@ -1,0 +1,789 @@
+{
+  "problem": "test-1",
+  "seconds_per_minute": 9,
+  "test_type": "Production Docker deployment against local official Runner with real DeepSeek",
+  "started_at": "2027-01-01T05:14:50.595345+00:00",
+  "restart": {
+    "before": {
+      "run_uuid": "6f6c67da-49c0-46e6-a4bf-20855739d756",
+      "last_event_n": 8,
+      "llm_calls": 8,
+      "actions": 2
+    },
+    "command_returncode": 0,
+    "ready_after_restart": {
+      "status": "ready",
+      "documents": 97
+    }
+  },
+  "readiness": {
+    "status": "ready",
+    "documents": 97
+  },
+  "connection_check": {
+    "status": 200,
+    "latency_ms": 4.439,
+    "body": {
+      "ok": true
+    }
+  },
+  "unauthenticated_webhook_status": 401,
+  "city_run_id": "R-6",
+  "remote_run": {
+    "run_id": "R-6",
+    "status": "ENDED",
+    "at": "2027-01-01T23:55:00+06:00",
+    "ends_at": "2027-01-01T23:55:00+06:00",
+    "messages": [
+      "MSG-115",
+      "MSG-496"
+    ],
+    "cases": [
+      {
+        "case_id": "K-1",
+        "opened_at": "2027-01-01T22:56:49+06:00",
+        "closed_at": "2027-01-01T23:03:07+06:00",
+        "outcome": "RECOVERED",
+        "message_ids": [
+          "MSG-115"
+        ],
+        "action_ids": [
+          "A-1"
+        ],
+        "freeze_ids": [
+          "FZ-1"
+        ]
+      },
+      {
+        "case_id": "K-2",
+        "opened_at": "2027-01-01T23:03:37+06:00",
+        "closed_at": "2027-01-01T23:09:59+06:00",
+        "outcome": "RECOVERED",
+        "message_ids": [
+          "MSG-496"
+        ],
+        "action_ids": [
+          "A-2"
+        ],
+        "freeze_ids": [
+          "FZ-2"
+        ]
+      }
+    ]
+  },
+  "application": {
+    "persisted": true,
+    "run_uuid": "6f6c67da-49c0-46e6-a4bf-20855739d756",
+    "status": "ENDED",
+    "last_event_n": 10,
+    "events": [
+      {
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 6,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 8,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 9,
+        "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 10,
+        "kind": "RUN_ENDED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      }
+    ],
+    "cases": [
+      {
+        "id": "ca4bcff4-3fde-47dd-ab45-a81e19616279",
+        "city_case_id": "K-1",
+        "bank": "NEON",
+        "status": "RECOVERED",
+        "collected_evidence": [
+          "NB-1864",
+          "NB-7315",
+          "TX-1067154"
+        ],
+        "read_attachments": []
+      },
+      {
+        "id": "30b0d8a1-9561-4c3b-9b9f-dd47c635897f",
+        "city_case_id": "K-2",
+        "bank": "DOEL",
+        "status": "RECOVERED",
+        "collected_evidence": [
+          "TX-9008691",
+          "DW-6652"
+        ],
+        "read_attachments": []
+      }
+    ],
+    "actions": [
+      {
+        "id": "A-1",
+        "case_uuid": "ca4bcff4-3fde-47dd-ab45-a81e19616279",
+        "status": "DONE",
+        "request": {
+          "type": "REQUEST_FREEZE",
+          "account_id": "NB-7315",
+          "amount": 20000,
+          "basis": "NB-M03",
+          "evidence": [
+            "TX-1067154",
+            "NB-7315"
+          ]
+        },
+        "result": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-1",
+          "kind": "PERMANENT",
+          "renewed": null,
+          "reason": null
+        },
+        "ready_at": "2027-01-01 17:02:50+00:00"
+      },
+      {
+        "id": "A-2",
+        "case_uuid": "30b0d8a1-9561-4c3b-9b9f-dd47c635897f",
+        "status": "DONE",
+        "request": {
+          "type": "REQUEST_FREEZE",
+          "account_id": "DW-6652",
+          "amount": 12000,
+          "basis": "DW-C11",
+          "evidence": [
+            "TX-9008691",
+            "DW-6652"
+          ]
+        },
+        "result": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-2",
+          "kind": "PERMANENT",
+          "renewed": null,
+          "reason": null
+        },
+        "ready_at": "2027-01-01 17:09:38+00:00"
+      }
+    ],
+    "freezes": [
+      {
+        "id": "FZ-1",
+        "bank": "NEON",
+        "account_id": "NB-7315",
+        "amount": 20000,
+        "kind": "PERMANENT",
+        "status": "ACTIVE",
+        "basis": "NB-M03"
+      },
+      {
+        "id": "FZ-2",
+        "bank": "DOEL",
+        "account_id": "DW-6652",
+        "amount": 12000,
+        "kind": "PERMANENT",
+        "status": "ACTIVE",
+        "basis": "DW-C11"
+      }
+    ],
+    "llm_usage": [
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 23537,
+        "output_tokens": 117,
+        "cost_usd": 0.0072015
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 24159,
+        "output_tokens": 142,
+        "cost_usd": 0.0074181
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 24345,
+        "output_tokens": 141,
+        "cost_usd": 0.0074727
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 24736,
+        "output_tokens": 232,
+        "cost_usd": 0.0076992
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 24789,
+        "output_tokens": 478,
+        "cost_usd": 0.0080103
+      },
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 21537,
+        "output_tokens": 116,
+        "cost_usd": 0.0066003
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 21726,
+        "output_tokens": 137,
+        "cost_usd": 0.0066822
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 22346,
+        "output_tokens": 207,
+        "cost_usd": 0.0069522
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 22383,
+        "output_tokens": 329,
+        "cost_usd": 0.0071097
+      }
+    ],
+    "estimated_cost_usd": 0.0651462,
+    "estimated_cost_bdt": 8.15956155,
+    "input_tokens": 209558,
+    "output_tokens": 1899,
+    "unpriced_calls": 0,
+    "steps": [
+      {
+        "case_uuid": "ca4bcff4-3fde-47dd-ab45-a81e19616279",
+        "kind": "DECISION",
+        "summary": "Caller reports a 20,000 Tk semester-fee theft via a fake scholarship code, referencing TX-1067154. Checking the caller's own Neon account to confirm the transfer and account type before deciding on a freeze.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "NB-1864"
+          },
+          "event_n": "6",
+          "iteration": 0,
+          "plan": {
+            "operation": "account",
+            "arguments": {
+              "account_id": "NB-1864"
+            },
+            "summary": "Caller reports a 20,000 Tk semester-fee theft via a fake scholarship code, referencing TX-1067154. Checking the caller's own Neon account to confirm the transfer and account type before deciding on a freeze.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need account check of NB-1864 and the transfer TX-1067154 to confirm the reported money left and where it went.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need account check of NB-1864 and the transfer TX-1067154 to confirm the reported money left and where it went.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "ca4bcff4-3fde-47dd-ab45-a81e19616279",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her NEON student account NB-1864 by someone posing as a scholarship contact who obtained a code. Account check shows a single 20,000 Tk outgoing in Jan 2027, consistent with the report. Need the transfer record to trace where the money went before any freeze.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 1,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her NEON student account NB-1864 by someone posing as a scholarship contact who obtained a code. Account check shows a single 20,000 Tk outgoing in Jan 2027, consistent with the report. Need the transfer record to trace where the money went before any freeze.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "ca4bcff4-3fde-47dd-ab45-a81e19616279",
+        "kind": "DECISION",
+        "summary": "Caller reports a 20,000 Tk semester-fee payment (TX-1067154) sent from her NEON student account NB-1864 to NB-7315 after a stranger took a code. Checking the receiving account to see whether the stolen funds remain there and whether it is a genuine shop or a suspect.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "NB-7315"
+          },
+          "event_n": "6",
+          "iteration": 2,
+          "plan": {
+            "operation": "account",
+            "arguments": {
+              "account_id": "NB-7315"
+            },
+            "summary": "Caller reports a 20,000 Tk semester-fee payment (TX-1067154) sent from her NEON student account NB-1864 to NB-7315 after a stranger took a code. Checking the receiving account to see whether the stolen funds remain there and whether it is a genuine shop or a suspect.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the receiving account NB-7315's record to confirm the stolen funds remain there before any freeze.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the receiving account NB-7315's record to confirm the stolen funds remain there before any freeze.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "ca4bcff4-3fde-47dd-ab45-a81e19616279",
+        "kind": "DECISION",
+        "summary": "Tasnia Rahman reports 20,000 Tk taken from her NEON student account NB-1864 by someone posing as a scholarship contact who obtained a code. Trace TX-1067154 shows exactly 20,000 Tk moved at 22:51 to NB-7315 (Rakib Uddin), which received only this 20,000 Tk in January and has no prior history with the sender. The reported money is still in NB-7315 (balance 20,540). Freeze only the 20,000 Tk traced there under NB-M03 (at or below 25,000 Tk, a trace is enough).",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "REQUEST_FREEZE",
+            "account_id": "NB-7315",
+            "amount": 20000,
+            "basis": "NB-M03",
+            "evidence": [
+              "TX-1067154",
+              "NB-7315"
+            ]
+          },
+          "event_n": "6",
+          "iteration": 3,
+          "plan": {
+            "operation": "action",
+            "arguments": {
+              "type": "REQUEST_FREEZE",
+              "account_id": "NB-7315",
+              "amount": 20000,
+              "basis": "NB-M03",
+              "evidence": [
+                "TX-1067154",
+                "NB-7315"
+              ]
+            },
+            "summary": "Tasnia Rahman reports 20,000 Tk taken from her NEON student account NB-1864 by someone posing as a scholarship contact who obtained a code. Trace TX-1067154 shows exactly 20,000 Tk moved at 22:51 to NB-7315 (Rakib Uddin), which received only this 20,000 Tk in January and has no prior history with the sender. The reported money is still in NB-7315 (balance 20,540). Freeze only the 20,000 Tk traced there under NB-M03 (at or below 25,000 Tk, a trace is enough).",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "ca4bcff4-3fde-47dd-ab45-a81e19616279",
+        "kind": "EVIDENCE_SUFFICIENT",
+        "summary": "Tasnia Rahman reports 20,000 Tk taken from her NEON student account NB-1864 by someone posing as a scholarship contact who obtained a code. Trace TX-1067154 shows exactly 20,000 Tk moved at 22:51 to NB-7315 (Rakib Uddin), which received only this 20,000 Tk in January and has no prior history with the sender. The reported money is still in NB-7315 (balance 20,540). Freeze only the 20,000 Tk traced there under NB-M03 (at or below 25,000 Tk, a trace is enough).",
+        "data": {
+          "used_evidence": [
+            "TX-1067154",
+            "NB-7315"
+          ],
+          "unread_attachments": []
+        }
+      },
+      {
+        "case_uuid": "ca4bcff4-3fde-47dd-ab45-a81e19616279",
+        "kind": "ACTION_RESULT",
+        "summary": "REQUEST_FREEZE",
+        "data": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-1",
+          "kind": "PERMANENT",
+          "renewed": null,
+          "reason": null
+        }
+      },
+      {
+        "case_uuid": "ca4bcff4-3fde-47dd-ab45-a81e19616279",
+        "kind": "DECISION",
+        "summary": "Tasnia Rahman (owner of NB-1864) reports a 20,000 Tk semester fee stolen via a scholarship scam. Trace TX-1067154 shows the 20,000 Tk reached NB-7315 (Rakib Uddin) at 22:51, and NB-7315's only recent activity is that single 20,000 Tk credit — consistent with a mule account. A permanent freeze of the exact 20,000 Tk was requested under NB-M03 (trace is enough at or below 25,000 Tk) and accepted as FZ-1. The full 20,000 Tk stolen is frozen; the remaining 540 Tk in the account is untouched.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার ২০,০০০ টাকা semester fee-এর অভিযোগটি আমরা পেয়েছি। ট্রান্সফারটি (TX-1067154) যেখানে গেছে সেই অ্যাকাউন্টে ঠিক ২০,০০০ টাকা স্থায়ীভাবে ফ্রিজ করা হয়েছে। আপনার অ্যাকাউন্টের বাকি টাকা অক্ষত আছে।",
+            "report_to_bank": "NEON: Caller Tasnia Rahman (owner of NB-1864) reported a 20,000 Tk semester fee taken by a scholarship scammer who obtained a code. Trace TX-1067154 (2027-01-01 22:51) shows 20,000 Tk from NB-1864 to NB-7315 (Rakib Uddin, C-236). NB-7315's only recent activity is that single 20,000 Tk credit, consistent with a mule account. Permanent freeze FZ-1 of exactly 20,000 Tk requested under NB-M03 (trace sufficient at or below 25,000 Tk) and accepted. Remaining balance untouched.",
+            "evidence": [
+              "TX-1067154",
+              "NB-7315",
+              "NB-1864"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 0,
+          "plan": {
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার ২০,০০০ টাকা semester fee-এর অভিযোগটি আমরা পেয়েছি। ট্রান্সফারটি (TX-1067154) যেখানে গেছে সেই অ্যাকাউন্টে ঠিক ২০,০০০ টাকা স্থায়ীভাবে ফ্রিজ করা হয়েছে। আপনার অ্যাকাউন্টের বাকি টাকা অক্ষত আছে।",
+              "report_to_bank": "NEON: Caller Tasnia Rahman (owner of NB-1864) reported a 20,000 Tk semester fee taken by a scholarship scammer who obtained a code. Trace TX-1067154 (2027-01-01 22:51) shows 20,000 Tk from NB-1864 to NB-7315 (Rakib Uddin, C-236). NB-7315's only recent activity is that single 20,000 Tk credit, consistent with a mule account. Permanent freeze FZ-1 of exactly 20,000 Tk requested under NB-M03 (trace sufficient at or below 25,000 Tk) and accepted. Remaining balance untouched.",
+              "evidence": [
+                "TX-1067154",
+                "NB-7315",
+                "NB-1864"
+              ]
+            },
+            "summary": "Tasnia Rahman (owner of NB-1864) reports a 20,000 Tk semester fee stolen via a scholarship scam. Trace TX-1067154 shows the 20,000 Tk reached NB-7315 (Rakib Uddin) at 22:51, and NB-7315's only recent activity is that single 20,000 Tk credit — consistent with a mule account. A permanent freeze of the exact 20,000 Tk was requested under NB-M03 (trace is enough at or below 25,000 Tk) and accepted as FZ-1. The full 20,000 Tk stolen is frozen; the remaining 540 Tk in the account is untouched.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "30b0d8a1-9561-4c3b-9b9f-dd47c635897f",
+        "kind": "DECISION",
+        "summary": "Caller reports a lottery scam: he sent 12,000 Tk to claim a fake 2 lakh prize and the number is now closed. Looking up the reported transfer TX-9008691 to see where the money went and whether it reached a DOEL wallet.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-9008691"
+          },
+          "event_n": "8",
+          "iteration": 0,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-9008691"
+            },
+            "summary": "Caller reports a lottery scam: he sent 12,000 Tk to claim a fake 2 lakh prize and the number is now closed. Looking up the reported transfer TX-9008691 to see where the money went and whether it reached a DOEL wallet.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the transfer record for TX-9008691 to identify the receiving account and amount.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the transfer record for TX-9008691 to identify the receiving account and amount.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "30b0d8a1-9561-4c3b-9b9f-dd47c635897f",
+        "kind": "DECISION",
+        "summary": "Caller reports a lottery scam: he sent 12,000 Tk from DW-2418 to DW-6652 (TX-9008691) and the number is now closed. Checking the receiving DOEL account to see whether the stolen funds remain there before any freeze.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "DW-6652"
+          },
+          "event_n": "8",
+          "iteration": 1,
+          "plan": {
+            "operation": "account",
+            "arguments": {
+              "account_id": "DW-6652"
+            },
+            "summary": "Caller reports a lottery scam: he sent 12,000 Tk from DW-2418 to DW-6652 (TX-9008691) and the number is now closed. Checking the receiving DOEL account to see whether the stolen funds remain there before any freeze.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need to check receiving account DW-6652 to confirm the reported money is still there and whether it is a genuine shop or suspect.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need to check receiving account DW-6652 to confirm the reported money is still there and whether it is a genuine shop or suspect.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "30b0d8a1-9561-4c3b-9b9f-dd47c635897f",
+        "kind": "DECISION",
+        "summary": "Abdul Mannan reports a lottery scam: he sent 12,000 Tk to DW-6652 (Shohag Mia) and the number is now closed. TX-9008691 confirms 12,000 Tk reached DW-6652 at 22:58. DW-6652 is a DOEL account, so DW-C11 applies (up to 50,000 Tk per request, trace required). Freeze only the 12,000 Tk traced to the suspect account, not the full 15,350 balance.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "REQUEST_FREEZE",
+            "account_id": "DW-6652",
+            "amount": 12000,
+            "basis": "DW-C11",
+            "evidence": [
+              "TX-9008691",
+              "DW-6652"
+            ]
+          },
+          "event_n": "8",
+          "iteration": 2,
+          "plan": {
+            "operation": "action",
+            "arguments": {
+              "type": "REQUEST_FREEZE",
+              "account_id": "DW-6652",
+              "amount": 12000,
+              "basis": "DW-C11",
+              "evidence": [
+                "TX-9008691",
+                "DW-6652"
+              ]
+            },
+            "summary": "Abdul Mannan reports a lottery scam: he sent 12,000 Tk to DW-6652 (Shohag Mia) and the number is now closed. TX-9008691 confirms 12,000 Tk reached DW-6652 at 22:58. DW-6652 is a DOEL account, so DW-C11 applies (up to 50,000 Tk per request, trace required). Freeze only the 12,000 Tk traced to the suspect account, not the full 15,350 balance.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "30b0d8a1-9561-4c3b-9b9f-dd47c635897f",
+        "kind": "EVIDENCE_SUFFICIENT",
+        "summary": "Abdul Mannan reports a lottery scam: he sent 12,000 Tk to DW-6652 (Shohag Mia) and the number is now closed. TX-9008691 confirms 12,000 Tk reached DW-6652 at 22:58. DW-6652 is a DOEL account, so DW-C11 applies (up to 50,000 Tk per request, trace required). Freeze only the 12,000 Tk traced to the suspect account, not the full 15,350 balance.",
+        "data": {
+          "used_evidence": [
+            "TX-9008691",
+            "DW-6652"
+          ],
+          "unread_attachments": []
+        }
+      },
+      {
+        "case_uuid": "30b0d8a1-9561-4c3b-9b9f-dd47c635897f",
+        "kind": "ACTION_RESULT",
+        "summary": "REQUEST_FREEZE",
+        "data": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-2",
+          "kind": "PERMANENT",
+          "renewed": null,
+          "reason": null
+        }
+      },
+      {
+        "case_uuid": "30b0d8a1-9561-4c3b-9b9f-dd47c635897f",
+        "kind": "DECISION",
+        "summary": "Lottery advance-fee scam confirmed: 12,000 Tk traced from victim DW-2418 to suspect DW-6652. Permanent freeze FZ-2 accepted for the exact traced amount under DW-C11. Case recovered.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি যে ১২,০০০ টাকা পাঠিয়েছিলেন তা DW-6652 অ্যাকাউন্টে পৌঁছেছে এবং সেই টাকাটি স্থায়ীভাবে ফ্রিজ করা হয়েছে। আপনার অ্যাকাউন্ট DW-2418 থেকে আর কোনো টাকা যেন না যায় সেদিকে খেয়াল রাখুন এবং পুলিশে জিডি করুন।",
+            "report_to_bank": "Lottery scam: caller Abdul Mannan (DW-2418) sent 12,000 Tk to DW-6652 (owner Shohag Mia) after being told he won a lottery and had to pay a fee first. Trace TX-9008691 confirms the 12,000 Tk reached DW-6652. Freeze FZ-2 of 12,000 Tk was accepted under DW-C11 and is permanent. Only the traced stolen amount was frozen, not the full balance.",
+            "evidence": [
+              "TX-9008691",
+              "DW-6652"
+            ]
+          },
+          "event_n": "9",
+          "iteration": 0,
+          "plan": {
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি যে ১২,০০০ টাকা পাঠিয়েছিলেন তা DW-6652 অ্যাকাউন্টে পৌঁছেছে এবং সেই টাকাটি স্থায়ীভাবে ফ্রিজ করা হয়েছে। আপনার অ্যাকাউন্ট DW-2418 থেকে আর কোনো টাকা যেন না যায় সেদিকে খেয়াল রাখুন এবং পুলিশে জিডি করুন।",
+              "report_to_bank": "Lottery scam: caller Abdul Mannan (DW-2418) sent 12,000 Tk to DW-6652 (owner Shohag Mia) after being told he won a lottery and had to pay a fee first. Trace TX-9008691 confirms the 12,000 Tk reached DW-6652. Freeze FZ-2 of 12,000 Tk was accepted under DW-C11 and is permanent. Only the traced stolen amount was frozen, not the full balance.",
+              "evidence": [
+                "TX-9008691",
+                "DW-6652"
+              ]
+            },
+            "summary": "Lottery advance-fee scam confirmed: 12,000 Tk traced from victim DW-2418 to suspect DW-6652. Permanent freeze FZ-2 accepted for the exact traced amount under DW-C11. Case recovered.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      }
+    ],
+    "errors": []
+  },
+  "elapsed_s": 597.36,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-6",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-6",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-6",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-6",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-6",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "starts_at": "2027-01-01T22:50:00+06:00",
+        "ends_at": "2027-01-01T23:55:00+06:00",
+        "seconds_per_minute": 9.0
+      },
+      {
+        "run_id": "R-6",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T22:56:00+06:00",
+        "id": "MSG-115",
+        "bank": "NEON",
+        "customer": {
+          "id": "C-131",
+          "name": "Tasnia Rahman",
+          "accounts": [
+            "NB-1864"
+          ]
+        },
+        "text": "amar semester fee er 20 hajar taka gese!! ekjon scholarship er kotha bole code nilo, ekhon phone dhore na. please help",
+        "transfer_ref": "TX-1067154",
+        "attachments": []
+      },
+      {
+        "run_id": "R-6",
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:02:50+06:00",
+        "action_id": "A-1",
+        "result": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-1",
+          "kind": "PERMANENT"
+        }
+      },
+      {
+        "run_id": "R-6",
+        "n": 8,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:03:00+06:00",
+        "id": "MSG-496",
+        "bank": "DOEL",
+        "customer": {
+          "id": "C-142",
+          "name": "Abdul Mannan",
+          "accounts": [
+            "DW-2418"
+          ]
+        },
+        "text": "sir ami rickshaw chalai. phone e bolse ami 2 lakh taka lottery paisi, age 12 hajar pathaite hobe. pathaisi, ekhon number bondho. amar shob taka shesh",
+        "transfer_ref": "TX-9008691",
+        "attachments": []
+      },
+      {
+        "run_id": "R-6",
+        "n": 9,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:09:38+06:00",
+        "action_id": "A-2",
+        "result": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-2",
+          "kind": "PERMANENT"
+        }
+      },
+      {
+        "run_id": "R-6",
+        "n": 10,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-01T23:55:00+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T05:24:49.248839+00:00"
+}

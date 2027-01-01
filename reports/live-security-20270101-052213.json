@@ -1,0 +1,22 @@
+{
+  "test": "Real deployed authentication and callback validation",
+  "checks": {
+    "missing_city_key_401": true,
+    "wrong_city_key_401": true,
+    "unsupported_bank_rejected_422": true,
+    "unauthenticated_portal_401": true,
+    "cross_origin_portal_write_rejected_403": true
+  },
+  "connection_check_ms": {
+    "median": 4.43,
+    "maximum": 6.477,
+    "samples": [
+      6.477,
+      4.43,
+      3.72,
+      4.057,
+      4.75
+    ]
+  },
+  "passed": true
+}

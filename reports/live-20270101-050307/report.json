@@ -1,0 +1,744 @@
+{
+  "problem": "test-1",
+  "seconds_per_minute": 9,
+  "test_type": "Production Docker deployment against local official Runner with real DeepSeek",
+  "started_at": "2027-01-01T05:03:07.423640+00:00",
+  "restart": null,
+  "readiness": {
+    "status": "ready",
+    "documents": 97
+  },
+  "connection_check": {
+    "status": 200,
+    "latency_ms": 5.063,
+    "body": {
+      "ok": true
+    }
+  },
+  "unauthenticated_webhook_status": 401,
+  "city_run_id": "R-2",
+  "remote_run": {
+    "run_id": "R-2",
+    "status": "ENDED",
+    "at": "2027-01-01T23:00:48+06:00",
+    "ends_at": "2027-01-01T23:55:00+06:00",
+    "messages": [
+      "MSG-115"
+    ],
+    "cases": []
+  },
+  "application": {
+    "persisted": true,
+    "run_uuid": "dd01045e-7e30-442f-a712-7c2713df1f39",
+    "status": "ENDED",
+    "last_event_n": 7,
+    "events": [
+      {
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 6,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 7,
+        "kind": "RUN_ENDED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      }
+    ],
+    "cases": [
+      {
+        "id": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "city_case_id": null,
+        "bank": "NEON",
+        "status": "OPEN",
+        "collected_evidence": [],
+        "read_attachments": []
+      }
+    ],
+    "actions": [],
+    "freezes": [],
+    "llm_usage": [
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 110,
+        "cost_usd": 0.0071634
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 126,
+        "cost_usd": 0.0071826
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 128,
+        "cost_usd": 0.007185
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 120,
+        "cost_usd": 0.0071754
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 126,
+        "cost_usd": 0.0071826
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 117,
+        "cost_usd": 0.0071718
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 126,
+        "cost_usd": 0.0071826
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 128,
+        "cost_usd": 0.007185
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 128,
+        "cost_usd": 0.007185
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 120,
+        "cost_usd": 0.0071754
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 125,
+        "cost_usd": 0.0071814
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 117,
+        "cost_usd": 0.0071718
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 117,
+        "cost_usd": 0.0071718
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 125,
+        "cost_usd": 0.0071814
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 131,
+        "cost_usd": 0.0071886
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23438,
+        "output_tokens": 131,
+        "cost_usd": 0.0071886
+      }
+    ],
+    "estimated_cost_usd": 0.1148724,
+    "estimated_cost_bdt": 14.3877681,
+    "input_tokens": 375008,
+    "output_tokens": 1975,
+    "unpriced_calls": 0,
+    "steps": [
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk semester fee stolen after a scholarship scammer took a code. Need to trace the reported transfer to see where the money went before any freeze.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 0,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk semester fee stolen after a scholarship scammer took a code. Need to trace the reported transfer to see where the money went before any freeze.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code, citing TX-1067154. Checking the transfer to see where the money went and whether it reached a suspect account.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 1,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code, citing TX-1067154. Checking the transfer to see where the money went and whether it reached a suspect account.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code under a fake scholarship story. Before any freeze I need to trace the reported transfer to see where the money went and whether it reached a suspect account.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 2,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code under a fake scholarship story. Before any freeze I need to trace the reported transfer to see where the money went and whether it reached a suspect account.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account after a scammer obtained a code, claiming a scholarship. Checking the referenced transfer to see where the money went and whether it reached a suspect account.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 3,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account after a scammer obtained a code, claiming a scholarship. Checking the referenced transfer to see where the money went and whether it reached a suspect account.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported amount reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported amount reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code, citing TX-1067154. Checking the transfer to see where the money went and whether it reached a suspect account.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 4,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code, citing TX-1067154. Checking the transfer to see where the money went and whether it reached a suspect account.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account after a scammer obtained a code, claiming a scholarship. I need the trace of TX-1067154 to see where the money went and whether it reached a suspect account.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 5,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account after a scammer obtained a code, claiming a scholarship. I need the trace of TX-1067154 to see where the money went and whether it reached a suspect account.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Trace of TX-1067154 showing the receiving account and amount.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Trace of TX-1067154 showing the receiving account and amount.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code, citing TX-1067154. Checking the transfer to see where the money went and whether it reached a suspect account.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 6,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code, citing TX-1067154. Checking the transfer to see where the money went and whether it reached a suspect account.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code, citing transfer TX-1067154. Looking up the transfer to see where the money went and whether it reached a suspect account.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 7,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code, citing transfer TX-1067154. Looking up the transfer to see where the money went and whether it reached a suspect account.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code, citing transfer TX-1067154. Looking up the transfer to see where the money went and whether it reached a suspect account.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 8,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code, citing transfer TX-1067154. Looking up the transfer to see where the money went and whether it reached a suspect account.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code under a scholarship pretext. Need to trace the reported transfer to see where the money went before any freeze request.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 9,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code under a scholarship pretext. Need to trace the reported transfer to see where the money went before any freeze request.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code under a scholarship pretext. Looking up the reported transfer to see where the money went and whether it reached a suspect account.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 10,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code under a scholarship pretext. Looking up the reported transfer to see where the money went and whether it reached a suspect account.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the transfer record for TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account after a scammer obtained a code, promising a scholarship. Need to trace the reported transfer to see where the money went before deciding on any freeze.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 11,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account after a scammer obtained a code, promising a scholarship. Need to trace the reported transfer to see where the money went before deciding on any freeze.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account after a scammer obtained a code, promising a scholarship. Need to trace the reported transfer to see where the money went before deciding on any freeze.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 12,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account after a scammer obtained a code, promising a scholarship. Need to trace the reported transfer to see where the money went before deciding on any freeze.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code under a fake scholarship story. Checking the reported transfer to see where the money went before deciding on a freeze.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 13,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code under a fake scholarship story. Checking the reported transfer to see where the money went before deciding on a freeze.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the trace of TX-1067154 to see whether the reported money reached a receiving account and where it is now.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the trace of TX-1067154 to see whether the reported money reached a receiving account and where it is now.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller Tasnia Rahman reports 20,000 Tk taken from her Neon account NB-1864 via a scholarship scam (code given to fraudster) referencing TX-1067154. Checking her own account to verify the transfer and account type before any freeze request.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "NB-1864"
+          },
+          "event_n": "6",
+          "iteration": 14,
+          "plan": {
+            "operation": "account",
+            "arguments": {
+              "account_id": "NB-1864"
+            },
+            "summary": "Caller Tasnia Rahman reports 20,000 Tk taken from her Neon account NB-1864 via a scholarship scam (code given to fraudster) referencing TX-1067154. Checking her own account to verify the transfer and account type before any freeze request.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need to verify TX-1067154 reached the account and confirm the account type/balance before requesting a freeze.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need to verify TX-1067154 reached the account and confirm the account type/balance before requesting a freeze.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5fc407e3-0231-4bb8-bf34-58beaa66d431",
+        "kind": "DECISION",
+        "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code, citing transfer TX-1067154. Before any freeze I need to trace the reported transfer to see where the money went and whether it reached a suspect account.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1067154"
+          },
+          "event_n": "6",
+          "iteration": 15,
+          "plan": {
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1067154"
+            },
+            "summary": "Caller reports 20,000 Tk taken from her Neon account NB-1864 after a scammer obtained a code, citing transfer TX-1067154. Before any freeze I need to trace the reported transfer to see where the money went and whether it reached a suspect account.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Trace of TX-1067154 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      }
+    ],
+    "errors": []
+  },
+  "elapsed_s": 105.5,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-2",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-2",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-2",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-2",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-2",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "starts_at": "2027-01-01T22:50:00+06:00",
+        "ends_at": "2027-01-01T23:55:00+06:00",
+        "seconds_per_minute": 9.0
+      },
+      {
+        "run_id": "R-2",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T22:56:00+06:00",
+        "id": "MSG-115",
+        "bank": "NEON",
+        "customer": {
+          "id": "C-131",
+          "name": "Tasnia Rahman",
+          "accounts": [
+            "NB-1864"
+          ]
+        },
+        "text": "amar semester fee er 20 hajar taka gese!! ekjon scholarship er kotha bole code nilo, ekhon phone dhore na. please help",
+        "transfer_ref": "TX-1067154",
+        "attachments": []
+      },
+      {
+        "run_id": "R-2",
+        "n": 7,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-01T23:00:48+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T05:04:54.251842+00:00"
+}

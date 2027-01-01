@@ -1,0 +1,32 @@
+flowchart TD
+    Event[Webhook arrives] --> Auth{Valid City key & event?}
+    Auth -->|No| Reject[401 / 422]
+    Auth -->|Connection check| ACK[200]
+    Auth -->|Yes| Persist[Persist event · unique run UUID / n]
+    Persist --> ACK
+    Persist --> Worker[Dispatch asynchronously in run order]
+    Worker --> Triage[DeepSeek triage · untrusted claims isolated]
+    Triage -->|Noncase| Reply[Generic privacy-safe reply]
+    Triage --> Investigate[Read accounts / trace transfers / read caller PDFs]
+    Investigate --> Evidence{Enough verified evidence?}
+    Evidence -->|No| Ask[ASK_CALLER / watch account]
+    Ask --> Result[ACTION_RESULT / CALLER_UPDATE / TRANSFER_SEEN]
+    Result --> Investigate
+    Evidence -->|Yes| Validate[CN-01 · exact bank limits · privacy · honest shop · court holds]
+    Validate -->|Blocked| Unsure[Persist visible validation reason]
+    Unsure --> Investigate
+    Validate --> Outbox[Commit action intent & idempotency key]
+    Outbox --> Send[City action request]
+    Send -->|503 / 504| Retry[Retry same key]
+    Retry --> Send
+    Send --> Result
+    Result --> Temporary{Temporary / under review freeze?}
+    Temporary -->|Yes| Watch[Collect missing GD · renew · confirm before expiry]
+    Watch --> Validate
+    Temporary -->|No pending actions| Close[Close case with recorded outcome & evidence]
+    RuleChange[RULE_CHANGE] --> Override[Persist run-scoped replacement & withdrawal]
+    Override --> Validate
+    Restart[Backend restart] --> Recover[Load active runs · fetch inbox after contiguous cursor]
+    Recover --> Worker
+    Restart --> Resume[Resume checkpoints / pending action keys / freeze watches]
+    Resume --> Investigate

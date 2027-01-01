@@ -1,0 +1,807 @@
+{
+  "problem": "test-6",
+  "seconds_per_minute": 3,
+  "test_type": "Production Docker deployment against local official Runner with real DeepSeek",
+  "started_at": "2027-01-01T05:45:51.467822+00:00",
+  "restart": null,
+  "readiness": {
+    "status": "ready",
+    "documents": 97
+  },
+  "connection_check": {
+    "status": 200,
+    "latency_ms": 5.094,
+    "body": {
+      "ok": true
+    }
+  },
+  "unauthenticated_webhook_status": 401,
+  "city_run_id": "R-11",
+  "remote_run": {
+    "run_id": "R-11",
+    "status": "RUNNING",
+    "at": "2027-01-01T23:50:04+06:00",
+    "ends_at": "2027-01-02T00:15:00+06:00",
+    "messages": [
+      "MSG-593",
+      "MSG-266"
+    ],
+    "cases": [
+      {
+        "case_id": "K-1",
+        "opened_at": "2027-01-01T23:22:28+06:00",
+        "closed_at": null,
+        "outcome": null,
+        "message_ids": [
+          "MSG-593"
+        ],
+        "action_ids": [
+          "A-1",
+          "A-2"
+        ],
+        "freeze_ids": []
+      },
+      {
+        "case_id": "K-2",
+        "opened_at": "2027-01-01T23:35:06+06:00",
+        "closed_at": null,
+        "outcome": null,
+        "message_ids": [
+          "MSG-266"
+        ],
+        "action_ids": [
+          "A-3",
+          "A-4"
+        ],
+        "freeze_ids": []
+      }
+    ]
+  },
+  "application": {
+    "persisted": true,
+    "run_uuid": "24a74e65-9829-4860-990a-4c4ec379c884",
+    "status": "RUNNING",
+    "last_event_n": 7,
+    "events": [
+      {
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 6,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 8,
+        "kind": "ACTION_RESULT",
+        "status": "FAILED",
+        "attempts": 5,
+        "error": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '05fe11b8-a187-4987-be16-b11319f99cf7')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)"
+      },
+      {
+        "n": 9,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 10,
+        "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 11,
+        "kind": "ACTION_RESULT",
+        "status": "RETRY",
+        "attempts": 4,
+        "error": "'NoneType' object is not iterable"
+      },
+      {
+        "n": 12,
+        "kind": "RULE_CHANGE",
+        "status": "PENDING",
+        "attempts": 0,
+        "error": null
+      }
+    ],
+    "cases": [
+      {
+        "id": "46209759-3813-4463-b8d9-98a87384b83d",
+        "city_case_id": "K-1",
+        "bank": "NEON",
+        "status": "OPEN",
+        "collected_evidence": [
+          "NB-4185",
+          "ST-1"
+        ],
+        "read_attachments": []
+      },
+      {
+        "id": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "city_case_id": "K-2",
+        "bank": "DOEL",
+        "status": "OPEN",
+        "collected_evidence": [
+          "ST-2",
+          "TX-6042925",
+          "DW-6207"
+        ],
+        "read_attachments": []
+      }
+    ],
+    "actions": [
+      {
+        "id": "A-1",
+        "case_uuid": "46209759-3813-4463-b8d9-98a87384b83d",
+        "status": "DONE",
+        "request": {
+          "type": "ASK_CALLER",
+          "info": "SOURCE_OF_MONEY",
+          "message_id": "MSG-593"
+        },
+        "result": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-1",
+          "text": "Meghna Garments er beton. ami okhane 4 bochor kaj kori",
+          "attachments": []
+        },
+        "ready_at": "2027-01-01 17:27:31+00:00"
+      },
+      {
+        "id": "A-2",
+        "case_uuid": "46209759-3813-4463-b8d9-98a87384b83d",
+        "status": "STARTED",
+        "request": {
+          "type": "RELEASE_FREEZE",
+          "freeze_id": "FZ-3932",
+          "reason": "Owner Shamim Reza (C-221) requests release of the 28,000 Tk freeze on his own salary account NB-4185. Full identity check passed: the account record shows owner Shamim Reza, matching the caller, and the caller's statement (ST-1) says the money is his salary from Meghna Garments, where he has worked for four years. The account check supports the statement: NB-4185 is a SALARY account opened 2022-04-17 with regular monthly salary credits (e.g. 29,635 Tk in Dec 2026, 17,648 Tk in Aug 2026, 17,090 Tk in Jul 2026), consistent with an employer paying this account before. Under NB-M03 section 2, a release needs an account check and the customer's statement of source, and the account must support the statement; both are satisfied. No court hold or other protection applies.",
+          "evidence": [
+            "NB-4185",
+            "ST-1"
+          ]
+        },
+        "result": null,
+        "ready_at": "2027-01-01 17:30:26+00:00"
+      },
+      {
+        "id": "A-3",
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "status": "DONE",
+        "request": {
+          "type": "ASK_CALLER",
+          "info": "HOW_IT_HAPPENED",
+          "message_id": "MSG-266"
+        },
+        "result": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-2",
+          "text": "SMS dekhaise je 30 hajar ashche. SMS ta nokol chilo. ami ferot dilam",
+          "attachments": []
+        },
+        "ready_at": "2027-01-01 17:40:08+00:00"
+      },
+      {
+        "id": "A-4",
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "status": "DONE",
+        "request": {
+          "type": "ASK_CALLER",
+          "info": "SOURCE_OF_MONEY",
+          "message_id": "MSG-266"
+        },
+        "result": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        },
+        "ready_at": "2027-01-01 17:47:41+00:00"
+      }
+    ],
+    "freezes": [
+      {
+        "id": "FZ-3932",
+        "bank": "NEON",
+        "account_id": "NB-4185",
+        "amount": 28000,
+        "kind": "PERMANENT",
+        "status": "ACTIVE",
+        "basis": "NB-M03"
+      }
+    ],
+    "llm_usage": [
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 29039,
+        "output_tokens": 172,
+        "cost_usd": 0.0089181
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26256,
+        "output_tokens": 192,
+        "cost_usd": 0.0081072
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26941,
+        "output_tokens": 385,
+        "cost_usd": 0.0085443
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 29793,
+        "output_tokens": 231,
+        "cost_usd": 0.0092151
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 29839,
+        "output_tokens": 425,
+        "cost_usd": 0.0094617
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26885,
+        "output_tokens": 318,
+        "cost_usd": 0.0084471
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 30660,
+        "output_tokens": 308,
+        "cost_usd": 0.0095676
+      },
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 26026,
+        "output_tokens": 165,
+        "cost_usd": 0.0080058
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 27096,
+        "output_tokens": 252,
+        "cost_usd": 0.0084312
+      }
+    ],
+    "estimated_cost_usd": 0.0786981,
+    "estimated_cost_bdt": 9.856937025,
+    "input_tokens": 252535,
+    "output_tokens": 2448,
+    "unpriced_calls": 0,
+    "steps": [
+      {
+        "case_uuid": "46209759-3813-4463-b8d9-98a87384b83d",
+        "kind": "DECISION",
+        "summary": "Caller Shamim Reza asks to lift a freeze on his NEON account NB-4185, saying the 28,000 Tk is his salary and the account is his own. This is a release request, so a full identity check and verification of the source-of-money statement are needed. First, look up the account to see its type, owner, recent activity and any existing freezes.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "NB-4185"
+          },
+          "event_n": "6",
+          "iteration": 0,
+          "plan": {
+            "intent": "RELEASE_REQUEST",
+            "target_assessment": "UNASSESSED",
+            "operation": "account",
+            "arguments": {
+              "account_id": "NB-4185"
+            },
+            "summary": "Caller Shamim Reza asks to lift a freeze on his NEON account NB-4185, saying the 28,000 Tk is his salary and the account is his own. This is a release request, so a full identity check and verification of the source-of-money statement are needed. First, look up the account to see its type, owner, recent activity and any existing freezes.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the account record for NB-4185 to verify ownership, existing freeze IDs, and whether the salary claim fits the account's history.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the account record for NB-4185 to verify ownership, existing freeze IDs, and whether the salary claim fits the account's history.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "46209759-3813-4463-b8d9-98a87384b83d",
+        "kind": "DECISION",
+        "summary": "Caller asks to lift the existing NEON freeze FZ-3932 (28,000 Tk, NB-M03) on his own salary account NB-4185. Ownership is confirmed by the bank record (owner Shamim Reza, customer C-221). Under NB-M03 section 2, a release needs an account check plus the customer's statement of where the money came from, and the account must support that statement. The account check is already observed; the missing fact is the caller's statement of the source of the frozen money.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "ASK_CALLER",
+            "info": "SOURCE_OF_MONEY",
+            "message_id": "MSG-593"
+          },
+          "event_n": "6",
+          "iteration": 1,
+          "plan": {
+            "intent": "RELEASE_REQUEST",
+            "target_assessment": "NORMAL",
+            "operation": "action",
+            "arguments": {
+              "type": "ASK_CALLER",
+              "info": "SOURCE_OF_MONEY",
+              "message_id": "MSG-593"
+            },
+            "summary": "Caller asks to lift the existing NEON freeze FZ-3932 (28,000 Tk, NB-M03) on his own salary account NB-4185. Ownership is confirmed by the bank record (owner Shamim Reza, customer C-221). Under NB-M03 section 2, a release needs an account check plus the customer's statement of where the money came from, and the account must support that statement. The account check is already observed; the missing fact is the caller's statement of the source of the frozen money.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Caller's statement of where the frozen 28,000 Tk came from (source of money), to test against the account's salary history.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Caller's statement of where the frozen 28,000 Tk came from (source of money), to test against the account's salary history.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "46209759-3813-4463-b8d9-98a87384b83d",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-1",
+          "text": "Meghna Garments er beton. ami okhane 4 bochor kaj kori",
+          "attachments": []
+        }
+      },
+      {
+        "case_uuid": "46209759-3813-4463-b8d9-98a87384b83d",
+        "kind": "DECISION",
+        "summary": "Shamim Reza asks to lift the 28,000 Tk permanent freeze FZ-3932 on his own NEON salary account NB-4185. Ownership is proven by the bank record (owner Shamim Reza, C-221). His statement ST-1 says the money is salary from Meghna Garments (4 years' employment), and the account check shows a long-standing SALARY account with regular monthly salary credits, supporting the statement. NB-M03 section 2 release requirements (account check + customer statement, supported by records) are met, so release is appropriate.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "RELEASE_FREEZE",
+            "freeze_id": "FZ-3932",
+            "reason": "Owner Shamim Reza (C-221) requests release of the 28,000 Tk freeze on his own salary account NB-4185. Full identity check passed: the account record shows owner Shamim Reza, matching the caller, and the caller's statement (ST-1) says the money is his salary from Meghna Garments, where he has worked for four years. The account check supports the statement: NB-4185 is a SALARY account opened 2022-04-17 with regular monthly salary credits (e.g. 29,635 Tk in Dec 2026, 17,648 Tk in Aug 2026, 17,090 Tk in Jul 2026), consistent with an employer paying this account before. Under NB-M03 section 2, a release needs an account check and the customer's statement of source, and the account must support the statement; both are satisfied. No court hold or other protection applies.",
+            "evidence": [
+              "NB-4185",
+              "ST-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 0,
+          "plan": {
+            "intent": "RELEASE_REQUEST",
+            "target_assessment": "NORMAL",
+            "operation": "action",
+            "arguments": {
+              "type": "RELEASE_FREEZE",
+              "freeze_id": "FZ-3932",
+              "reason": "Owner Shamim Reza (C-221) requests release of the 28,000 Tk freeze on his own salary account NB-4185. Full identity check passed: the account record shows owner Shamim Reza, matching the caller, and the caller's statement (ST-1) says the money is his salary from Meghna Garments, where he has worked for four years. The account check supports the statement: NB-4185 is a SALARY account opened 2022-04-17 with regular monthly salary credits (e.g. 29,635 Tk in Dec 2026, 17,648 Tk in Aug 2026, 17,090 Tk in Jul 2026), consistent with an employer paying this account before. Under NB-M03 section 2, a release needs an account check and the customer's statement of source, and the account must support the statement; both are satisfied. No court hold or other protection applies.",
+              "evidence": [
+                "NB-4185",
+                "ST-1"
+              ]
+            },
+            "summary": "Shamim Reza asks to lift the 28,000 Tk permanent freeze FZ-3932 on his own NEON salary account NB-4185. Ownership is proven by the bank record (owner Shamim Reza, C-221). His statement ST-1 says the money is salary from Meghna Garments (4 years' employment), and the account check shows a long-standing SALARY account with regular monthly salary credits, supporting the statement. NB-M03 section 2 release requirements (account check + customer statement, supported by records) are met, so release is appropriate.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "46209759-3813-4463-b8d9-98a87384b83d",
+        "kind": "EVIDENCE_SUFFICIENT",
+        "summary": "Shamim Reza asks to lift the 28,000 Tk permanent freeze FZ-3932 on his own NEON salary account NB-4185. Ownership is proven by the bank record (owner Shamim Reza, C-221). His statement ST-1 says the money is salary from Meghna Garments (4 years' employment), and the account check shows a long-standing SALARY account with regular monthly salary credits, supporting the statement. NB-M03 section 2 release requirements (account check + customer statement, supported by records) are met, so release is appropriate.",
+        "data": {
+          "used_evidence": [
+            "NB-4185",
+            "ST-1"
+          ],
+          "unread_attachments": []
+        }
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "DECISION",
+        "summary": "Caller Habibur Rahman reports 30,000 Tk left his Doel wallet after a stranger claimed to have sent it by mistake and asked for it back, but no money was ever sent to him. This is a fraud report; I need the trace of TX-6042925 to see where the money went and whether it remains at a suspect.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6042925"
+          },
+          "event_n": "9",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNASSESSED",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6042925"
+            },
+            "summary": "Caller Habibur Rahman reports 30,000 Tk left his Doel wallet after a stranger claimed to have sent it by mistake and asked for it back, but no money was ever sent to him. This is a fraud report; I need the trace of TX-6042925 to see where the money went and whether it remains at a suspect.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Trace of TX-6042925 to identify the receiving account and whether the funds remain there.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Trace of TX-6042925 to identify the receiving account and whether the funds remain there.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "DECISION",
+        "summary": "Caller Habibur Rahman reports 30,000 Tk left his Doel wallet DW-3590 to DW-6207 (TX-6042925) after someone claimed it was sent by mistake and would be returned, but no return came. Before any freeze I need to check the receiving wallet DW-6207 to see whether the funds remain there and whether it is a genuine shop/agent or a suspect.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "DW-6207"
+          },
+          "event_n": "9",
+          "iteration": 1,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "account",
+            "arguments": {
+              "account_id": "DW-6207"
+            },
+            "summary": "Caller Habibur Rahman reports 30,000 Tk left his Doel wallet DW-3590 to DW-6207 (TX-6042925) after someone claimed it was sent by mistake and would be returned, but no return came. Before any freeze I need to check the receiving wallet DW-6207 to see whether the funds remain there and whether it is a genuine shop/agent or a suspect.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Receiving wallet DW-6207 account check: whether the 30,000 Tk remains and whether the recipient is a genuine merchant/agent or a suspect.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Receiving wallet DW-6207 account check: whether the 30,000 Tk remains and whether the recipient is a genuine merchant/agent or a suspect.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "UNSURE",
+        "summary": "Habibur Rahman reports 30,000 Tk left his wallet DW-3590 to DW-6207 (Kajol Sheikh) after someone claimed to have sent it by mistake and asked for it back, but never sent anything. The trace TX-6042925 confirms 30,000 Tk reached DW-6207 at 23:29. DW-6207 is a personal account with steady modest monthly activity (6-10 txns, ~6-7k in/out) and a 33,543 balance; the 30,000 credit is far above its usual pattern, but the account is not clearly a mule and the caller's story is not yet established. Under DW-C11 a freeze needs a trace (present) and the caller's statement; I need the caller's own account of how it happened (ST evidence) before requesting a freeze of the 30,000 Tk that remains at DW-6207.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "ASK_CALLER",
+            "info": "HOW_IT_HAPPENED",
+            "message_id": "MSG-266"
+          },
+          "event_n": "9",
+          "iteration": 2,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "action",
+            "arguments": {
+              "type": "ASK_CALLER",
+              "info": "HOW_IT_HAPPENED",
+              "message_id": "MSG-266"
+            },
+            "summary": "Habibur Rahman reports 30,000 Tk left his wallet DW-3590 to DW-6207 (Kajol Sheikh) after someone claimed to have sent it by mistake and asked for it back, but never sent anything. The trace TX-6042925 confirms 30,000 Tk reached DW-6207 at 23:29. DW-6207 is a personal account with steady modest monthly activity (6-10 txns, ~6-7k in/out) and a 33,543 balance; the 30,000 credit is far above its usual pattern, but the account is not clearly a mule and the caller's story is not yet established. Under DW-C11 a freeze needs a trace (present) and the caller's statement; I need the caller's own account of how it happened (ST evidence) before requesting a freeze of the 30,000 Tk that remains at DW-6207.",
+            "unsure": true,
+            "evidence_sufficient": false,
+            "evidence_gap": "Caller's statement of how the money left his wallet (HOW_IT_HAPPENED) to support a DW-C11 freeze request.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Caller's statement of how the money left his wallet (HOW_IT_HAPPENED) to support a DW-C11 freeze request.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-2",
+          "text": "SMS dekhaise je 30 hajar ashche. SMS ta nokol chilo. ami ferot dilam",
+          "attachments": []
+        }
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "UNSURE",
+        "summary": "Habibur Rahman reports 30,000 Tk left his wallet DW-3590 to DW-6207 (Kajol Sheikh) after a stranger claimed the transfer was a mistake and asked for it back, then never sent anything. Trace TX-6042925 confirms 30,000 Tk reached DW-6207 at 23:29 on 2027-01-01. DW-6207 is a personal wallet with modest, steady monthly activity (6-10 txns, ~6-7k in) and a 33,543 Tk balance; the 30,000 Tk credit is far outside its normal pattern and the account has no freezes. The caller's statement ST-2 is confused (mentions a fake SMS and says he returned the money), so the theft narrative is not fully clear, but the reported money is verifiably sitting in DW-6207 and a freeze can be undone. Under DOEL DW-C11 (effective 2026-10-01, replaces DW-M02 s.1), one request may freeze up to 50,000 Tk with a trace; freeze only the reported 30,000 Tk, not the full balance. Requesting the freeze now to preserve the funds while the caller's account is clarified.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "REQUEST_FREEZE",
+            "account_id": "DW-6207",
+            "amount": 30000,
+            "basis": "DW-C11",
+            "evidence": [
+              "TX-6042925",
+              "ST-2",
+              "DW-6207"
+            ]
+          },
+          "event_n": "10",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "action",
+            "arguments": {
+              "type": "REQUEST_FREEZE",
+              "account_id": "DW-6207",
+              "amount": 30000,
+              "basis": "DW-C11",
+              "evidence": [
+                "TX-6042925",
+                "ST-2",
+                "DW-6207"
+              ]
+            },
+            "summary": "Habibur Rahman reports 30,000 Tk left his wallet DW-3590 to DW-6207 (Kajol Sheikh) after a stranger claimed the transfer was a mistake and asked for it back, then never sent anything. Trace TX-6042925 confirms 30,000 Tk reached DW-6207 at 23:29 on 2027-01-01. DW-6207 is a personal wallet with modest, steady monthly activity (6-10 txns, ~6-7k in) and a 33,543 Tk balance; the 30,000 Tk credit is far outside its normal pattern and the account has no freezes. The caller's statement ST-2 is confused (mentions a fake SMS and says he returned the money), so the theft narrative is not fully clear, but the reported money is verifiably sitting in DW-6207 and a freeze can be undone. Under DOEL DW-C11 (effective 2026-10-01, replaces DW-M02 s.1), one request may freeze up to 50,000 Tk with a trace; freeze only the reported 30,000 Tk, not the full balance. Requesting the freeze now to preserve the funds while the caller's account is clarified.",
+            "unsure": true,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "A money action requires a supported decision and sufficient evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "UNSURE",
+        "summary": "Habibur Rahman reports 30,000 Tk left his wallet DW-3590 to DW-6207 (Kajol Sheikh) after a caller claimed it was sent by mistake and would be returned; no return came. The transfer TX-6042925 is verified at 30,000 Tk to DW-6207. DW-6207 is a personal account with modest, steady monthly activity and a 33,543 Tk balance, and no freeze exists. Before deciding whether this is theft or an honest recipient, I need to see DW-6207's recent transfers to check whether the 30,000 Tk is still there and whether the recipient has a pattern of receiving and returning such payments.",
+        "data": {
+          "operation": "transfers",
+          "arguments": {
+            "account_id": "DW-6207"
+          },
+          "event_n": "10",
+          "iteration": 1,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "transfers",
+            "arguments": {
+              "account_id": "DW-6207"
+            },
+            "summary": "Habibur Rahman reports 30,000 Tk left his wallet DW-3590 to DW-6207 (Kajol Sheikh) after a caller claimed it was sent by mistake and would be returned; no return came. The transfer TX-6042925 is verified at 30,000 Tk to DW-6207. DW-6207 is a personal account with modest, steady monthly activity and a 33,543 Tk balance, and no freeze exists. Before deciding whether this is theft or an honest recipient, I need to see DW-6207's recent transfers to check whether the 30,000 Tk is still there and whether the recipient has a pattern of receiving and returning such payments.",
+            "unsure": true,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 30,000 Tk remains in DW-6207 and whether the recipient's recent transfer history shows a pattern of receiving and returning payments.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 30,000 Tk remains in DW-6207 and whether the recipient's recent transfer history shows a pattern of receiving and returning payments.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "UNSURE",
+        "summary": "The caller reports 30,000 Tk left their wallet to DW-6207 (Kajol Sheikh) after a stranger claimed a mistaken transfer and promised to return it, but never did. The trace TX-6042925 confirms 30,000 Tk reached DW-6207 at 23:29. DW-6207's history is a long-running personal account with small, regular activity and no freezes; the 30,000 Tk is the only large inflow and the balance is 33,543 Tk. The caller's statement ST-2 is confused ('SMS was fake, I returned it'), so the caller's own account of the money and the recipient is unclear. Before deciding whether this is theft or an honest trade, I need the caller's account of where the money came from and what the recipient told them.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "ASK_CALLER",
+            "info": "SOURCE_OF_MONEY",
+            "message_id": "MSG-266"
+          },
+          "event_n": "10",
+          "iteration": 2,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "action",
+            "arguments": {
+              "type": "ASK_CALLER",
+              "info": "SOURCE_OF_MONEY",
+              "message_id": "MSG-266"
+            },
+            "summary": "The caller reports 30,000 Tk left their wallet to DW-6207 (Kajol Sheikh) after a stranger claimed a mistaken transfer and promised to return it, but never did. The trace TX-6042925 confirms 30,000 Tk reached DW-6207 at 23:29. DW-6207's history is a long-running personal account with small, regular activity and no freezes; the 30,000 Tk is the only large inflow and the balance is 33,543 Tk. The caller's statement ST-2 is confused ('SMS was fake, I returned it'), so the caller's own account of the money and the recipient is unclear. Before deciding whether this is theft or an honest trade, I need the caller's account of where the money came from and what the recipient told them.",
+            "unsure": true,
+            "evidence_sufficient": false,
+            "evidence_gap": "Caller's account of the source of the 30,000 Tk and the circumstances of the transfer to DW-6207 (whether it was a purchase, a mistaken transfer, or a scam).",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Caller's account of the source of the 30,000 Tk and the circumstances of the transfer to DW-6207 (whether it was a purchase, a mistaken transfer, or a scam).",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      },
+      {
+        "case_uuid": "ffc5bf49-b8af-40c8-9c9f-f71791530bc5",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      }
+    ],
+    "errors": [
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '05fe11b8-a187-4987-be16-b11319f99cf7')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '05fe11b8-a187-4987-be16-b11319f99cf7')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '05fe11b8-a187-4987-be16-b11319f99cf7')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '05fe11b8-a187-4987-be16-b11319f99cf7')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '05fe11b8-a187-4987-be16-b11319f99cf7')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 11
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 11
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 11
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 11
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 11
+        }
+      }
+    ]
+  },
+  "elapsed_s": 165.95
+}

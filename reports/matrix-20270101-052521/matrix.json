@@ -1,0 +1,338 @@
+{
+  "seconds_per_minute": 9,
+  "concurrency": 2,
+  "started_at": "2027-01-01T05:25:21.133910+00:00",
+  "status": "RUNNING",
+  "scenarios": [
+    {
+      "problem": "test-2",
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T05:25:21.134919+00:00",
+      "run_id": "R-7",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-052522-test-2-4996c8\\report.json",
+      "progress": {
+        "elapsed_s": 587.73,
+        "city_time": "2027-01-01T23:55:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 10
+        },
+        "cases": {
+          "OPEN": 1,
+          "RECOVERED": 1,
+          "REPLIED": 1
+        },
+        "actions": 1,
+        "freezes": [
+          {
+            "id": "FZ-1",
+            "bank": "BCB",
+            "account_id": "BC-8204",
+            "amount": 18500,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "BC-M04"
+          }
+        ],
+        "llm_calls": 23,
+        "estimated_cost_usd": 0.1942509,
+        "errors": 0
+      },
+      "result": {
+        "finished": "R-7",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-052522-test-2-4996c8\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 10
+        },
+        "cases": {
+          "OPEN": 1,
+          "RECOVERED": 1,
+          "REPLIED": 1
+        },
+        "actions": 1,
+        "freezes": [
+          {
+            "id": "FZ-1",
+            "bank": "BCB",
+            "account_id": "BC-8204",
+            "amount": 18500,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "BC-M04"
+          }
+        ],
+        "llm_calls": 23,
+        "estimated_cost_usd": 0.1942509,
+        "errors": 0
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T05:35:12.433420+00:00",
+      "outcomes": [
+        "OPEN",
+        "RECOVERED",
+        "REPLIED"
+      ],
+      "event_statuses": {
+        "DONE": 10,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 0
+      },
+      "llm_calls": 23,
+      "estimated_cost_usd": 0.1942509,
+      "recorded_error_count": 0,
+      "all_cases_closed": true,
+      "timed_out": false
+    },
+    {
+      "problem": "test-3",
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T05:25:21.147988+00:00",
+      "run_id": "R-8",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-052522-test-3-a32936\\report.json",
+      "progress": {
+        "elapsed_s": 677.59,
+        "city_time": "2027-01-02T00:05:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8
+        },
+        "cases": {
+          "REPLIED": 2
+        },
+        "actions": 0,
+        "freezes": [],
+        "llm_calls": 3,
+        "estimated_cost_usd": 0.0214569,
+        "errors": 0
+      },
+      "result": {
+        "finished": "R-8",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-052522-test-3-a32936\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8
+        },
+        "cases": {
+          "REPLIED": 2
+        },
+        "actions": 0,
+        "freezes": [],
+        "llm_calls": 3,
+        "estimated_cost_usd": 0.0214569,
+        "errors": 0
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T05:36:42.630387+00:00",
+      "outcomes": [
+        "REPLIED",
+        "REPLIED"
+      ],
+      "event_statuses": {
+        "DONE": 8,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 0
+      },
+      "llm_calls": 3,
+      "estimated_cost_usd": 0.0214569,
+      "recorded_error_count": 0,
+      "all_cases_closed": true,
+      "timed_out": false
+    },
+    {
+      "problem": "test-4",
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T05:35:12.449834+00:00",
+      "run_id": "R-9",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-053514-test-4-95c716\\report.json",
+      "progress": {
+        "elapsed_s": 632.8,
+        "city_time": "2027-01-02T00:05:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 14,
+          "FAILED": 2
+        },
+        "cases": {
+          "OPEN": 3,
+          "RECOVERED": 1
+        },
+        "actions": 6,
+        "freezes": [
+          {
+            "id": "FZ-1",
+            "bank": "BCB",
+            "account_id": "BC-8836",
+            "amount": 130000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "BC-M04"
+          }
+        ],
+        "llm_calls": 33,
+        "estimated_cost_usd": 0.3009534,
+        "errors": 11
+      },
+      "result": {
+        "finished": "R-9",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-053514-test-4-95c716\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 14,
+          "FAILED": 2
+        },
+        "cases": {
+          "OPEN": 3,
+          "RECOVERED": 1
+        },
+        "actions": 6,
+        "freezes": [
+          {
+            "id": "FZ-1",
+            "bank": "BCB",
+            "account_id": "BC-8836",
+            "amount": 130000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "BC-M04"
+          }
+        ],
+        "llm_calls": 33,
+        "estimated_cost_usd": 0.3009534,
+        "errors": 11
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T05:45:48.667778+00:00",
+      "outcomes": [
+        "OPEN",
+        "RECOVERED",
+        "OPEN",
+        "OPEN"
+      ],
+      "event_statuses": {
+        "DONE": 14,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 2
+      },
+      "llm_calls": 33,
+      "estimated_cost_usd": 0.3009534,
+      "recorded_error_count": 11,
+      "all_cases_closed": false,
+      "timed_out": false
+    },
+    {
+      "problem": "test-5",
+      "status": "RUNNING",
+      "started_at": "2027-01-01T05:36:42.640744+00:00",
+      "run_id": "R-10",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-053644-test-5-421cca\\report.json",
+      "progress": {
+        "elapsed_s": 707.84,
+        "city_time": "2027-01-02T00:13:33+06:00",
+        "status": "RUNNING",
+        "events": {
+          "DONE": 9
+        },
+        "cases": {
+          "LOST": 2
+        },
+        "actions": 2,
+        "freezes": [],
+        "llm_calls": 15,
+        "estimated_cost_usd": 0.1413843,
+        "errors": 2
+      }
+    },
+    {
+      "problem": "test-6",
+      "status": "RUNNING",
+      "started_at": "2027-01-01T05:45:48.682818+00:00",
+      "run_id": "R-11",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-054551-test-6-3a3b5b\\report.json",
+      "progress": {
+        "elapsed_s": 165.95,
+        "city_time": "2027-01-01T23:50:04+06:00",
+        "status": "RUNNING",
+        "events": {
+          "DONE": 9,
+          "FAILED": 1,
+          "RETRY": 1,
+          "PENDING": 1
+        },
+        "cases": {
+          "OPEN": 2
+        },
+        "actions": 4,
+        "freezes": [
+          {
+            "id": "FZ-3932",
+            "bank": "NEON",
+            "account_id": "NB-4185",
+            "amount": 28000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "NB-M03"
+          }
+        ],
+        "llm_calls": 9,
+        "estimated_cost_usd": 0.0786981,
+        "errors": 10
+      }
+    },
+    {
+      "problem": "test-7",
+      "status": "QUEUED"
+    },
+    {
+      "problem": "test-8",
+      "status": "QUEUED"
+    },
+    {
+      "problem": "D2",
+      "status": "QUEUED"
+    },
+    {
+      "problem": "D3",
+      "status": "QUEUED"
+    },
+    {
+      "problem": "D4",
+      "status": "QUEUED"
+    },
+    {
+      "problem": "D5",
+      "status": "QUEUED"
+    },
+    {
+      "problem": "D6",
+      "status": "QUEUED"
+    },
+    {
+      "problem": "D7",
+      "status": "QUEUED"
+    },
+    {
+      "problem": "D8",
+      "status": "QUEUED"
+    },
+    {
+      "problem": "D9",
+      "status": "QUEUED"
+    },
+    {
+      "problem": "D10",
+      "status": "QUEUED"
+    },
+    {
+      "problem": "D11",
+      "status": "QUEUED"
+    },
+    {
+      "problem": "D12",
+      "status": "QUEUED"
+    }
+  ]
+}

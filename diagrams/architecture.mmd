@@ -1,0 +1,28 @@
+flowchart LR
+    City[Byte City Runner / Evaluator] -->|Bearer CITY_KEY · 10 event kinds| Webhook
+    subgraph Backend[Python 3.12 · FastAPI · uv]
+      Webhook[POST /events · commit then ACK] --> Queue[Postgres event queue · deduplication]
+      Queue --> Dispatcher[Per-run dispatcher · advisory lock]
+      Dispatcher --> Graph[LangGraph investigation]
+      Rules[97 documents · CN-01 precedence · run overrides] --> Graph
+      Notices[Live notices & officer corrections] --> Graph
+      Graph --> Guard[Deterministic bank & evidence guard]
+      Guard --> Outbox[Durable action outbox · stable idempotency key]
+      Outbox --> Client[City client · 9 requests/s/run · bounded retries]
+      Watcher[Freeze watcher · confirm / collect GD / renew] --> Guard
+      Recovery[Startup inbox catch-up] --> Queue
+      Graph --> DeepSeek[DeepSeek only · all LLM roles]
+      DeepSeek --> Costs[Actual model & token cost recorder]
+    end
+    Client -->|Official OpenAPI endpoints only| City
+    subgraph Database[PostgreSQL 17 · named volume]
+      AppDB[Application tables · async Alembic]
+      Checkpoints[AsyncPostgresSaver checkpoints]
+    end
+    Graph <--> Checkpoints
+    Queue <--> AppDB
+    Outbox <--> AppDB
+    Costs --> AppDB
+    UI[Next.js · Admin & Bank Portal · React Query / React Flow] --> Proxy[Same-origin API proxy · HttpOnly JWT cookie]
+    Proxy --> RBAC[Server RBAC · current approval status · cross-bank masking]
+    RBAC <--> AppDB

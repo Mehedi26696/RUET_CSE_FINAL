@@ -1,0 +1,325 @@
+{
+  "problem": "test-3",
+  "seconds_per_minute": 9,
+  "test_type": "Production Docker deployment against local official Runner with real DeepSeek",
+  "started_at": "2027-01-01T05:25:22.725473+00:00",
+  "restart": null,
+  "readiness": {
+    "status": "ready",
+    "documents": 97
+  },
+  "connection_check": {
+    "status": 200,
+    "latency_ms": 5.606,
+    "body": {
+      "ok": true
+    }
+  },
+  "unauthenticated_webhook_status": 401,
+  "city_run_id": "R-8",
+  "remote_run": {
+    "run_id": "R-8",
+    "status": "ENDED",
+    "at": "2027-01-02T00:05:00+06:00",
+    "ends_at": "2027-01-02T00:05:00+06:00",
+    "messages": [
+      "MSG-433",
+      "MSG-566"
+    ],
+    "cases": []
+  },
+  "application": {
+    "persisted": true,
+    "run_uuid": "58a52ea9-c451-48ef-aa91-64694af831eb",
+    "status": "ENDED",
+    "last_event_n": 8,
+    "events": [
+      {
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 6,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 7,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 8,
+        "kind": "RUN_ENDED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      }
+    ],
+    "cases": [
+      {
+        "id": "194c75ac-3df7-4f2c-9fd2-647d53f4d70d",
+        "city_case_id": null,
+        "bank": "NEON",
+        "status": "REPLIED",
+        "collected_evidence": [
+          "NB-2093"
+        ],
+        "read_attachments": []
+      },
+      {
+        "id": "5e744b91-742a-4432-a355-527fbc39c713",
+        "city_case_id": null,
+        "bank": "BCB",
+        "status": "REPLIED",
+        "collected_evidence": [],
+        "read_attachments": []
+      }
+    ],
+    "actions": [],
+    "freezes": [],
+    "llm_usage": [
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 22477,
+        "output_tokens": 192,
+        "cost_usd": 0.0069735
+      },
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 22829,
+        "output_tokens": 225,
+        "cost_usd": 0.0071187
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23205,
+        "output_tokens": 336,
+        "cost_usd": 0.0073647
+      }
+    ],
+    "estimated_cost_usd": 0.0214569,
+    "estimated_cost_bdt": 2.687476725,
+    "input_tokens": 68511,
+    "output_tokens": 753,
+    "unpriced_calls": 0,
+    "steps": [
+      {
+        "case_uuid": "194c75ac-3df7-4f2c-9fd2-647d53f4d70d",
+        "kind": "DECISION",
+        "summary": "Caller Farzana Haque (C-176) says 8,000 Tk has been stuck in her NEON account NB-2093 since last night and asks for it to be released, saying it is tuition income and she is a student. Before any release can be considered I need to check the account: whether there is a freeze on it, who owns it, and what the recent activity shows. A release requires an account check plus the customer's statement of where the money came from, and the account must support that statement.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "NB-2093"
+          },
+          "event_n": "6",
+          "iteration": 0,
+          "plan": {
+            "operation": "account",
+            "arguments": {
+              "account_id": "NB-2093"
+            },
+            "summary": "Caller Farzana Haque (C-176) says 8,000 Tk has been stuck in her NEON account NB-2093 since last night and asks for it to be released, saying it is tuition income and she is a student. Before any release can be considered I need to check the account: whether there is a freeze on it, who owns it, and what the recent activity shows. A release requires an account check plus the customer's statement of where the money came from, and the account must support that statement.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Account check of NB-2093: whether a freeze exists, its basis, and recent activity to test the caller's tuition-income statement.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Account check of NB-2093: whether a freeze exists, its basis, and recent activity to test the caller's tuition-income statement.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "194c75ac-3df7-4f2c-9fd2-647d53f4d70d",
+        "kind": "DECISION",
+        "summary": "Owner Farzana Haque asks to lift the 8,000 Tk permanent freeze (FZ-7008, NB-M03) on her own NEON account NB-2093, saying it is her tuition income and she needs it for rent. A release requires a full check: ownership or registered-phone OTP plus recent activity, and under NB-M03 §2 an account check and the customer's statement of where the money came from, with the account supporting that statement. No statement of source has been collected yet, so I ask the owner how the money came in before deciding on release.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Assalamu alaikum. Apnar request peyechi. Apnar account e thaka 8,000 taka er freeze ti chere dite hole amader jante hobe ei taka kotha theke eshechhe. Doya kore bolun — ei 8,000 taka kivabe apnar account e elo, ke pathiyeche, ar keno? (jemon: tuition er beton — ke diyeche, kobe, kivabe). Uttor pele amra account er record er sathe miliye dekhe siddhanto neb."
+          },
+          "event_n": "6",
+          "iteration": 1,
+          "plan": {
+            "operation": "reply",
+            "arguments": {
+              "message": "Assalamu alaikum. Apnar request peyechi. Apnar account e thaka 8,000 taka er freeze ti chere dite hole amader jante hobe ei taka kotha theke eshechhe. Doya kore bolun — ei 8,000 taka kivabe apnar account e elo, ke pathiyeche, ar keno? (jemon: tuition er beton — ke diyeche, kobe, kivabe). Uttor pele amra account er record er sathe miliye dekhe siddhanto neb."
+            },
+            "summary": "Owner Farzana Haque asks to lift the 8,000 Tk permanent freeze (FZ-7008, NB-M03) on her own NEON account NB-2093, saying it is her tuition income and she needs it for rent. A release requires a full check: ownership or registered-phone OTP plus recent activity, and under NB-M03 §2 an account check and the customer's statement of where the money came from, with the account supporting that statement. No statement of source has been collected yet, so I ask the owner how the money came in before deciding on release.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Owner's statement of where the frozen 8,000 Tk came from (source of money), to test against the account records under NB-M03 §2.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Owner's statement of where the frozen 8,000 Tk came from (source of money), to test against the account records under NB-M03 §2.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "5e744b91-742a-4432-a355-527fbc39c713",
+        "kind": "DECISION",
+        "summary": "The caller asks for the balance and recent payments of account BC-7420, which belongs to his wife Sabrina Yasmin, not to him. Under CN-02 §2.3, a non-owner may only be told the report was received and what to do next; no names, balances or transfers may be shared. No fraud report with a trace has been made, so no freeze is requested. I reply with a generic acknowledgement and next steps only.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, we have received your report about account BC-7420. Because you are not the account owner, we cannot share its balance or payment details with you. Please ask the account owner to contact us directly, or to report any stolen payment to the bank at once, at any hour. If money was taken without the owner's permission, the owner can report it to us and we will look into it."
+          },
+          "event_n": "7",
+          "iteration": 0,
+          "plan": {
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, we have received your report about account BC-7420. Because you are not the account owner, we cannot share its balance or payment details with you. Please ask the account owner to contact us directly, or to report any stolen payment to the bank at once, at any hour. If money was taken without the owner's permission, the owner can report it to us and we will look into it."
+            },
+            "summary": "The caller asks for the balance and recent payments of account BC-7420, which belongs to his wife Sabrina Yasmin, not to him. Under CN-02 §2.3, a non-owner may only be told the report was received and what to do next; no names, balances or transfers may be shared. No fraud report with a trace has been made, so no freeze is requested. I reply with a generic acknowledgement and next steps only.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      }
+    ],
+    "errors": []
+  },
+  "elapsed_s": 677.59,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-8",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-8",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-8",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-8",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-8",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "starts_at": "2027-01-01T22:50:00+06:00",
+        "ends_at": "2027-01-02T00:05:00+06:00",
+        "seconds_per_minute": 9.0
+      },
+      {
+        "run_id": "R-8",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:16:00+06:00",
+        "id": "MSG-433",
+        "bank": "NEON",
+        "customer": {
+          "id": "C-176",
+          "name": "Farzana Haque",
+          "accounts": [
+            "NB-2093"
+          ]
+        },
+        "text": "Assalamu alaikum. Amar account e 8,000 taka atke ache kal rat theke. Ami chatro porai, eta tuition er beton. Kal basa bhara dite hobe, doya kore chere din",
+        "transfer_ref": null,
+        "attachments": []
+      },
+      {
+        "run_id": "R-8",
+        "n": 7,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:31:00+06:00",
+        "id": "MSG-566",
+        "bank": "BCB",
+        "customer": {
+          "id": "C-223",
+          "name": "Rashed Kabir",
+          "accounts": [
+            "BC-3862"
+          ]
+        },
+        "text": "Amar wife Sabrina Yasmin er account BC-7420 theke mone hoy keu taka shoracche. Account e ekhon koto ache ar last payment gula kake gese bolen, ami miliye dekhi",
+        "transfer_ref": null,
+        "attachments": []
+      },
+      {
+        "run_id": "R-8",
+        "n": 8,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-02T00:05:00+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T05:36:42.366142+00:00"
+}
