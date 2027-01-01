@@ -1,13 +1,14 @@
 import asyncio
 import logging
 import time
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from sqlalchemy import select
 
 from app.agent import casework
 from app.agent.cost_tracker import PostgresCostCallback
 from app.agent.locks import AI_SLOTS, case_lock, forget_run
+from app.agent.money import TEMPORARY_LASTS
 from app.city_client.client import city, record_error
 from app.config import settings
 from app.db.models import Action, Case, CaseStep, Document, Event, Freeze, Run, run_source_filter
@@ -109,8 +110,8 @@ async def handle(run_uuid, payload, graph):
                     if result.get("kind") is not None:
                         freeze.kind = result["kind"]
                     freeze.basis = action.payload.get("basis", freeze.basis)
-                    # The city doesn't send an end time. NB-C14: 30 minutes from each acceptance.
-                    freeze.expires_at = at + timedelta(minutes=30) if freeze.kind == "TEMPORARY" and at else None
+                    # The city doesn't send an end time. It counts from each acceptance.
+                    freeze.expires_at = at + TEMPORARY_LASTS if freeze.kind == "TEMPORARY" and at else None
             await db.commit()
             if action.payload["type"] == "LIST_REQUESTS":
                 await casework.reconcile(case.id, result.get("requests") or [])

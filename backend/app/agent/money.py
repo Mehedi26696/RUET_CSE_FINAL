@@ -3,12 +3,17 @@
 The AI judges people. Amounts, evidence, limits and channels come from here.
 """
 
+from datetime import timedelta
+
 from app.agent.text import is_police_report
 from app.rules.engine import night_channel
 
 MAX_ACCOUNTS = 14
 STATEMENTS = ("HOW_IT_HAPPENED", "AMOUNT_AND_TIME", "RECIPIENT")
 LIVE = ("ACTIVE", "STARTING", "UNDER_REVIEW")
+# NB-C14 says 30 minutes, but the city ended every temporary freeze we watched after exactly 20.
+# Renewing early costs one request. Renewing late lets the money go.
+TEMPORARY_LASTS = timedelta(minutes=20)
 
 
 def unfrozen(account: dict, ours: set[str]) -> int | None:

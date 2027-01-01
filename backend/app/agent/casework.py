@@ -346,7 +346,7 @@ def record_freeze(db, case, action, result, at: datetime) -> Freeze:
         status="ACTIVE",
         basis=action.payload["basis"],
         evidence=action.payload["evidence"],
-        expires_at=at + timedelta(minutes=30) if result["kind"] == "TEMPORARY" else None,
+        expires_at=at + money.TEMPORARY_LASTS if result["kind"] == "TEMPORARY" else None,
     )
     db.add(freeze)
     return freeze

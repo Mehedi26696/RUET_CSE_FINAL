@@ -14,6 +14,7 @@ from app.agent.graph import investigate_step, parse_plan
 from app.api.portal import timeline
 from app.db.models import Action, Case, CaseStep, Freeze, Notice, Run
 from app.db.session import Session, engine
+from app.workers import freeze_watcher
 
 pytestmark = pytest.mark.skipif(not os.getenv("TEST_DATABASE"), reason="Requires migrated PostgreSQL")
 AT = "2027-01-01T23:00:00+06:00"
@@ -165,3 +166,38 @@ def test_a_reply_without_the_form_fields_is_still_used():
     assert plan.operation == "reply" and plan.arguments["message"] == "We open at 10."
     with pytest.raises(ValueError):
         parse_plan('{"operation": "action", "arguments": {}}')
+
+
+@pytest.mark.parametrize("minute,renews", [(25, False), (31, True)])
+async def test_temporary_freeze_is_renewed_before_it_ends(minute, renews, make_case, monkeypatch, rule_store):
+    account = {"account_id": "NB-900001", "bank": "NEON", "balance": 50_000}
+    case_id, run_id = await make_case(
+        {
+            "message": {"bank": "NEON", "customer": {"accounts": []}},
+            "stolen_refs": ["TX-900001"],
+            "accounts": {"NB-900001": account},
+            "evidence": ["TX-900001", "ST-1"],
+        }
+    )
+    request = {"type": "REQUEST_FREEZE", "account_id": "NB-900001", "amount": 50_000, "basis": "NB-C14",
+               "evidence": ["TX-900001", "NB-900001", "ST-1"]}  # fmt: skip
+    async with Session.begin() as db:
+        case = await db.get(Case, case_id)
+        accepted = datetime.fromisoformat("2027-01-01T23:20:00+06:00")
+        result = {"status": "ACCEPTED", "freeze_id": "FZ-1", "kind": "TEMPORARY"}
+        freeze = casework.record_freeze(db, case, Action(payload=request), result, accepted)
+        await db.flush()
+        freeze_id = freeze.id
+    sent = []
+
+    async def submit(case_uuid, body, operation):
+        sent.append(body)
+
+    async def rules(run_uuid):
+        return rule_store, []
+
+    monkeypatch.setattr(freeze_watcher, "submit_action", submit)
+    monkeypatch.setattr(freeze_watcher, "get_rules", rules)
+    await freeze_watcher.tend_freeze(freeze_id, datetime.fromisoformat(f"2027-01-01T23:{minute}:00+06:00"))
+    assert ("REQUEST_FREEZE" in [b["type"] for b in sent]) == renews
+    assert {"type": "ASK_CALLER", "info": "POLICE_REPORT"} in sent
