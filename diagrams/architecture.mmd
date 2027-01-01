@@ -1,28 +1,41 @@
 flowchart LR
-    City[Byte City Runner / Evaluator] -->|Bearer CITY_KEY · 10 event kinds| Webhook
-    subgraph Backend[Python 3.12 · FastAPI · uv]
-      Webhook[POST /events · commit then ACK] --> Queue[Postgres event queue · deduplication]
-      Queue --> Dispatcher[Per-run dispatcher · advisory lock]
-      Dispatcher --> Graph[LangGraph investigation]
-      Rules[97 documents · CN-01 precedence · run overrides] --> Graph
-      Notices[Live notices & officer corrections] --> Graph
-      Graph --> Guard[Deterministic bank & evidence guard]
-      Guard --> Outbox[Durable action outbox · stable idempotency key]
-      Outbox --> Client[City client · 9 requests/s/run · bounded retries]
-      Watcher[Freeze watcher · confirm / collect GD / renew] --> Guard
-      Recovery[Startup inbox catch-up] --> Queue
-      Graph --> DeepSeek[DeepSeek only · all LLM roles]
-      DeepSeek --> Costs[Actual model & token cost recorder]
+    City["Byte City Runner / Evaluator"] -->|"HTTPS POST /events<br/>Bearer CITY_KEY · 10 event kinds"| Caddy["Caddy 2 TLS Proxy<br/>(Hardened Headers · No Redirect)"]
+    Caddy -->|"/events · /health · /ready"| Webhook
+
+    subgraph Backend["Apricot Backend · Python 3.12 · FastAPI · uv"]
+      Webhook["POST /events<br/>Commit-before-ACK & Dedupe"] --> Queue["Postgres Event Queue<br/>UNIQUE(run_uuid, n)"]
+      Queue --> Dispatcher["Per-Run Dispatcher<br/>pg_try_advisory_lock"]
+      Dispatcher --> Casework["Deterministic Casework & Money Tracer<br/>agent/money.py · agent/casework.py"]
+      Casework --> Graph["LangGraph People Judge<br/>One-Step Checkpointed Loop"]
+      Rules["97 Bank Docs · CN-01 Precedence<br/>English & Bangla RULE_CHANGE Compiler"] --> Casework
+      Rules -->|"Fixed Prefix (Prompt Cached)"| Graph
+      Notices["Live Bank Notices &<br/>Bank-Scoped Officer Corrections"] --> Graph
+      Graph --> ReplyGuard["Reply Privacy & Hallucination Guard<br/>agent/text.py"]
+      Graph --> ReleaseGuard["Two-Lock Release Guard<br/>agent/release.py"]
+      Casework --> PolicyGuard["Deterministic Bank & Evidence Guard<br/>rules/bank_matrix.py · rules/policy.py"]
+      ReleaseGuard --> PolicyGuard
+      PolicyGuard --> Outbox["Durable Action Outbox<br/>SHA-256 Idempotency-Key"]
+      Outbox --> Client["CityClient · 9 req/s/run<br/>Bounded 429/503/504 Retries"]
+      Watcher["Freeze Watcher Daemon<br/>20-min Renewal · GD · Re-confirm · Close"] --> PolicyGuard
+      Recovery["Startup Crash Recovery<br/>Token Anchor + /inbox?after=n"] --> Queue
+      Graph --> DeepSeek["DeepSeek Flash<br/>Text + Scanned PDF Vision OCR"]
+      ReleaseGuard --> DeepSeek
+      DeepSeek --> Costs["PostgresCostCallback<br/>Cache-Hit & Peak/Off-Peak USD + BDT"]
     end
-    Client -->|Official OpenAPI endpoints only| City
-    subgraph Database[PostgreSQL 17 · named volume]
-      AppDB[Application tables · async Alembic]
-      Checkpoints[AsyncPostgresSaver checkpoints]
+
+    Client -->|"Official OpenAPI v1 Endpoints Only"| City
+
+    subgraph Database["PostgreSQL 17 · Persistent External Volume"]
+      AppDB["13 Application Tables<br/>Async Alembic Migrations"]
+      Checkpoints["LangGraph AsyncPostgresSaver"]
     end
+
     Graph <--> Checkpoints
     Queue <--> AppDB
     Outbox <--> AppDB
     Costs --> AppDB
-    UI[Next.js · Admin & Bank Portal · React Query / React Flow] --> Proxy[Same-origin API proxy · HttpOnly JWT cookie]
-    Proxy --> RBAC[Server RBAC · current approval status · cross-bank masking]
+
+    Caddy -->|"All Website & /api/* Traffic"| UI["Apricot Frontend · Next.js 16<br/>Admin & Bank Portal · Replay · Money Map"]
+    UI --> Proxy["Same-Origin /api Proxy<br/>HttpOnly SameSite JWT Cookie"]
+    Proxy --> RBAC["Server RBAC · Live Status Check<br/>Cross-Bank Masking · api/replay.py"]
     RBAC <--> AppDB
