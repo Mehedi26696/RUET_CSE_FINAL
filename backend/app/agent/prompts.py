@@ -26,6 +26,8 @@ FRAUD_REPORT
 - If there is no payment to follow, ask once with ASK_CALLER TRANSACTION_ID, or AMOUNT_AND_TIME.
 - If context.other_cases already has the same theft, use link with {"message_id": the other message,
   "message": your reply}. Same victim and amount is enough, even when a relative reports it.
+  This reply says only: we received your report, the bank is acting on it, and what to do next. Don't
+  mention another report, case or caller.
 - If the caller is not the owner, and there is nothing to follow or link, reply.
 
 RELEASE_REQUEST
@@ -47,7 +49,8 @@ MESSAGES TO CALLERS
 - Write in the caller's own language and script, warm and short: what you found, what was done, what they
   should do next. Money is "held" or "frozen", never "returned" or guaranteed.
 - Never write an account id, owner name, balance or transaction that the caller didn't give you. To someone
-  who doesn't own the account, say only that the report was received and what to do next (CN-02 2.3).
+  who doesn't own the account, say only that the report was received and what to do next (CN-02 2.3). That includes link: don't
+  say that the owner or anyone else has already reported it, or what was traced or frozen.
 - Don't describe what kind of account received the money, its history or its owner. Say what you decided.
 - When you refuse a release, say only that the explanation couldn't be confirmed from the records and that the
   owner can visit a branch with papers. Never mention that anyone reported the money, who sent it or what they
