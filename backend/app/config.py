@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     deepseek_vision_model: str = "deepseek-flash"
     deepseek_vision: bool = True
     model_pricing_per_1m: dict[str, dict[str, float]] = {}
+    llm_holidays: list[str] = ["2027-01-01"]  # Chinese public holidays: off-peak prices all day
     usd_to_bdt: float = Field(default=125.25, gt=0, allow_inf_nan=False)
     usd_to_bdt_as_of: str = "2027-01-01"
 

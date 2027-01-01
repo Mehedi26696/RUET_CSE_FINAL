@@ -13,7 +13,7 @@ from app.agent.identity import verified_identity_factors
 from app.agent.llm_router import router
 from app.agent.pdf_ocr import extract
 from app.agent.prompts import SYSTEM
-from app.agent.retrieval import relevant_corrections, relevant_documents
+from app.agent.retrieval import core_documents, relevant_corrections, relevant_documents
 from app.city_client.client import action_key, city, record_error
 from app.city_client.schemas import CloseCase, NewAction
 from app.db.models import Action, Case, CaseStep, Correction, Document, Freeze, Notice, Run, TransferGraph
@@ -191,15 +191,19 @@ async def investigate_step(state: State):
                         + json.dumps(NewAction.model_json_schema())
                         + "\nClose schema: "
                         + json.dumps(CloseCase.model_json_schema())
+                        # Same text at the start of every call, so the provider's cache pays for it.
+                        + "\nOfficial documents: "
+                        + json.dumps(core_documents(store.active(now, changes)), ensure_ascii=False)
                     ),
                     HumanMessage(
                         content=json.dumps(
                             {
-                                "context": context,
-                                "event": state["event"],
-                                "documents": relevant_documents(
+                                # What changes at every step comes last: caching stops at the first difference.
+                                "more_documents": relevant_documents(
                                     store.active(now, changes), context, state["event"]
                                 ),
+                                "context": context,
+                                "event": state["event"],
                             },
                             default=str,
                             ensure_ascii=False,
