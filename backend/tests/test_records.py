@@ -1,13 +1,13 @@
 import os
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
 
 from app.agent.retrieval import relevant_corrections
 from app.agent.text import mask_for_bank
-from app.api.records import linked_cases
+from app.api.records import linked_cases, run_names
 from app.db.models import Case, Run, TransferGraph
 from app.db.session import Session, engine
 
@@ -75,3 +75,28 @@ async def test_victims_of_the_same_criminal_account_are_linked_but_customers_of_
     await engine.dispose()
     assert [(link["id"], link["accounts"]) for link in first] == [(cases[1].id, ["NB-7"])]
     assert third == []
+
+
+@pytest.mark.skipif(not os.getenv("TEST_DATABASE"), reason="Requires migrated PostgreSQL")
+async def test_two_cities_with_the_same_run_number_do_not_mix():
+    name, start = str(uuid.uuid4()), datetime.now(UTC)
+    async with Session() as db:
+        runs = [
+            Run(
+                source_env=f"pytest:{i}",
+                city_run_id=name,
+                starts_at=start,
+                created_at=start + timedelta(minutes=i),
+                last_event_n=0,
+            )
+            for i in range(3)
+        ]
+        db.add_all(runs)
+        await db.flush()
+        # The first one never got a message, so it doesn't use up the name.
+        db.add_all([Case(run_uuid=r.id, message_id="MSG-1", bank="BCB", context={}) for r in runs[1:]])
+        await db.flush()
+        names = await run_names(db)
+        assert [names[r.id] for r in runs] == [name, name, f"{name} (2)"]
+        await db.rollback()
+    await engine.dispose()

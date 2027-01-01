@@ -5,8 +5,8 @@ from sqlalchemy import func, or_, select
 from app.agent.currency import cost_bdt, exchange_metadata
 from app.agent.text import mask_for_bank
 from app.api.auth import require_approved_bank
-from app.api.records import attention, case_cost, freeze_list, linked_cases
-from app.db.models import Case, CaseStep, Correction, Document, Freeze, LLMUsage, Notice, Run, TransferGraph
+from app.api.records import attention, case_cost, freeze_list, linked_cases, run_names
+from app.db.models import Case, CaseStep, Correction, Document, Freeze, LLMUsage, Notice, TransferGraph
 from app.db.session import Session
 
 router = APIRouter(prefix="/api/portal", tags=["Bank portal"])
@@ -98,7 +98,7 @@ async def cases(user=Depends(require_approved_bank)):
         rows = (
             await db.scalars(select(Case).where(Case.id.in_(ids)).order_by(Case.created_at.desc()).limit(200))
         ).all()
-        runs = dict((await db.execute(select(Run.id, Run.city_run_id))).all())
+        runs = await run_names(db)
         flags = await attention(db, rows)
         result = []
         for case in rows:

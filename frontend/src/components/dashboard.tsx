@@ -86,7 +86,7 @@ const ERROR_NAMES: Record<string, string> = {
   CITY_503: "Bank down",
   CITY_504: "Bank didn’t answer",
 };
-const runNumber = (run?: string | null) => Number(run?.split("-")[1] || 0);
+const runNumber = (run?: string | null) => parseInt(run?.split("-")[1] || "0", 10);
 const statusOf = (c: Pick<Case, "status" | "progress">) =>
   c.status === "OPEN" && c.progress?.guarding_freeze ? "MONEY_HELD" : c.status;
 

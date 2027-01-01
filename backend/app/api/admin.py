@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 from app.agent.currency import cost_bdt, exchange_metadata
 from app.api.auth import public_user, require_admin
 from app.api.portal import case_progress, timeline
-from app.api.records import attention, case_cost, freeze_list, linked_cases
+from app.api.records import attention, case_cost, freeze_list, linked_cases, run_names
 from app.db.models import Case, CaseStep, ErrorLog, Freeze, LLMUsage, Run, TransferGraph, User
 from app.db.session import Session
 
@@ -45,7 +45,7 @@ async def overview():
     async with Session() as db:
         runs = (await db.scalars(select(Run).order_by(Run.created_at.desc()).limit(50))).all()
         cases = (await db.scalars(select(Case).order_by(Case.created_at.desc()).limit(200))).all()
-        names = {r.id: r.city_run_id for r in runs}
+        names = await run_names(db)
         flags = await attention(db, cases)
         freezes = (await db.scalars(select(Freeze))).all()
         cost = await db.scalar(select(func.sum(LLMUsage.cost_usd)))
@@ -152,7 +152,7 @@ async def case_detail(case_uuid: str):
 async def errors():
     async with Session() as db:
         rows = (await db.scalars(select(ErrorLog).order_by(ErrorLog.created_at.desc()).limit(200))).all()
-        names = dict((await db.execute(select(Run.id, Run.city_run_id))).all())
+        names = await run_names(db)
         return [
             {
                 "id": e.id,

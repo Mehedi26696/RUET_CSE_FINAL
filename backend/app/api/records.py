@@ -6,6 +6,19 @@ from app.agent.currency import cost_bdt
 from app.db.models import Case, CaseStep, Freeze, LLMUsage, Run, TransferGraph
 
 
+async def run_names(db) -> dict[str, str]:
+    """The name to show for each run. Two cities can both have an R-7, and their cases must not mix."""
+    busy = set(await db.scalars(select(Case.run_uuid).distinct()))
+    used, names = {}, {}
+    for run_id, name in (await db.execute(select(Run.id, Run.city_run_id).order_by(Run.created_at))).all():
+        names[run_id] = name
+        if run_id in busy:
+            used[name] = used.get(name, 0) + 1
+            if used[name] > 1:
+                names[run_id] = f"{name} ({used[name]})"
+    return names
+
+
 def suspect_accounts(case: Case, hops) -> set[str]:
     """Where this case's stolen money went. In a release request, the account that holds frozen money."""
     context = case.context
@@ -82,14 +95,14 @@ async def case_cost(db, case_uuid: str) -> dict:
 
 async def freeze_list(db, bank: str | None = None) -> list[dict]:
     query = (
-        select(Freeze, Case.city_case_id, Run.city_run_id)
+        select(Freeze, Case.city_case_id)
         .join(Case, Case.id == Freeze.case_uuid)
-        .join(Run, Run.id == Freeze.run_uuid)
         .order_by(Freeze.created_at.desc())
         .limit(300)
     )
     if bank:
         query = query.where(Freeze.bank == bank)
+    names = await run_names(db)
     return [
         {
             "id": f.id,
@@ -102,7 +115,7 @@ async def freeze_list(db, bank: str | None = None) -> list[dict]:
             "basis": f.basis,
             "case_uuid": f.case_uuid,
             "city_case_id": case_id,
-            "run": run_id,
+            "run": names.get(f.run_uuid),
         }
-        for f, case_id, run_id in (await db.execute(query)).all()
+        for f, case_id in (await db.execute(query)).all()
     ]

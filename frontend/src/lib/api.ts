@@ -13,13 +13,18 @@ export async function api<T>(
   method = "GET",
   body?: unknown,
 ): Promise<T> {
-  const response = await fetch(`/api/${path}`, {
-    method,
-    credentials: "same-origin",
-    headers: { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const data = await response.json();
+  let response: Response, data;
+  try {
+    response = await fetch(`/api/${path}`, {
+      method,
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    data = await response.json();
+  } catch {
+    throw new Error("Can't reach the server. Trying again.");
+  }
   if (!response.ok)
     throw new APIError(
       response.status,
@@ -33,7 +38,9 @@ export function useAPI<T>(path: string, enabled = true) {
     queryFn: () => api<T>(path),
     enabled,
     refetchInterval: 5000,
-    retry: false,
+    // A page reload or a short network break is not an error worth showing.
+    retry: (count, error) => !(error instanceof APIError) && count < 3,
+    retryDelay: 800,
   });
 }
 export type User = {
