@@ -175,6 +175,15 @@ def parse_plan(content: str) -> Plan:
         value, _ = json.JSONDecoder().raw_decode(content[start:] if start >= 0 else content)
     except ValueError:
         value = content
+    if isinstance(value, dict) and value.get("operation") in ("reply", "read_documents"):
+        # No money moves here, so a forgotten field isn't worth another call.
+        value = {
+            "intent": "GENERAL_INQUIRY",
+            "summary": "Answered the caller" if value["operation"] == "reply" else "Read a bank document",
+            "unsure": False,
+            "evidence_sufficient": value["operation"] == "reply",
+            **value,
+        }
     return Plan.model_validate(value)
 
 

@@ -10,7 +10,7 @@ from langchain_core.messages import AIMessage
 from sqlalchemy import delete, select
 
 from app.agent import casework
-from app.agent.graph import investigate_step
+from app.agent.graph import investigate_step, parse_plan
 from app.api.portal import timeline
 from app.db.models import Action, Case, CaseStep, Freeze, Notice, Run
 from app.db.session import Session, engine
@@ -158,3 +158,10 @@ def test_action_results_read_as_sentences():
     request = {"type": "REQUEST_FREEZE", "account_id": "DW-900001", "amount": 35_000}
     text = casework.describe_result(request, {"status": "ACCEPTED", "freeze_id": "FZ-1"})
     assert text == "Freeze request for 35,000 Tk in DW-900001: accepted"
+
+
+def test_a_reply_without_the_form_fields_is_still_used():
+    plan = parse_plan('{"operation": "reply", "arguments": {"message": "We open at 10."}} {"extra": 1}')
+    assert plan.operation == "reply" and plan.arguments["message"] == "We open at 10."
+    with pytest.raises(ValueError):
+        parse_plan('{"operation": "action", "arguments": {}}')
