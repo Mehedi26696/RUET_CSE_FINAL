@@ -1,4 +1,4 @@
-import { Dashboard } from "@/components/dashboard";
-export default function Portal() {
-  return <Dashboard />;
+﻿import { OfficerOverview } from "@/components/workspace/bank-pages";
+export default function PortalPage() {
+  return <OfficerOverview />;
 }

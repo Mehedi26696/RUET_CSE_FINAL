@@ -1,4 +1,4 @@
-import { Dashboard } from "@/components/dashboard";
-export default function Admin() {
-  return <Dashboard admin />;
+﻿import { Operations } from "@/components/workspace/operations";
+export default function AdminPage() {
+  return <Operations />;
 }
