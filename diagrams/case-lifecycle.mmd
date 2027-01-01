@@ -1,32 +1,33 @@
 flowchart TD
-    Event[Webhook arrives] --> Auth{Valid City key & event?}
-    Auth -->|No| Reject[401 / 422]
-    Auth -->|Connection check| ACK[200]
-    Auth -->|Yes| Persist[Persist event · unique run UUID / n]
+    Event["Webhook Arrives at POST /events"] --> Auth{"Valid CITY_KEY &<br/>OpenAPI Event Union?"}
+    Auth -->|No| Reject["401 / 422 Rejected"]
+    Auth -->|"CONNECTION_CHECK"| ACK["200 OK (<50ms)"]
+    Auth -->|Yes| Persist["Persist Event<br/>UNIQUE(run_uuid, n) + Token Generation"]
     Persist --> ACK
-    Persist --> Worker[Dispatch asynchronously in run order]
-    Worker --> Triage[DeepSeek triage · untrusted claims isolated]
-    Triage -->|Noncase| Reply[Generic privacy-safe reply]
-    Triage --> Investigate[Read accounts / trace transfers / read caller PDFs]
-    Investigate --> Evidence{Enough verified evidence?}
-    Evidence -->|No| Ask[ASK_CALLER / watch account]
-    Ask --> Result[ACTION_RESULT / CALLER_UPDATE / TRANSFER_SEEN]
-    Result --> Investigate
-    Evidence -->|Yes| Validate[CN-01 · exact bank limits · privacy · honest shop · court holds]
-    Validate -->|Blocked| Unsure[Persist visible validation reason]
-    Unsure --> Investigate
-    Validate --> Outbox[Commit action intent & idempotency key]
-    Outbox --> Send[City action request]
-    Send -->|503 / 504| Retry[Retry same key]
+    Persist --> Worker["Per-Run Ordered Dispatcher<br/>(PostgreSQL Advisory Lock)"]
+    Worker --> Gather["Deterministic Fact Gathering<br/>agent/casework.py · agent/money.py<br/>Trace Multi-Hop Splits + Account Digests"]
+    Gather --> Judge["DeepSeek People Judge<br/>(Static Rules Cached First)<br/>Untrusted Text/PDFs Isolated as Data"]
+    Judge -->|"Ordinary Q&A (Live Notice / Docs)"| ReplyCheck["agent/text.py Reply Privacy Guard"]
+    ReplyCheck --> Reply["POST /messages/{id}/reply (0 min)"]
+    Judge -->|"Release Request"| TwoLock["Two-Lock Release Guard (agent/release.py)<br/>Lock 1: Cross-Case Stolen Check<br/>Lock 2: Independent Verifier LLM"]
+    TwoLock -->|Blocked| Refuse["Close: RELEASE_REFUSED"]
+    TwoLock -->|Verified| Validate
+    Judge -->|"Theft Confirmed (SUSPECT / HONEST_SHOP)"| Protect{"Honest Shop (CN-03) or<br/>Court Hold (CN-04)?"}
+    Protect -->|Yes| RejectCase["0 Freezes · Close REJECTED"]
+    Protect -->|No| PlanReqs["Deterministic Freeze Planner<br/>BCB Escalate · DOEL 50k Split · OHB NIGHT<br/>NEON NB-M03 / NB-C14 · SKY ST-"]
+    PlanReqs --> Validate["CN-01 & Bank Policy Guard"]
+    Validate -->|Blocked| Unsure["Persist VALIDATION_BLOCK / Uncertainty"]
+    Unsure --> Judge
+    Validate --> Outbox["Commit Outbox Row + SHA-256 Key"]
+    Outbox --> Send["POST /cases/{id}/actions"]
+    Send -->|"503 / 504"| Retry["Retry Same Key / LIST_REQUESTS Reconcile"]
     Retry --> Send
-    Send --> Result
-    Result --> Temporary{Temporary / under review freeze?}
-    Temporary -->|Yes| Watch[Collect missing GD · renew · confirm before expiry]
+    Send --> Result["ACTION_RESULT / CALLER_UPDATE / TRANSFER_SEEN"]
+    Result --> Temp{"TEMPORARY or<br/>UNDER_REVIEW Freeze?"}
+    Temp -->|Yes| Watch["Freeze Watcher Daemon<br/>Collect GD · Renew Before 20m · Confirm"]
     Watch --> Validate
-    Temporary -->|No pending actions| Close[Close case with recorded outcome & evidence]
-    RuleChange[RULE_CHANGE] --> Override[Persist run-scoped replacement & withdrawal]
-    Override --> Validate
-    Restart[Backend restart] --> Recover[Load active runs · fetch inbox after contiguous cursor]
+    Temp -->|"Permanent & Guarded"| Close["Close Case Before RUN_ENDED<br/>Outcome + Verified Evidence + Safe Reply"]
+    RuleChange["Mid-Run RULE_CHANGE"] --> Override["Run-Scoped English/Bangla Rule Override<br/>Mark Freezes UNDER_REVIEW"]
+    Override --> Watch
+    Restart["Mid-Run Backend Stop / Crash"] --> Recover["Startup Recovery<br/>Verify BANK_JOINED Anchor + /inbox?after=n<br/>Resume Outbox Keys, Watches & Checkpoints"]
     Recover --> Worker
-    Restart --> Resume[Resume checkpoints / pending action keys / freeze watches]
-    Resume --> Investigate
