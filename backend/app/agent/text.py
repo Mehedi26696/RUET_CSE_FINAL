@@ -77,12 +77,15 @@ def mask_for_bank(text: str, context: dict, bank: str) -> str:
     """Hide other banks' accounts, owners and phone numbers from an officer of `bank`."""
     accounts = context.get("accounts", {})
     prefixes = {"BCB": "BC", "NEON": "NB", "DOEL": "DW", "OHB": "OH", "SKY": "SK"}
-    for account in accounts.values():
-        if account.get("bank") != bank and account.get("owner"):
-            text = re.sub(re.escape(account["owner"]), "[other bank's customer]", text, flags=re.I)
+    # The caller wrote to this bank as its customer, so it knows the name, whatever they have elsewhere.
     message = context.get("message", {})
+    here = message.get("bank") == bank
+    customers = {a["owner"] for a in accounts.values() if here and a.get("bank") == bank and a.get("owner")}
+    for account in accounts.values():
+        if account.get("bank") != bank and account.get("owner") and account["owner"] not in customers:
+            text = re.sub(re.escape(account["owner"]), "[other bank's customer]", text, flags=re.I)
     name = message.get("customer", {}).get("name")
-    if name and message.get("bank") != bank:
+    if name and message.get("bank") != bank and name not in customers:
         text = re.sub(re.escape(name), "[other bank's customer]", text, flags=re.I)
     text = ACCOUNT.sub(
         lambda m: m.group() if m.group().startswith(prefixes[bank] + "-") else "[other bank's account]", text

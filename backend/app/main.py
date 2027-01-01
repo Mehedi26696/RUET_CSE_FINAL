@@ -8,7 +8,7 @@ from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from sqlalchemy import func, select, text
 
 from app.agent.graph import build_graph
-from app.api import admin, auth, debug, portal
+from app.api import admin, auth, debug, portal, replay
 from app.city_client.client import city
 from app.city_client.sync_docs import DATA, store
 from app.config import settings
@@ -56,7 +56,7 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
-for router in (webhook, auth.router, admin.router, portal.router, debug.router):
+for router in (webhook, auth.router, admin.router, portal.router, replay.router, debug.router):
     app.include_router(router)
 
 

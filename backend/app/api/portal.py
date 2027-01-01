@@ -5,7 +5,8 @@ from sqlalchemy import func, or_, select
 from app.agent.currency import cost_bdt, exchange_metadata
 from app.agent.text import mask_for_bank
 from app.api.auth import require_approved_bank
-from app.db.models import Case, CaseStep, Correction, Document, Freeze, LLMUsage, Notice, TransferGraph
+from app.api.records import attention, case_cost, freeze_list, linked_cases
+from app.db.models import Case, CaseStep, Correction, Document, Freeze, LLMUsage, Notice, Run, TransferGraph
 from app.db.session import Session
 
 router = APIRouter(prefix="/api/portal", tags=["Bank portal"])
@@ -97,6 +98,8 @@ async def cases(user=Depends(require_approved_bank)):
         rows = (
             await db.scalars(select(Case).where(Case.id.in_(ids)).order_by(Case.created_at.desc()).limit(200))
         ).all()
+        runs = dict((await db.execute(select(Run.id, Run.city_run_id))).all())
+        flags = await attention(db, rows)
         result = []
         for case in rows:
             cost = await db.scalar(select(func.sum(LLMUsage.cost_usd)).where(LLMUsage.case_uuid == case.id))
@@ -117,6 +120,10 @@ async def cases(user=Depends(require_approved_bank)):
                     **exchange_metadata(),
                     "cost_incomplete": bool(unknown),
                     "message_id": case.message_id if case.bank == user.bank else None,
+                    "message": case.context.get("message", {}).get("text") if case.bank == user.bank else None,
+                    "run": runs.get(case.run_uuid),
+                    "progress": case_progress(case),
+                    "flags": flags[case.id],
                 }
             )
         return result
@@ -136,22 +143,7 @@ async def case_detail(case_uuid: str, user=Depends(require_approved_bank)):
             )
         ).all()
         own_accounts = [a for a in case.context.get("accounts", {}).values() if a["bank"] == user.bank]
-        linked_ids = select(TransferGraph.case_uuid).where(
-            TransferGraph.to_account.in_([h.to_account for h in hops])
-        )
         visible = await visible_case_ids(db, user.bank)
-        linked = (
-            await db.scalars(
-                select(Case.id)
-                .where(
-                    Case.id.in_(linked_ids),
-                    Case.id.in_(visible),
-                    Case.run_uuid == case.run_uuid,
-                    Case.id != case.id,
-                )
-                .distinct()
-            )
-        ).all()
         return {
             "id": case.id,
             "status": case.status,
@@ -182,7 +174,8 @@ async def case_detail(case_uuid: str, user=Depends(require_approved_bank)):
                 }
                 for h in hops
             ],
-            "linked_cases": linked,
+            "linked_cases": await linked_cases(db, case, visible),
+            "cost": await case_cost(db, case.id),
             "freezes": [
                 {
                     "id": f.city_freeze_id,
@@ -195,6 +188,12 @@ async def case_detail(case_uuid: str, user=Depends(require_approved_bank)):
                 for f in freezes
             ],
         }
+
+
+@router.get("/freezes")
+async def freezes(user=Depends(require_approved_bank)):
+    async with Session() as db:
+        return await freeze_list(db, user.bank)
 
 
 @router.get("/documents")

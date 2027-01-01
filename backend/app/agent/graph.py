@@ -202,6 +202,14 @@ def next_step(context: dict, event: dict) -> str | None:
     return step
 
 
+def name_what_is_missing(plan: Plan) -> None:
+    """A question to the caller means that a fact is missing, whatever the AI wrote in the other fields."""
+    if plan.operation == "action" and plan.arguments.get("type") == "ASK_CALLER":
+        plan.evidence_sufficient = False
+        if not plan.evidence_gap.strip():
+            plan.evidence_gap = str(plan.arguments.get("info", "an answer")).replace("_", " ").capitalize()
+
+
 async def other_cases(db, case) -> list[dict]:
     """Other reports tonight, so that one theft becomes one case."""
     rows = (
@@ -239,19 +247,22 @@ async def investigate_step(state: State):
             return {"done": True}
         context = dict(case.context)
         notices = (await db.scalars(select(Notice).where(Notice.bank == case.bank))).all()
+        trail_banks = {a.get("bank") for a in context.get("accounts", {}).values()} - {None}
         corrections = (
-            await db.scalars(
-                select(Correction)
-                .where(Correction.bank == case.bank)
+            await db.execute(
+                select(Correction, Case.context)
+                .join(Case, Case.id == Correction.case_uuid)
+                .where(Correction.bank.in_({case.bank, *trail_banks}), Correction.case_uuid != case.id)
                 .order_by(Correction.created_at.desc())
-                .limit(12)
+                .limit(30)
             )
         ).all()
         corrections = relevant_corrections(corrections, context)
         # Corrections are bank-scoped advisory examples; never authority for bank actions.
         context["notices"] = [n.text for n in notices]
         context["corrections"] = [
-            {"id": c.id, "explanation": c.explanation, "tags": c.tags} for c in corrections
+            {"id": c.id, "explanation": c.explanation, "tags": [t for t in c.tags if not t.startswith("step:")]}
+            for c in corrections
         ]
         context.setdefault("attachments_text", [])
         attachments = list(context.get("message", {}).get("attachments") or [])
@@ -333,6 +344,7 @@ async def investigate_step(state: State):
                     for error in exc.errors(include_input=False)
                 )
                 raise RuleViolation(f"Return a valid plan that matches the schema for {fields}.") from exc
+        name_what_is_missing(plan)
         if context.get("intent") not in ("FRAUD_REPORT", "RELEASE_REQUEST"):
             context["intent"] = plan.intent
         if (
@@ -713,10 +725,6 @@ async def investigate_step(state: State):
                     )
                 )
                 await db.commit()
-            if args["type"] == "ASK_CALLER" and (plan.evidence_sufficient or not plan.evidence_gap.strip()):
-                raise RuleViolation(
-                    "Do not request more caller evidence after sufficiency; otherwise name the missing fact"
-                )
             for index, submission in enumerate(submissions):
                 await submit_action(
                     case.id, submission, f"event:{state['event']['n']}:step:{state['iteration']}:part:{index}"
@@ -832,10 +840,12 @@ def checked_message(text: str, context: dict, active, state, freezes=()) -> str:
     refs = context.get("reported_refs", []) + context.get("stolen_refs", [])
     amounts = [context["transfers"][r]["amount"] for r in refs if r in context.get("transfers", {})]
     held = [f["amount"] for f in freezes if f["status"] == "ACTIVE"]
-    # An owner may hear the amount that is frozen in their own account.
+    # An owner may hear their own balance and what is frozen in their own account (CN-02 2.1).
     for account in context["message"].get("customer", {}).get("accounts", []):
-        own = context.get("accounts", {}).get(account, {}).get("freezes") or []
-        amounts += [f["amount"] for f in own if f.get("amount")]
+        record = context.get("accounts", {}).get(account, {})
+        amounts += [f["amount"] for f in record.get("freezes") or [] if f.get("amount")]
+        if record.get("balance") is not None:
+            amounts.append(record["balance"])
     amounts += [*held, sum(held), sum(amounts), max(0, sum(amounts) - sum(held))]
     problem = reply_problem(text, context, sources, amounts)
     if not problem:

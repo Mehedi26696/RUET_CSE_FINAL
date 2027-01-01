@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 export const metadata: Metadata = {
-  title: "Golden Hour | Fraud response",
+  title: "Golden Hour",
   description:
-    "Autonomous cross-bank fraud response and investigation workspace",
+    "Fraud response for the banks of Byte City",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={GeistSans.variable}>
       <body>
         <Providers>{children}</Providers>
       </body>

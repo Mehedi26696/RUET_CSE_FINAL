@@ -1,23 +1,34 @@
 import re
 
 
-def relevant_corrections(corrections, context: dict, limit=3):
-    text = (
-        context.get("message", {}).get("text", "")
-        + " "
-        + " ".join(account.get("type", "") for account in context.get("accounts", {}).values())
+def words_of(text: str | None) -> set[str]:
+    return set(re.findall(r"[\w\u0980-\u09ff]{4,}", (text or "").lower()))
+
+
+def account_types(context: dict) -> set[str]:
+    """The kinds of account that the money went to, without the caller's own."""
+    own = context.get("message", {}).get("customer", {}).get("accounts", [])
+    return {a["type"] for k, a in context.get("accounts", {}).items() if k not in own and a.get("type")}
+
+
+def similarity(correction, before: dict, context: dict) -> int:
+    """How much the corrected case looks like this one. The two callers may write in different languages."""
+    now, then = context.get("message", {}).get("text"), before.get("message", {}).get("text")
+    same_request = bool(context.get("frozen_money")) == bool(before.get("frozen_money"))
+    followed_money = bool(context.get("money_trail")) and bool(before.get("money_trail"))
+    return (
+        2 * (same_request and followed_money)
+        + len(account_types(context) & account_types(before))
+        + min(3, len(words_of(now) & words_of(then)))
+        + min(3, len(words_of(now) & words_of(correction.explanation)))
     )
-    terms = set(re.findall(r"[\w]{4,}", text.lower()))
-    ranked = []
-    for correction in corrections:
-        words = set(
-            re.findall(r"[\w]{4,}", (correction.explanation + " " + " ".join(correction.tags)).lower())
-        )
-        score = len(words & terms)
-        if score:
-            ranked.append((score, correction))
-    ranked.sort(key=lambda item: item[0], reverse=True)
-    return [item for _, item in ranked[:limit]]
+
+
+def relevant_corrections(rows, context: dict, limit=3):
+    """The corrections of the most similar earlier cases. `rows` holds (correction, context of its case)."""
+    ranked = [(similarity(c, before or {}, context), c) for c, before in rows]
+    ranked.sort(key=lambda item: -item[0])  # Stable, so the newest stays first among equals.
+    return [c for score, c in ranked if score >= 2][:limit]
 
 
 RULE_WORDS = re.compile(r"freeze|ফ্রিজ|fraud|জালিয়াতি|night|trace", re.I)

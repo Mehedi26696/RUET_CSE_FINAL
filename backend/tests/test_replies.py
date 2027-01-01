@@ -10,10 +10,11 @@ from langchain_core.messages import AIMessage
 from sqlalchemy import delete, select
 
 from app.agent import casework
-from app.agent.graph import investigate_step, parse_plan
+from app.agent.graph import checked_message, investigate_step, parse_plan
 from app.api.portal import timeline
 from app.db.models import Action, Case, CaseStep, Freeze, Notice, Run
 from app.db.session import Session, engine
+from app.rules.engine import RuleViolation
 from app.workers import freeze_watcher
 
 pytestmark = pytest.mark.skipif(not os.getenv("TEST_DATABASE"), reason="Requires migrated PostgreSQL")
@@ -201,3 +202,31 @@ async def test_temporary_freeze_is_renewed_before_it_ends(minute, renews, make_c
     await freeze_watcher.tend_freeze(freeze_id, datetime.fromisoformat(f"2027-01-01T23:{minute}:00+06:00"))
     assert ("REQUEST_FREEZE" in [b["type"] for b in sent]) == renews
     assert {"type": "ASK_CALLER", "info": "POLICE_REPORT"} in sent
+
+
+def test_an_owner_hears_their_own_balance_and_nobody_elses():
+    context = {
+        "message": {"bank": "DOEL", "text": "How much do I have?", "customer": {"name": "A", "accounts": ["DW-900001"]}},
+        "accounts": {"DW-900001": {"balance": 3_650}, "DW-900002": {"balance": 7_777, "owner": "B Other"}},
+    }
+    state = {"event": {"kind": "MESSAGE", "at": AT}}
+    answer = "You have 3,650 Tk in your wallet now."
+    assert checked_message(answer, context, [], state) == answer
+    with pytest.raises(RuleViolation):
+        checked_message("There is 7,777 Tk in that other wallet now.", context, [], state)
+
+
+def test_a_question_to_the_caller_always_names_what_is_missing():
+    from app.agent.graph import Plan, name_what_is_missing
+
+    plan = Plan(
+        intent="RELEASE_REQUEST",
+        operation="action",
+        arguments={"type": "ASK_CALLER", "info": "SOURCE_OF_MONEY"},
+        summary="Ask where the money came from",
+        unsure=False,
+        evidence_sufficient=True,
+    )
+    name_what_is_missing(plan)
+    assert not plan.evidence_sufficient
+    assert plan.evidence_gap == "Source of money"

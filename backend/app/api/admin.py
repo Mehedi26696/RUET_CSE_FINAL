@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from app.agent.currency import cost_bdt, exchange_metadata
 from app.api.auth import public_user, require_admin
 from app.api.portal import case_progress, timeline
+from app.api.records import attention, case_cost, freeze_list, linked_cases
 from app.db.models import Case, CaseStep, ErrorLog, Freeze, LLMUsage, Run, TransferGraph, User
 from app.db.session import Session
 
@@ -33,11 +34,19 @@ async def set_status(user_id: str, body: StatusBody):
         return public_user(officer)
 
 
+@router.get("/freezes")
+async def all_freezes():
+    async with Session() as db:
+        return await freeze_list(db)
+
+
 @router.get("/overview")
 async def overview():
     async with Session() as db:
         runs = (await db.scalars(select(Run).order_by(Run.created_at.desc()).limit(50))).all()
         cases = (await db.scalars(select(Case).order_by(Case.created_at.desc()).limit(200))).all()
+        names = {r.id: r.city_run_id for r in runs}
+        flags = await attention(db, cases)
         freezes = (await db.scalars(select(Freeze))).all()
         cost = await db.scalar(select(func.sum(LLMUsage.cost_usd)))
         unknown = await db.scalar(
@@ -60,7 +69,17 @@ async def overview():
                 for r in runs
             ],
             "cases": [
-                {"id": c.id, "city_case_id": c.city_case_id, "bank": c.bank, "status": c.status}
+                {
+                    "id": c.id,
+                    "city_case_id": c.city_case_id,
+                    "bank": c.bank,
+                    "status": c.status,
+                    "created_at": c.created_at,
+                    "message": c.context.get("message", {}).get("text"),
+                    "run": names.get(c.run_uuid),
+                    "progress": case_progress(c),
+                    "flags": flags[c.id],
+                }
                 for c in cases
             ],
             "frozen_amount": sum(f.amount for f in freezes if f.status == "ACTIVE"),
@@ -94,18 +113,6 @@ async def case_detail(case_uuid: str):
         ).all()
         hops = (await db.scalars(select(TransferGraph).where(TransferGraph.case_uuid == case.id))).all()
         freezes = (await db.scalars(select(Freeze).where(Freeze.case_uuid == case.id))).all()
-        linked = (
-            await db.scalars(
-                select(TransferGraph.case_uuid)
-                .join(Case, Case.id == TransferGraph.case_uuid)
-                .where(
-                    TransferGraph.to_account.in_([h.to_account for h in hops if h.to_account != "CASH"]),
-                    Case.run_uuid == case.run_uuid,
-                    Case.id != case.id,
-                )
-                .distinct()
-            )
-        ).all()
         active = {f.account_id for f in freezes if f.status == "ACTIVE"}
         return {
             "id": case.id,
@@ -125,7 +132,8 @@ async def case_detail(case_uuid: str):
                 }
                 for h in hops
             ],
-            "linked_cases": sorted({*linked, *filter(None, [case.context.get("linked_to")])}),
+            "linked_cases": await linked_cases(db, case),
+            "cost": await case_cost(db, case.id),
             "freezes": [
                 {
                     "id": f.city_freeze_id,
@@ -144,11 +152,13 @@ async def case_detail(case_uuid: str):
 async def errors():
     async with Session() as db:
         rows = (await db.scalars(select(ErrorLog).order_by(ErrorLog.created_at.desc()).limit(200))).all()
+        names = dict((await db.execute(select(Run.id, Run.city_run_id))).all())
         return [
             {
                 "id": e.id,
                 "run_uuid": e.run_uuid,
                 "category": e.category,
+                "run": names.get(e.run_uuid),
                 "message": e.message,
                 "created_at": e.created_at,
             }
