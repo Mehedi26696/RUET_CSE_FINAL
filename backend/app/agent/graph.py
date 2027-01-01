@@ -13,6 +13,7 @@ from app.agent.identity import verified_identity_factors
 from app.agent.llm_router import router
 from app.agent.pdf_ocr import extract
 from app.agent.prompts import SYSTEM
+from app.agent.release import guard_release
 from app.agent.retrieval import (
     core_documents,
     library,
@@ -629,6 +630,23 @@ async def investigate_step(state: State):
                         args["evidence"],
                         identity_verified=identity,
                         court_hold=court,
+                    )
+                    proof = await guard_release(
+                        db,
+                        run,
+                        case,
+                        context,
+                        account_id,
+                        args["freeze_id"],
+                        [PostgresCostCallback(run.id, case.id, "release_check")],
+                    )
+                    db.add(
+                        CaseStep(
+                            case_uuid=case.id,
+                            kind="RELEASE_CHECK",
+                            summary=f"A second check agrees with the owner: {proof.get('why', '')}",
+                            data=proof,
+                        )
                     )
                 else:
                     if args["type"] == "REQUEST_FREEZE":

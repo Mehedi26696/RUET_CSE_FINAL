@@ -9,6 +9,7 @@ from langchain_core.messages import AIMessage
 from sqlalchemy import delete, select
 
 from app.agent.graph import investigate, investigate_step
+from app.agent.release import CHECK
 from app.db.models import Case, CaseStep, Freeze, Run
 from app.db.session import Session, engine
 from app.rules.engine import RuleViolation
@@ -123,6 +124,8 @@ async def test_investigation_guards(scenario, monkeypatch):
 
     class Model:
         async def ainvoke(self, messages, **kwargs):
+            if messages[0].content == CHECK:
+                return AIMessage(content='{"supported": true, "why": "The sender matches"}')
             if scenario == "malformed_plan":
                 error = json.loads(messages[1].content)["context"].get("last_validation_error")
                 if not error:
@@ -146,6 +149,7 @@ async def test_investigation_guards(scenario, monkeypatch):
         return "A-fixture"
 
     monkeypatch.setattr("app.agent.graph.router", lambda role: Model())
+    monkeypatch.setattr("app.agent.release.router", lambda role: Model())
     monkeypatch.setattr("app.agent.graph.city.request", request)
     monkeypatch.setattr("app.agent.graph.submit_action", submit)
     state = {

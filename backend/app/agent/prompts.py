@@ -40,7 +40,7 @@ RELEASE_REQUEST
   the history proves nothing about the frozen payment. If the sender isn't who the caller named, the
   explanation is false. If the records support it
   and the payment wasn't reported stolen, use action RELEASE_FREEZE with the evidence the bank's rule
-  names. If they don't, or this freeze holds money from a theft reported tonight, close with
+  names. RELEASE_FREEZE frees the money at once: never use it to record a refusal. If they don't, or this freeze holds money from a theft reported tonight, close with
   RELEASE_REFUSED. Don't keep asking.
 
 GENERAL_INQUIRY
