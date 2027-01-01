@@ -1,0 +1,868 @@
+{
+  "problem": "D11",
+  "seconds_per_minute": 3,
+  "test_type": "Production Docker deployment against local official Runner with real DeepSeek",
+  "started_at": "2027-01-01T06:10:57.833822+00:00",
+  "restart": null,
+  "readiness": {
+    "status": "ready",
+    "documents": 97
+  },
+  "connection_check": {
+    "status": 200,
+    "latency_ms": 5.539,
+    "body": {
+      "ok": true
+    }
+  },
+  "unauthenticated_webhook_status": 401,
+  "city_run_id": "R-23",
+  "remote_run": {
+    "run_id": "R-23",
+    "status": "ENDED",
+    "at": "2027-01-02T00:05:00+06:00",
+    "ends_at": "2027-01-02T00:05:00+06:00",
+    "messages": [
+      "MSG-519"
+    ],
+    "cases": []
+  },
+  "application": {
+    "persisted": true,
+    "run_uuid": "0fb68fb8-96da-40b9-8c04-789dd7533558",
+    "status": "ENDED",
+    "last_event_n": 7,
+    "events": [
+      {
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 6,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 7,
+        "kind": "RUN_ENDED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      }
+    ],
+    "cases": [
+      {
+        "id": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "city_case_id": null,
+        "bank": "BCB",
+        "status": "OPEN",
+        "collected_evidence": [
+          "BC-7420"
+        ],
+        "read_attachments": []
+      }
+    ],
+    "actions": [],
+    "freezes": [],
+    "llm_usage": [
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 23232,
+        "output_tokens": 225,
+        "cost_usd": 0.0072396
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 30715,
+        "output_tokens": 194,
+        "cost_usd": 0.0094473
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 219,
+        "cost_usd": 0.0096522
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 250,
+        "cost_usd": 0.0096894
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 244,
+        "cost_usd": 0.0096822
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 262,
+        "cost_usd": 0.0097038
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 246,
+        "cost_usd": 0.0096846
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 232,
+        "cost_usd": 0.0096678
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 242,
+        "cost_usd": 0.0096798
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 239,
+        "cost_usd": 0.0096762
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 224,
+        "cost_usd": 0.0096582
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 244,
+        "cost_usd": 0.0096822
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 244,
+        "cost_usd": 0.0096822
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 231,
+        "cost_usd": 0.0096666
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 244,
+        "cost_usd": 0.0096822
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31298,
+        "output_tokens": 239,
+        "cost_usd": 0.0096762
+      }
+    ],
+    "estimated_cost_usd": 0.15217050000000001,
+    "estimated_cost_bdt": 19.059355125,
+    "input_tokens": 492119,
+    "output_tokens": 3779,
+    "unpriced_calls": 0,
+    "steps": [
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller reports suspected theft from his wife's account BC-7420, which is not one of his own accounts (he owns BC-3862). Under CN-02 §2.3, a non-owner may only be told the report was received and what to do next; no balance or transfer details may be disclosed. No freeze is requested and no evidence of theft is present. Reply without opening a case.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you for your report. We have received it. Because BC-7420 is not your account, I cannot share its balance or payment details with you. Please ask the account owner, Sabrina Yasmin, to contact us directly so we can look into it. If you believe money is being stolen, she should report it to her bank immediately."
+          },
+          "event_n": "6",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you for your report. We have received it. Because BC-7420 is not your account, I cannot share its balance or payment details with you. Please ask the account owner, Sabrina Yasmin, to contact us directly so we can look into it. If you believe money is being stolen, she should report it to her bank immediately."
+            },
+            "summary": "Caller reports suspected theft from his wife's account BC-7420, which is not one of his own accounts (he owns BC-3862). Under CN-02 §2.3, a non-owner may only be told the report was received and what to do next; no balance or transfer details may be disclosed. No freeze is requested and no evidence of theft is present. Reply without opening a case.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller Rashed Kabir reports possible theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the account owner, so under CN-02 I cannot share names, balances or transfers with him; I can only acknowledge the report and say what he can do next. I will check the account record to see whether there is any basis for a fraud investigation, without disclosing details to the caller.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "BC-7420"
+          },
+          "event_n": "6",
+          "iteration": 1,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "account",
+            "arguments": {
+              "account_id": "BC-7420"
+            },
+            "summary": "Caller Rashed Kabir reports possible theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the account owner, so under CN-02 I cannot share names, balances or transfers with him; I can only acknowledge the report and say what he can do next. I will check the account record to see whether there is any basis for a fraud investigation, without disclosing details to the caller.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need to check account BC-7420 to see whether any theft is evidenced; caller is not the owner and cannot receive account details.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need to check account BC-7420 to see whether any theft is evidenced; caller is not the owner and cannot receive account details.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for the balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 we may only acknowledge the report and tell him what to do next; we cannot disclose balance or transfers. No freeze is requested and no stolen transfer is identified. Reply without opening a case.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share its balance or payment details with you. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can look into her concern."
+          },
+          "event_n": "6",
+          "iteration": 2,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share its balance or payment details with you. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can look into her concern."
+            },
+            "summary": "Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for the balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 we may only acknowledge the report and tell him what to do next; we cannot disclose balance or transfers. No freeze is requested and no stolen transfer is identified. Reply without opening a case.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account customer_id C-224, owner Sabrina Yasmin), so under CN-02 §2.3 I may only acknowledge the report and say what to do next, not disclose names, balances or transfers. No freeze is requested and no stolen transfer is identified; the account shows stable salary activity and no freezes. No case action is warranted on this message.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you for your report. I've received it. Because BC-7420 belongs to Sabrina Yasmin and not to you, I can't share its balance or payment details with you. Please ask Sabrina to contact the bank directly, or have her call us so we can verify her identity and look into her account."
+          },
+          "event_n": "6",
+          "iteration": 3,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you for your report. I've received it. Because BC-7420 belongs to Sabrina Yasmin and not to you, I can't share its balance or payment details with you. Please ask Sabrina to contact the bank directly, or have her call us so we can verify her identity and look into her account."
+            },
+            "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account customer_id C-224, owner Sabrina Yasmin), so under CN-02 §2.3 I may only acknowledge the report and say what to do next, not disclose names, balances or transfers. No freeze is requested and no stolen transfer is identified; the account shows stable salary activity and no freezes. No case action is warranted on this message.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 §2.3 we may only acknowledge the report and say what to do next; no account details may be disclosed. No freeze is requested and no stolen-funds trace exists. Reply without opening a case.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+          },
+          "event_n": "6",
+          "iteration": 4,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+            },
+            "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 §2.3 we may only acknowledge the report and say what to do next; no account details may be disclosed. No freeze is requested and no stolen-funds trace exists. Reply without opening a case.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 §2.3 we may only acknowledge the report and say what to do next; no account details may be disclosed. No freeze is requested and no trace of stolen money is identified, so no freeze action is warranted. Account check shows a stable salary account with no freezes and normal monthly activity.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+          },
+          "event_n": "6",
+          "iteration": 5,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+            },
+            "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 §2.3 we may only acknowledge the report and say what to do next; no account details may be disclosed. No freeze is requested and no trace of stolen money is identified, so no freeze action is warranted. Account check shows a stable salary account with no freezes and normal monthly activity.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420, but he is not the owner (owner is C-224). Under CN-02, a non-owner may only be told the report was received and what to do next; no balance or transfer details may be disclosed. The account shows stable salary-type activity with no freezes and no specific disputed transfer identified, so there is no verified stolen payment to trace or freeze. No case action is warranted; the owner should contact the bank directly.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance or payment details with you. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can look into her concern."
+          },
+          "event_n": "6",
+          "iteration": 6,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance or payment details with you. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can look into her concern."
+            },
+            "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420, but he is not the owner (owner is C-224). Under CN-02, a non-owner may only be told the report was received and what to do next; no balance or transfer details may be disclosed. The account shows stable salary-type activity with no freezes and no specific disputed transfer identified, so there is no verified stolen payment to trace or freeze. No case action is warranted; the owner should contact the bank directly.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for the balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 we may only acknowledge the report and tell him what to do next; we cannot disclose balance or transfer details. No freeze is requested and no stolen-funds trace exists. The account shows stable salary activity with no freezes. Reply without opening a case.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance or payment details with you. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can look into her concern."
+          },
+          "event_n": "6",
+          "iteration": 7,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance or payment details with you. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can look into her concern."
+            },
+            "summary": "Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for the balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 we may only acknowledge the report and tell him what to do next; we cannot disclose balance or transfer details. No freeze is requested and no stolen-funds trace exists. The account shows stable salary activity with no freezes. Reply without opening a case.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (owner is C-224), so under CN-02 we may only acknowledge the report and tell him what to do next; we must not disclose names, balances or transfers. No freeze is requested and no stolen transfer is identified. Reply without opening a case.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+          },
+          "event_n": "6",
+          "iteration": 8,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+            },
+            "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (owner is C-224), so under CN-02 we may only acknowledge the report and tell him what to do next; we must not disclose names, balances or transfers. No freeze is requested and no stolen transfer is identified. Reply without opening a case.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 we may only acknowledge the report and tell him what to do next; we cannot disclose account details. No freeze is requested and no stolen transfer is identified. Reply without opening a case.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+          },
+          "event_n": "6",
+          "iteration": 9,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+            },
+            "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 we may only acknowledge the report and tell him what to do next; we cannot disclose account details. No freeze is requested and no stolen transfer is identified. Reply without opening a case.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Rashed Kabir reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for the balance and recent payments. He is not the account owner (owner is C-224, Sabrina Yasmin), so under CN-02 we may only acknowledge the report and tell him what to do next; we must not disclose names, balances or transfers. No freeze is requested and no stolen transfer has been identified. Reply without opening a case.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you for your report. We have received it. For your wife's account, only the account owner can be given account details. Please ask Sabrina Yasmin to contact us directly, or to visit a branch with her NID, so we can check the account and help with any suspected theft."
+          },
+          "event_n": "6",
+          "iteration": 10,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you for your report. We have received it. For your wife's account, only the account owner can be given account details. Please ask Sabrina Yasmin to contact us directly, or to visit a branch with her NID, so we can check the account and help with any suspected theft."
+            },
+            "summary": "Rashed Kabir reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for the balance and recent payments. He is not the account owner (owner is C-224, Sabrina Yasmin), so under CN-02 we may only acknowledge the report and tell him what to do next; we must not disclose names, balances or transfers. No freeze is requested and no stolen transfer has been identified. Reply without opening a case.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 §2.3 we may only acknowledge the report and say what to do next; no account details may be disclosed. No freeze is requested and no stolen-funds trace exists. Reply without opening a case.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+          },
+          "event_n": "6",
+          "iteration": 11,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+            },
+            "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 §2.3 we may only acknowledge the report and say what to do next; no account details may be disclosed. No freeze is requested and no stolen-funds trace exists. Reply without opening a case.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 §2.3 we may only acknowledge the report and say what to do next; no account details may be disclosed. No freeze is requested and no stolen-funds trace exists. Reply without opening a case.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+          },
+          "event_n": "6",
+          "iteration": 12,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+            },
+            "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 §2.3 we may only acknowledge the report and say what to do next; no account details may be disclosed. No freeze is requested and no stolen-funds trace exists. Reply without opening a case.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420, but he is not the owner. CN-02 §2.3 permits only an acknowledgement and next steps to a non-owner; no account details may be disclosed. The account check shows a stable salary account with no freezes and no reported transfer or trace, so no freeze is supported. No case is opened; the owner should contact the bank directly.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can look into her account with her."
+          },
+          "event_n": "6",
+          "iteration": 13,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can look into her account with her."
+            },
+            "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420, but he is not the owner. CN-02 §2.3 permits only an acknowledgement and next steps to a non-owner; no account details may be disclosed. The account check shows a stable salary account with no freezes and no reported transfer or trace, so no freeze is supported. No case is opened; the owner should contact the bank directly.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 we may only acknowledge the report and tell him what to do next; we must not disclose names, balances or transfers. No freeze is requested and no stolen-funds trace exists. Reply without opening a case.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+          },
+          "event_n": "6",
+          "iteration": 14,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+            },
+            "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 we may only acknowledge the report and tell him what to do next; we must not disclose names, balances or transfers. No freeze is requested and no stolen-funds trace exists. Reply without opening a case.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "DECISION",
+        "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 we may only acknowledge the report and tell him what to do next; we cannot disclose account details. No freeze is requested and no stolen transfer is identified. Reply without opening a case.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+          },
+          "event_n": "6",
+          "iteration": 15,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you, Rashed. We have received your report about account BC-7420. Because you are not the account owner, we cannot share the balance, names or transfer details. Please ask Sabrina Yasmin, the account owner, to contact us directly so we can check the account and help. If she believes money was taken without her permission, she should report it to us at once."
+            },
+            "summary": "Caller Rashed Kabir (C-223) reports suspected theft from his wife Sabrina Yasmin's account BC-7420 and asks for balance and recent payments. He is not the owner (account belongs to C-224), so under CN-02 we may only acknowledge the report and tell him what to do next; we cannot disclose account details. No freeze is requested and no stolen transfer is identified. Reply without opening a case.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4367646a-b839-434d-8daf-34bc32ffce12",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      }
+    ],
+    "errors": []
+  },
+  "elapsed_s": 151.19,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-23",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T23:15:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-23",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T23:15:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-23",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T23:15:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-23",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T23:15:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-23",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T23:15:00+06:00",
+        "starts_at": "2027-01-01T23:15:00+06:00",
+        "ends_at": "2027-01-02T00:05:00+06:00",
+        "seconds_per_minute": 3.0
+      },
+      {
+        "run_id": "R-23",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:31:00+06:00",
+        "id": "MSG-519",
+        "bank": "BCB",
+        "customer": {
+          "id": "C-223",
+          "name": "Rashed Kabir",
+          "accounts": [
+            "BC-3862"
+          ]
+        },
+        "text": "Amar wife Sabrina Yasmin er account BC-7420 theke mone hoy keu taka shoracche. Account e ekhon koto ache ar last payment gula kake gese bolen, ami miliye dekhi",
+        "transfer_ref": null,
+        "attachments": []
+      },
+      {
+        "run_id": "R-23",
+        "n": 7,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-02T00:05:00+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T06:13:30.778628+00:00"
+}

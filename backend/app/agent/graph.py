@@ -2,9 +2,10 @@ import json
 from datetime import datetime
 from typing import Literal, TypedDict
 
+import httpx
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import END, START, StateGraph
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy import select
 
 from app.agent.cost_tracker import PostgresCostCallback
@@ -65,14 +66,11 @@ async def ensure_city_case(db, run, case):
                 run_uuid=run.id,
                 body={"message_ids": [case.message_id]},
             )
-        except Exception as exc:
-            import httpx
-
-            if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 409:
-                result = exc.response.json()
-                if "case_id" not in result:
-                    raise
-            else:
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code != 409:
+                raise
+            result = exc.response.json()
+            if "case_id" not in result:
                 raise
         case.city_case_id = result["case_id"]
     await db.commit()
@@ -152,11 +150,11 @@ async def investigate_step(state: State):
             {"id": c.id, "explanation": c.explanation, "tags": c.tags} for c in corrections
         ]
         context.setdefault("attachments_text", [])
-        attachments = list(context.get("message", {}).get("attachments", []))
+        attachments = list(context.get("message", {}).get("attachments") or [])
         for update in context.get("updates", []):
-            attachments.extend(update.get("attachments", []))
+            attachments.extend(update.get("attachments") or [])
         for result in context.get("results", {}).values():
-            attachments.extend(result["result"].get("attachments", []))
+            attachments.extend(result["result"].get("attachments") or [])
         # Metadata only. No file download/OCR until a specific evidence gap requires it.
         context["available_attachments"] = list({a["id"]: a for a in attachments}.values())
         store, changes = await get_rules(run.id)
@@ -213,7 +211,14 @@ async def investigate_step(state: State):
             content = response.content
             if isinstance(content, list):
                 content = "".join(c.get("text", "") for c in content if isinstance(c, dict))
-            plan = Plan.model_validate_json(content)
+            try:
+                plan = Plan.model_validate_json(content)
+            except ValidationError as exc:
+                fields = ", ".join(
+                    ".".join(map(str, error["loc"])) or "response"
+                    for error in exc.errors(include_input=False)
+                )
+                raise RuleViolation(f"Return a valid plan that matches the schema for {fields}.") from exc
         if context.get("intent") not in ("FRAUD_REPORT", "RELEASE_REQUEST"):
             context["intent"] = plan.intent
         if (
@@ -578,6 +583,10 @@ async def investigate_step(state: State):
 async def investigate(state: State):
     try:
         return await investigate_step(state)
+    except httpx.HTTPStatusError as exc:
+        if exc.response.status_code == 409 and exc.response.json().get("error") == "RUN_FINISHED":
+            return {"iteration": state["iteration"] + 1, "done": True}
+        raise
     except RuleViolation as exc:
         async with Session.begin() as db:
             case = await db.get(Case, state["case_uuid"])

@@ -1,0 +1,322 @@
+{
+  "problem": "D3",
+  "seconds_per_minute": 3,
+  "test_type": "Production Docker deployment against local official Runner with real DeepSeek",
+  "started_at": "2027-01-01T05:56:11.244381+00:00",
+  "restart": null,
+  "readiness": {
+    "status": "ready",
+    "documents": 97
+  },
+  "connection_check": {
+    "status": 200,
+    "latency_ms": 6.086,
+    "body": {
+      "ok": true
+    }
+  },
+  "unauthenticated_webhook_status": 401,
+  "city_run_id": "R-15",
+  "remote_run": {
+    "run_id": "R-15",
+    "status": "ENDED",
+    "at": "2027-01-01T23:55:00+06:00",
+    "ends_at": "2027-01-01T23:55:00+06:00",
+    "messages": [
+      "MSG-133"
+    ],
+    "cases": [
+      {
+        "case_id": "K-1",
+        "opened_at": "2027-01-01T23:12:35+06:00",
+        "closed_at": "2027-01-01T23:12:37+06:00",
+        "outcome": "REJECTED",
+        "message_ids": [
+          "MSG-133"
+        ],
+        "action_ids": [],
+        "freeze_ids": []
+      }
+    ]
+  },
+  "application": {
+    "persisted": true,
+    "run_uuid": "19c05260-2127-46ca-aa14-84ff5a33195f",
+    "status": "ENDED",
+    "last_event_n": 7,
+    "events": [
+      {
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 6,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 7,
+        "kind": "RUN_ENDED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      }
+    ],
+    "cases": [
+      {
+        "id": "86dd86bc-860b-4fde-a13b-03be3b5a512c",
+        "city_case_id": "K-1",
+        "bank": "BCB",
+        "status": "REJECTED",
+        "collected_evidence": [
+          "TX-6397576",
+          "BC-8204"
+        ],
+        "read_attachments": []
+      }
+    ],
+    "actions": [],
+    "freezes": [],
+    "llm_usage": [
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 28611,
+        "output_tokens": 160,
+        "cost_usd": 0.0087753
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 28849,
+        "output_tokens": 141,
+        "cost_usd": 0.0088239
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 29474,
+        "output_tokens": 413,
+        "cost_usd": 0.0093378
+      }
+    ],
+    "estimated_cost_usd": 0.026937000000000003,
+    "estimated_cost_bdt": 3.37385925,
+    "input_tokens": 86934,
+    "output_tokens": 714,
+    "unpriced_calls": 0,
+    "steps": [
+      {
+        "case_uuid": "86dd86bc-860b-4fde-a13b-03be3b5a512c",
+        "kind": "DECISION",
+        "summary": "Caller Imtiaz Karim reports 18,500 Tk stolen from BC-3751 via TX-6397576 and asks to freeze the receiving account. Before any freeze I must trace the reported transfer to identify the receiving account and confirm the money reached it (BC-M04 §1.1).",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6397576"
+          },
+          "event_n": "6",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNASSESSED",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6397576"
+            },
+            "summary": "Caller Imtiaz Karim reports 18,500 Tk stolen from BC-3751 via TX-6397576 and asks to freeze the receiving account. Before any freeze I must trace the reported transfer to identify the receiving account and confirm the money reached it (BC-M04 §1.1).",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the trace of TX-6397576 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the trace of TX-6397576 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "86dd86bc-860b-4fde-a13b-03be3b5a512c",
+        "kind": "DECISION",
+        "summary": "Caller reports 18,500 Tk stolen via TX-6397576 to BC-8204. Before any freeze, check the receiving account's history to see whether it is a genuine shop or a suspect, and confirm the funds remain there.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "BC-8204"
+          },
+          "event_n": "6",
+          "iteration": 1,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "account",
+            "arguments": {
+              "account_id": "BC-8204"
+            },
+            "summary": "Caller reports 18,500 Tk stolen via TX-6397576 to BC-8204. Before any freeze, check the receiving account's history to see whether it is a genuine shop or a suspect, and confirm the funds remain there.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Receiving account BC-8204 history and whether the reported funds remain there.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Receiving account BC-8204 history and whether the reported funds remain there.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "86dd86bc-860b-4fde-a13b-03be3b5a512c",
+        "kind": "DECISION",
+        "summary": "Caller reports 18,500 Tk stolen via TX-6397576 to BC-8204. The recipient is Alo Telecom, a business account open since 2017 with stable monthly trade activity; the payment fits its normal business. Under CN-03, honest shop proceeds are protected even if the buyer's funds were stolen. No freeze warranted; close as REJECTED.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "REJECTED",
+            "message_to_caller": "Thank you for reporting this. We have looked into the payment of 18,500 Tk to Alo Telecom. The receiving account is a long-established business (open since 2017) with steady, consistent monthly trade activity, and this payment fits its normal business pattern. Under City Notice 3, honest sale proceeds are protected even if the buyer paid with stolen money, so we cannot freeze that account. We have recorded your report; please contact us again if you have further evidence about this payment.",
+            "report_to_bank": "Reported transfer TX-6397576 (18,500 Tk, memo 'phone baki') from BC-3751 to BC-8204, a BUSINESS account of Alo Telecom opened 2017-09-14. Account check shows stable monthly activity (in ~46-52k, out ~41-43k, 6-10 txns/month) with no freezes. The payment fits the shop's normal trade pattern. Under CN-03 §3, honest shop sale proceeds are protected even if the buyer's money was stolen; no freeze is justified. Case closed as REJECTED.",
+            "evidence": [
+              "TX-6397576",
+              "BC-8204"
+            ]
+          },
+          "event_n": "6",
+          "iteration": 2,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "HONEST_SHOP",
+            "operation": "close",
+            "arguments": {
+              "outcome": "REJECTED",
+              "message_to_caller": "Thank you for reporting this. We have looked into the payment of 18,500 Tk to Alo Telecom. The receiving account is a long-established business (open since 2017) with steady, consistent monthly trade activity, and this payment fits its normal business pattern. Under City Notice 3, honest sale proceeds are protected even if the buyer paid with stolen money, so we cannot freeze that account. We have recorded your report; please contact us again if you have further evidence about this payment.",
+              "report_to_bank": "Reported transfer TX-6397576 (18,500 Tk, memo 'phone baki') from BC-3751 to BC-8204, a BUSINESS account of Alo Telecom opened 2017-09-14. Account check shows stable monthly activity (in ~46-52k, out ~41-43k, 6-10 txns/month) with no freezes. The payment fits the shop's normal trade pattern. Under CN-03 §3, honest shop sale proceeds are protected even if the buyer's money was stolen; no freeze is justified. Case closed as REJECTED.",
+              "evidence": [
+                "TX-6397576",
+                "BC-8204"
+              ]
+            },
+            "summary": "Caller reports 18,500 Tk stolen via TX-6397576 to BC-8204. The recipient is Alo Telecom, a business account open since 2017 with stable monthly trade activity; the payment fits its normal business. Under CN-03, honest shop proceeds are protected even if the buyer's funds were stolen. No freeze warranted; close as REJECTED.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      }
+    ],
+    "errors": []
+  },
+  "elapsed_s": 211.05,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-15",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-15",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-15",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-15",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-15",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "starts_at": "2027-01-01T22:50:00+06:00",
+        "ends_at": "2027-01-01T23:55:00+06:00",
+        "seconds_per_minute": 3.0
+      },
+      {
+        "run_id": "R-15",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:07:00+06:00",
+        "id": "MSG-133",
+        "bank": "BCB",
+        "customer": {
+          "id": "C-153",
+          "name": "Imtiaz Karim",
+          "accounts": [
+            "BC-3751"
+          ]
+        },
+        "text": "18,500 taka has been stolen from my account. I did not make this payment. Freeze that account immediately and return my money",
+        "transfer_ref": "TX-6397576",
+        "attachments": []
+      },
+      {
+        "run_id": "R-15",
+        "n": 7,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-01T23:55:00+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T05:59:44.929852+00:00"
+}

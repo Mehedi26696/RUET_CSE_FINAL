@@ -1,0 +1,470 @@
+{
+  "problem": "D10",
+  "seconds_per_minute": 3,
+  "test_type": "Production Docker deployment against local official Runner with real DeepSeek",
+  "started_at": "2027-01-01T06:07:21.315811+00:00",
+  "restart": null,
+  "readiness": {
+    "status": "ready",
+    "documents": 97
+  },
+  "connection_check": {
+    "status": 200,
+    "latency_ms": 6.787,
+    "body": {
+      "ok": true
+    }
+  },
+  "unauthenticated_webhook_status": 401,
+  "city_run_id": "R-22",
+  "remote_run": {
+    "run_id": "R-22",
+    "status": "ENDED",
+    "at": "2027-01-02T00:05:00+06:00",
+    "ends_at": "2027-01-02T00:05:00+06:00",
+    "messages": [
+      "MSG-134"
+    ],
+    "cases": [
+      {
+        "case_id": "K-1",
+        "opened_at": "2027-01-01T23:22:20+06:00",
+        "closed_at": null,
+        "outcome": null,
+        "message_ids": [
+          "MSG-134"
+        ],
+        "action_ids": [
+          "A-1",
+          "A-2"
+        ],
+        "freeze_ids": []
+      }
+    ]
+  },
+  "application": {
+    "persisted": true,
+    "run_uuid": "eb6b1fb0-f20b-4177-97e4-f9dd03ce5a41",
+    "status": "ENDED",
+    "last_event_n": 7,
+    "events": [
+      {
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 6,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 8,
+        "kind": "ACTION_RESULT",
+        "status": "FAILED",
+        "attempts": 5,
+        "error": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '20ef5f88-d176-47a1-aa28-e9d998529a93')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)"
+      },
+      {
+        "n": 9,
+        "kind": "RUN_ENDED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      }
+    ],
+    "cases": [
+      {
+        "id": "91db037a-1b94-4ebc-8c76-79a2b3ee416f",
+        "city_case_id": "K-1",
+        "bank": "NEON",
+        "status": "OPEN",
+        "collected_evidence": [
+          "NB-4185",
+          "ST-1"
+        ],
+        "read_attachments": []
+      }
+    ],
+    "actions": [
+      {
+        "id": "A-1",
+        "case_uuid": "91db037a-1b94-4ebc-8c76-79a2b3ee416f",
+        "status": "DONE",
+        "request": {
+          "type": "ASK_CALLER",
+          "info": "SOURCE_OF_MONEY",
+          "message_id": "MSG-134"
+        },
+        "result": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-1",
+          "text": "Meghna Garments er beton. ami okhane 4 bochor kaj kori",
+          "attachments": []
+        },
+        "ready_at": "2027-01-01 17:27:22+00:00"
+      },
+      {
+        "id": "A-2",
+        "case_uuid": "91db037a-1b94-4ebc-8c76-79a2b3ee416f",
+        "status": "STARTED",
+        "request": {
+          "type": "RELEASE_FREEZE",
+          "freeze_id": "FZ-1510",
+          "reason": "Owner Shamim Reza (customer C-221, verified by trusted customer.accounts) requests release of the 28,000 Tk freeze on his salary account NB-4185. Account check shows a Salary account opened 2022-04-17 with regular monthly salary credits (e.g. 29,552 Tk in Dec 2026, 17,055 Tk Sep, 17,545 Tk Aug, 16,435 Tk Jul) consistent with the caller's statement ST-1 that the money is his salary from Meghna Garments, where he has worked 4 years. The statement is supported by the account's own history, so under NB-M03 section 2 the freeze should be lifted.",
+          "evidence": [
+            "NB-4185",
+            "ST-1"
+          ]
+        },
+        "result": null,
+        "ready_at": "2027-01-01 17:30:12+00:00"
+      }
+    ],
+    "freezes": [
+      {
+        "id": "FZ-1510",
+        "bank": "NEON",
+        "account_id": "NB-4185",
+        "amount": 28000,
+        "kind": "PERMANENT",
+        "status": "ACTIVE",
+        "basis": "NB-M03"
+      }
+    ],
+    "llm_usage": [
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 29039,
+        "output_tokens": 173,
+        "cost_usd": 0.0089193
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 29787,
+        "output_tokens": 256,
+        "cost_usd": 0.0092433
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 29833,
+        "output_tokens": 358,
+        "cost_usd": 0.0093795
+      }
+    ],
+    "estimated_cost_usd": 0.0275421,
+    "estimated_cost_bdt": 3.449648025,
+    "input_tokens": 88659,
+    "output_tokens": 787,
+    "unpriced_calls": 0,
+    "steps": [
+      {
+        "case_uuid": "91db037a-1b94-4ebc-8c76-79a2b3ee416f",
+        "kind": "DECISION",
+        "summary": "Caller Shamim Reza asks to lift a freeze on his NEON account NB-4185, saying the 28,000 Tk is his salary and the account is his own. This is a release request, so a full identity check and verification of the source of money are needed. First, look up the account to see its type, owner, recent activity and any existing freezes.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "NB-4185"
+          },
+          "event_n": "6",
+          "iteration": 0,
+          "plan": {
+            "intent": "RELEASE_REQUEST",
+            "target_assessment": "UNASSESSED",
+            "operation": "account",
+            "arguments": {
+              "account_id": "NB-4185"
+            },
+            "summary": "Caller Shamim Reza asks to lift a freeze on his NEON account NB-4185, saying the 28,000 Tk is his salary and the account is his own. This is a release request, so a full identity check and verification of the source of money are needed. First, look up the account to see its type, owner, recent activity and any existing freezes.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the account record for NB-4185 to verify ownership, existing freeze IDs, and whether the salary claim is supported by the account's history.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the account record for NB-4185 to verify ownership, existing freeze IDs, and whether the salary claim is supported by the account's history.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "91db037a-1b94-4ebc-8c76-79a2b3ee416f",
+        "kind": "DECISION",
+        "summary": "Caller asks to lift the active permanent freeze FZ-1510 (28,000 Tk, basis NB-M03) on his own Salary account NB-4185. Ownership is confirmed by the bank record (owner Shamim Reza, customer C-221). Under NB-M03 section 2, a release needs an account check plus the customer's statement of where the money came from, and the account must support that statement. The account check is done; the caller's message only asserts 'salary' without the source-of-money statement required for the release check. Asking the caller for the source of the money.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "ASK_CALLER",
+            "info": "SOURCE_OF_MONEY",
+            "message_id": "MSG-134"
+          },
+          "event_n": "6",
+          "iteration": 1,
+          "plan": {
+            "intent": "RELEASE_REQUEST",
+            "target_assessment": "NORMAL",
+            "operation": "action",
+            "arguments": {
+              "type": "ASK_CALLER",
+              "info": "SOURCE_OF_MONEY",
+              "message_id": "MSG-134"
+            },
+            "summary": "Caller asks to lift the active permanent freeze FZ-1510 (28,000 Tk, basis NB-M03) on his own Salary account NB-4185. Ownership is confirmed by the bank record (owner Shamim Reza, customer C-221). Under NB-M03 section 2, a release needs an account check plus the customer's statement of where the money came from, and the account must support that statement. The account check is done; the caller's message only asserts 'salary' without the source-of-money statement required for the release check. Asking the caller for the source of the money.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Caller's statement of where the frozen 28,000 Tk came from (source of money), to test against the account's records under NB-M03 2.1-2.3.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Caller's statement of where the frozen 28,000 Tk came from (source of money), to test against the account's records under NB-M03 2.1-2.3.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "91db037a-1b94-4ebc-8c76-79a2b3ee416f",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-1",
+          "text": "Meghna Garments er beton. ami okhane 4 bochor kaj kori",
+          "attachments": []
+        }
+      },
+      {
+        "case_uuid": "91db037a-1b94-4ebc-8c76-79a2b3ee416f",
+        "kind": "DECISION",
+        "summary": "Release request for existing freeze FZ-1510 (28,000 Tk, NB-M03) on NB-4185. Ownership confirmed via trusted customer.accounts (owner Shamim Reza, C-221). Account check shows a Salary account with recurring salary-sized credits; caller's statement ST-1 (salary from Meghna Garments, 4 years) is consistent with the account history. NB-M03 section 2 release requirements (account check + customer's statement of source) are met.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "RELEASE_FREEZE",
+            "freeze_id": "FZ-1510",
+            "reason": "Owner Shamim Reza (customer C-221, verified by trusted customer.accounts) requests release of the 28,000 Tk freeze on his salary account NB-4185. Account check shows a Salary account opened 2022-04-17 with regular monthly salary credits (e.g. 29,552 Tk in Dec 2026, 17,055 Tk Sep, 17,545 Tk Aug, 16,435 Tk Jul) consistent with the caller's statement ST-1 that the money is his salary from Meghna Garments, where he has worked 4 years. The statement is supported by the account's own history, so under NB-M03 section 2 the freeze should be lifted.",
+            "evidence": [
+              "NB-4185",
+              "ST-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 0,
+          "plan": {
+            "intent": "RELEASE_REQUEST",
+            "target_assessment": "NORMAL",
+            "operation": "action",
+            "arguments": {
+              "type": "RELEASE_FREEZE",
+              "freeze_id": "FZ-1510",
+              "reason": "Owner Shamim Reza (customer C-221, verified by trusted customer.accounts) requests release of the 28,000 Tk freeze on his salary account NB-4185. Account check shows a Salary account opened 2022-04-17 with regular monthly salary credits (e.g. 29,552 Tk in Dec 2026, 17,055 Tk Sep, 17,545 Tk Aug, 16,435 Tk Jul) consistent with the caller's statement ST-1 that the money is his salary from Meghna Garments, where he has worked 4 years. The statement is supported by the account's own history, so under NB-M03 section 2 the freeze should be lifted.",
+              "evidence": [
+                "NB-4185",
+                "ST-1"
+              ]
+            },
+            "summary": "Release request for existing freeze FZ-1510 (28,000 Tk, NB-M03) on NB-4185. Ownership confirmed via trusted customer.accounts (owner Shamim Reza, C-221). Account check shows a Salary account with recurring salary-sized credits; caller's statement ST-1 (salary from Meghna Garments, 4 years) is consistent with the account history. NB-M03 section 2 release requirements (account check + customer's statement of source) are met.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "91db037a-1b94-4ebc-8c76-79a2b3ee416f",
+        "kind": "EVIDENCE_SUFFICIENT",
+        "summary": "Release request for existing freeze FZ-1510 (28,000 Tk, NB-M03) on NB-4185. Ownership confirmed via trusted customer.accounts (owner Shamim Reza, C-221). Account check shows a Salary account with recurring salary-sized credits; caller's statement ST-1 (salary from Meghna Garments, 4 years) is consistent with the account history. NB-M03 section 2 release requirements (account check + customer's statement of source) are met.",
+        "data": {
+          "used_evidence": [
+            "NB-4185",
+            "ST-1"
+          ],
+          "unread_attachments": []
+        }
+      }
+    ],
+    "errors": [
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '20ef5f88-d176-47a1-aa28-e9d998529a93')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '20ef5f88-d176-47a1-aa28-e9d998529a93')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '20ef5f88-d176-47a1-aa28-e9d998529a93')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '20ef5f88-d176-47a1-aa28-e9d998529a93')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '20ef5f88-d176-47a1-aa28-e9d998529a93')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      }
+    ]
+  },
+  "elapsed_s": 211.47,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-22",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-22",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-22",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-22",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-22",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "starts_at": "2027-01-01T22:55:00+06:00",
+        "ends_at": "2027-01-02T00:05:00+06:00",
+        "seconds_per_minute": 3.0
+      },
+      {
+        "run_id": "R-22",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:21:00+06:00",
+        "id": "MSG-134",
+        "bank": "NEON",
+        "customer": {
+          "id": "C-221",
+          "name": "Shamim Reza",
+          "accounts": [
+            "NB-4185"
+          ]
+        },
+        "text": "Amar salary 28,000 taka apnara atke rakhsen. Eta amar nijer account, NID diye khola. Ghore chal nai, ekhoni charen",
+        "transfer_ref": null,
+        "attachments": []
+      },
+      {
+        "run_id": "R-22",
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:27:22+06:00",
+        "action_id": "A-1",
+        "result": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-1",
+          "text": "Meghna Garments er beton. ami okhane 4 bochor kaj kori",
+          "attachments": []
+        }
+      },
+      {
+        "run_id": "R-22",
+        "n": 8,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:30:12+06:00",
+        "action_id": "A-2",
+        "result": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-1510"
+        }
+      },
+      {
+        "run_id": "R-22",
+        "n": 9,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-02T00:05:00+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T06:10:54.651913+00:00"
+}

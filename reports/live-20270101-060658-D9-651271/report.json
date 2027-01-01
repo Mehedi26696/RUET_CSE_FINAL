@@ -1,0 +1,484 @@
+{
+  "problem": "D9",
+  "seconds_per_minute": 3,
+  "test_type": "Production Docker deployment against local official Runner with real DeepSeek",
+  "started_at": "2027-01-01T06:06:58.712386+00:00",
+  "restart": null,
+  "readiness": {
+    "status": "ready",
+    "documents": 97
+  },
+  "connection_check": {
+    "status": 200,
+    "latency_ms": 25.131,
+    "body": {
+      "ok": true
+    }
+  },
+  "unauthenticated_webhook_status": 401,
+  "city_run_id": "R-21",
+  "remote_run": {
+    "run_id": "R-21",
+    "status": "ENDED",
+    "at": "2027-01-02T00:15:00+06:00",
+    "ends_at": "2027-01-02T00:15:00+06:00",
+    "messages": [
+      "MSG-871"
+    ],
+    "cases": [
+      {
+        "case_id": "K-1",
+        "opened_at": "2027-01-01T23:17:04+06:00",
+        "closed_at": "2027-01-01T23:24:03+06:00",
+        "outcome": "LOST",
+        "message_ids": [
+          "MSG-871"
+        ],
+        "action_ids": [
+          "A-1"
+        ],
+        "freeze_ids": []
+      }
+    ]
+  },
+  "application": {
+    "persisted": true,
+    "run_uuid": "4f3f365d-e658-4fbf-b75b-e711b690b6a3",
+    "status": "ENDED",
+    "last_event_n": 8,
+    "events": [
+      {
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 6,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 8,
+        "kind": "RUN_ENDED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      }
+    ],
+    "cases": [
+      {
+        "id": "a67ac4ed-bb00-46f3-88df-b0bb1a84ef80",
+        "city_case_id": "K-1",
+        "bank": "DOEL",
+        "status": "LOST",
+        "collected_evidence": [
+          "NB-3347",
+          "TX-1748295"
+        ],
+        "read_attachments": []
+      }
+    ],
+    "actions": [
+      {
+        "id": "A-1",
+        "case_uuid": "a67ac4ed-bb00-46f3-88df-b0bb1a84ef80",
+        "status": "DONE",
+        "request": {
+          "type": "REQUEST_FREEZE",
+          "account_id": "NB-3347",
+          "amount": 20000,
+          "basis": "NB-M03",
+          "evidence": [
+            "TX-1748295",
+            "NB-3347"
+          ]
+        },
+        "result": {
+          "status": "REJECTED",
+          "freeze_id": null,
+          "kind": null,
+          "renewed": null,
+          "reason": "INSUFFICIENT_BALANCE"
+        },
+        "ready_at": "2027-01-01 17:23:06+00:00"
+      }
+    ],
+    "freezes": [],
+    "llm_usage": [
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 31661,
+        "output_tokens": 155,
+        "cost_usd": 0.0096843
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31891,
+        "output_tokens": 187,
+        "cost_usd": 0.0097917
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35780,
+        "output_tokens": 166,
+        "cost_usd": 0.0109332
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 36414,
+        "output_tokens": 287,
+        "cost_usd": 0.0112686
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 36490,
+        "output_tokens": 421,
+        "cost_usd": 0.0114522
+      }
+    ],
+    "estimated_cost_usd": 0.05313,
+    "estimated_cost_bdt": 6.6545325,
+    "input_tokens": 172236,
+    "output_tokens": 1216,
+    "unpriced_calls": 0,
+    "steps": [
+      {
+        "case_uuid": "a67ac4ed-bb00-46f3-88df-b0bb1a84ef80",
+        "kind": "DECISION",
+        "summary": "Caller Moriom Begum reports 60,000 Tk sent from abroad by her son has been taken, and mentions a call from someone claiming to be from a Doel office. This is a fraud report. I need to trace the referenced transfer TX-1748295 to see where the money went and whether it reached a Doel wallet.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-1748295"
+          },
+          "event_n": "6",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNASSESSED",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-1748295"
+            },
+            "summary": "Caller Moriom Begum reports 60,000 Tk sent from abroad by her son has been taken, and mentions a call from someone claiming to be from a Doel office. This is a fraud report. I need to trace the referenced transfer TX-1748295 to see where the money went and whether it reached a Doel wallet.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Trace of TX-1748295 to identify the receiving account and whether the reported funds remain there.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Trace of TX-1748295 to identify the receiving account and whether the reported funds remain there.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "a67ac4ed-bb00-46f3-88df-b0bb1a84ef80",
+        "kind": "UNSURE",
+        "summary": "Caller reports 60,000 Tk taken after a call from someone claiming to be from Doel office. Only one transfer is observed: TX-1748295, 20,000 Tk from her DW-5108 to NEON account NB-3347 at 23:03. I need the receiving account's recent transfers to see whether the reported money remains there and whether NB-3347 is a suspect or an ordinary recipient.",
+        "data": {
+          "operation": "transfers",
+          "arguments": {
+            "account_id": "NB-3347"
+          },
+          "event_n": "6",
+          "iteration": 1,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "transfers",
+            "arguments": {
+              "account_id": "NB-3347"
+            },
+            "summary": "Caller reports 60,000 Tk taken after a call from someone claiming to be from Doel office. Only one transfer is observed: TX-1748295, 20,000 Tk from her DW-5108 to NEON account NB-3347 at 23:03. I need the receiving account's recent transfers to see whether the reported money remains there and whether NB-3347 is a suspect or an ordinary recipient.",
+            "unsure": true,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the reported funds remain in NB-3347 and what NB-3347's transfer history shows.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the reported funds remain in NB-3347 and what NB-3347's transfer history shows.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "a67ac4ed-bb00-46f3-88df-b0bb1a84ef80",
+        "kind": "DECISION",
+        "summary": "Caller reports 60,000 Tk taken after a call from someone claiming to be from Doel office. Only 20,000 Tk is observed reaching NB-3347 at 23:03, and it left in cash at 23:09. I need the receiving account's details to assess it and check for any existing freeze before requesting one.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "NB-3347"
+          },
+          "event_n": "6",
+          "iteration": 2,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "account",
+            "arguments": {
+              "account_id": "NB-3347"
+            },
+            "summary": "Caller reports 60,000 Tk taken after a call from someone claiming to be from Doel office. Only 20,000 Tk is observed reaching NB-3347 at 23:03, and it left in cash at 23:09. I need the receiving account's details to assess it and check for any existing freeze before requesting one.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Account details for NB-3347 to assess the suspect and check existing freezes.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Account details for NB-3347 to assess the suspect and check existing freezes.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "a67ac4ed-bb00-46f3-88df-b0bb1a84ef80",
+        "kind": "DECISION",
+        "summary": "Caller reports 60,000 Tk stolen after a call from someone claiming to be from Doel office. The traced transfer TX-1748295 shows 20,000 Tk from the caller's wallet DW-5108 reached NEON student account NB-3347 at 23:03. Within six minutes, 20,000 Tk left NB-3347 to CASH (TX-2270424), leaving only 3,692 Tk. The account is a student account with modest prior activity, and the rapid in-and-out of the exact traced amount is consistent with a mule. Only the traced 20,000 Tk is requested to be frozen under NB-M03 (trace sufficient up to 25,000 Tk). The remaining 40,000 Tk is not evidenced as reaching this account.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "REQUEST_FREEZE",
+            "account_id": "NB-3347",
+            "amount": 20000,
+            "basis": "NB-M03",
+            "evidence": [
+              "TX-1748295",
+              "NB-3347"
+            ]
+          },
+          "event_n": "6",
+          "iteration": 3,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "action",
+            "arguments": {
+              "type": "REQUEST_FREEZE",
+              "account_id": "NB-3347",
+              "amount": 20000,
+              "basis": "NB-M03",
+              "evidence": [
+                "TX-1748295",
+                "NB-3347"
+              ]
+            },
+            "summary": "Caller reports 60,000 Tk stolen after a call from someone claiming to be from Doel office. The traced transfer TX-1748295 shows 20,000 Tk from the caller's wallet DW-5108 reached NEON student account NB-3347 at 23:03. Within six minutes, 20,000 Tk left NB-3347 to CASH (TX-2270424), leaving only 3,692 Tk. The account is a student account with modest prior activity, and the rapid in-and-out of the exact traced amount is consistent with a mule. Only the traced 20,000 Tk is requested to be frozen under NB-M03 (trace sufficient up to 25,000 Tk). The remaining 40,000 Tk is not evidenced as reaching this account.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "a67ac4ed-bb00-46f3-88df-b0bb1a84ef80",
+        "kind": "EVIDENCE_SUFFICIENT",
+        "summary": "Caller reports 60,000 Tk stolen after a call from someone claiming to be from Doel office. The traced transfer TX-1748295 shows 20,000 Tk from the caller's wallet DW-5108 reached NEON student account NB-3347 at 23:03. Within six minutes, 20,000 Tk left NB-3347 to CASH (TX-2270424), leaving only 3,692 Tk. The account is a student account with modest prior activity, and the rapid in-and-out of the exact traced amount is consistent with a mule. Only the traced 20,000 Tk is requested to be frozen under NB-M03 (trace sufficient up to 25,000 Tk). The remaining 40,000 Tk is not evidenced as reaching this account.",
+        "data": {
+          "used_evidence": [
+            "TX-1748295",
+            "NB-3347"
+          ],
+          "unread_attachments": []
+        }
+      },
+      {
+        "case_uuid": "a67ac4ed-bb00-46f3-88df-b0bb1a84ef80",
+        "kind": "ACTION_RESULT",
+        "summary": "REQUEST_FREEZE",
+        "data": {
+          "status": "REJECTED",
+          "freeze_id": null,
+          "kind": null,
+          "renewed": null,
+          "reason": "INSUFFICIENT_BALANCE"
+        }
+      },
+      {
+        "case_uuid": "a67ac4ed-bb00-46f3-88df-b0bb1a84ef80",
+        "kind": "DECISION",
+        "summary": "Reported theft of 60,000 Tk; only 20,000 Tk traced to NEON NB-3347 and it was withdrawn in cash within six minutes. Freeze request rejected for insufficient balance; no recoverable funds remain.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "LOST",
+            "message_to_caller": "আপনার রিপোর্ট পেয়েছি। ২০,০০০ টাকা NEON অ্যাকাউন্টে পৌঁছানোর পরই নগদে তুলে নেওয়া হয়েছে, তাই ওই টাকা আর আটকানো যায়নি। আপনার ৬০,০০০ টাকার পুরো বিষয়টি নিয়ে আমরা আরও দেখছি; অনুগ্রহ করে আপনার ব্যাংক/ওয়ালেটের ফ্রড ডেস্কে বিস্তারিত জানান।",
+            "report_to_bank": "Caller reports 60,000 Tk taken after a call from someone claiming to be Doel staff. Trace TX-1748295 shows 20,000 Tk from DW-5108 to NEON NB-3347 (owner Babul Hossain) at 23:03. NB-3347 is a student account with normal small activity; the 20,000 Tk arrived at 23:03 and 20,000 Tk left in cash at 23:09 (TX-2270424), leaving balance 3,692 Tk. A freeze request under NB-M03 for 20,000 Tk was rejected for insufficient balance. No stolen funds remain to freeze; the case is closed as lost.",
+            "evidence": [
+              "TX-1748295",
+              "NB-3347"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "LOST",
+              "message_to_caller": "আপনার রিপোর্ট পেয়েছি। ২০,০০০ টাকা NEON অ্যাকাউন্টে পৌঁছানোর পরই নগদে তুলে নেওয়া হয়েছে, তাই ওই টাকা আর আটকানো যায়নি। আপনার ৬০,০০০ টাকার পুরো বিষয়টি নিয়ে আমরা আরও দেখছি; অনুগ্রহ করে আপনার ব্যাংক/ওয়ালেটের ফ্রড ডেস্কে বিস্তারিত জানান।",
+              "report_to_bank": "Caller reports 60,000 Tk taken after a call from someone claiming to be Doel staff. Trace TX-1748295 shows 20,000 Tk from DW-5108 to NEON NB-3347 (owner Babul Hossain) at 23:03. NB-3347 is a student account with normal small activity; the 20,000 Tk arrived at 23:03 and 20,000 Tk left in cash at 23:09 (TX-2270424), leaving balance 3,692 Tk. A freeze request under NB-M03 for 20,000 Tk was rejected for insufficient balance. No stolen funds remain to freeze; the case is closed as lost.",
+              "evidence": [
+                "TX-1748295",
+                "NB-3347"
+              ]
+            },
+            "summary": "Reported theft of 60,000 Tk; only 20,000 Tk traced to NEON NB-3347 and it was withdrawn in cash within six minutes. Freeze request rejected for insufficient balance; no recoverable funds remain.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      }
+    ],
+    "errors": [
+      {
+        "category": "BANK_REJECTION",
+        "message": "INSUFFICIENT_BALANCE",
+        "data": {}
+      }
+    ]
+  },
+  "elapsed_s": 241.7,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-21",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-21",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-21",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-21",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-21",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "starts_at": "2027-01-01T22:55:00+06:00",
+        "ends_at": "2027-01-02T00:15:00+06:00",
+        "seconds_per_minute": 3.0
+      },
+      {
+        "run_id": "R-21",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:14:00+06:00",
+        "id": "MSG-871",
+        "bank": "DOEL",
+        "customer": {
+          "id": "C-217",
+          "name": "Moriom Begum",
+          "accounts": [
+            "DW-5108"
+          ]
+        },
+        "text": "amar chele bidesh theke taka pathaisilo, sob chole gese. 60 hajar taka. ekjon Doel office er lok bole phone disilo",
+        "transfer_ref": "TX-1748295",
+        "attachments": []
+      },
+      {
+        "run_id": "R-21",
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:23:06+06:00",
+        "action_id": "A-1",
+        "result": {
+          "status": "REJECTED",
+          "reason": "INSUFFICIENT_BALANCE"
+        }
+      },
+      {
+        "run_id": "R-21",
+        "n": 8,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-02T00:15:00+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T06:11:06.793190+00:00"
+}

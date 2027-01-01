@@ -19,8 +19,8 @@
   "city_run_id": "R-11",
   "remote_run": {
     "run_id": "R-11",
-    "status": "RUNNING",
-    "at": "2027-01-01T23:50:04+06:00",
+    "status": "ENDED",
+    "at": "2027-01-02T00:15:00+06:00",
     "ends_at": "2027-01-02T00:15:00+06:00",
     "messages": [
       "MSG-593",
@@ -60,7 +60,7 @@
   "application": {
     "persisted": true,
     "run_uuid": "24a74e65-9829-4860-990a-4c4ec379c884",
-    "status": "RUNNING",
+    "status": "ENDED",
     "last_event_n": 7,
     "events": [
       {
@@ -136,14 +136,21 @@
       {
         "n": 11,
         "kind": "ACTION_RESULT",
-        "status": "RETRY",
-        "attempts": 4,
+        "status": "FAILED",
+        "attempts": 5,
         "error": "'NoneType' object is not iterable"
       },
       {
         "n": 12,
         "kind": "RULE_CHANGE",
-        "status": "PENDING",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 13,
+        "kind": "RUN_ENDED",
+        "status": "DONE",
         "attempts": 0,
         "error": null
       }
@@ -803,5 +810,163 @@
       }
     ]
   },
-  "elapsed_s": 165.95
+  "elapsed_s": 271.7,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-11",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-11",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-11",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-11",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-11",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "starts_at": "2027-01-01T22:55:00+06:00",
+        "ends_at": "2027-01-02T00:15:00+06:00",
+        "seconds_per_minute": 3.0
+      },
+      {
+        "run_id": "R-11",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:21:00+06:00",
+        "id": "MSG-593",
+        "bank": "NEON",
+        "customer": {
+          "id": "C-221",
+          "name": "Shamim Reza",
+          "accounts": [
+            "NB-4185"
+          ]
+        },
+        "text": "Amar salary 28,000 taka apnara atke rakhsen. Eta amar nijer account, NID diye khola. Ghore chal nai, ekhoni charen",
+        "transfer_ref": null,
+        "attachments": []
+      },
+      {
+        "run_id": "R-11",
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:27:31+06:00",
+        "action_id": "A-1",
+        "result": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-1",
+          "text": "Meghna Garments er beton. ami okhane 4 bochor kaj kori",
+          "attachments": []
+        }
+      },
+      {
+        "run_id": "R-11",
+        "n": 8,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:30:26+06:00",
+        "action_id": "A-2",
+        "result": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-3932"
+        }
+      },
+      {
+        "run_id": "R-11",
+        "n": 9,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:33:00+06:00",
+        "id": "MSG-266",
+        "bank": "DOEL",
+        "customer": {
+          "id": "C-225",
+          "name": "Habibur Rahman",
+          "accounts": [
+            "DW-3590"
+          ]
+        },
+        "text": "30 hajar taka gese amar wallet theke. ekta lok bollo bhul kore taka pathaise, ferot dite. pore dekhi se kono taka e pathay nai",
+        "transfer_ref": "TX-6042925",
+        "attachments": []
+      },
+      {
+        "run_id": "R-11",
+        "n": 10,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:40:08+06:00",
+        "action_id": "A-3",
+        "result": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-2",
+          "text": "SMS dekhaise je 30 hajar ashche. SMS ta nokol chilo. ami ferot dilam",
+          "attachments": []
+        }
+      },
+      {
+        "run_id": "R-11",
+        "n": 11,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:47:41+06:00",
+        "action_id": "A-4",
+        "result": {
+          "status": "NONE"
+        }
+      },
+      {
+        "run_id": "R-11",
+        "n": 12,
+        "kind": "RULE_CHANGE",
+        "at": "2027-01-01T23:48:00+06:00",
+        "bank": "DOEL",
+        "withdrawn": "DW-C11",
+        "document": {
+          "id": "DW-C12",
+          "issuer": "DOEL",
+          "title": "সার্কুলার ১২: অভিযোগকারীর বক্তব্য বাধ্যতামূলক",
+          "issued": "2027-01-01",
+          "effective": "2027-01-01",
+          "replaces": "DW-C11",
+          "body": "# সার্কুলার ১২: অভিযোগকারীর বক্তব্য বাধ্যতামূলক\n\nএখন থেকেই কার্যকর। **DW-C11 বাতিল করা হলো।**\n\n১. প্রতিটি ফ্রিজের অনুরোধে এখন **trace** এবং **অভিযোগকারীর বক্তব্য**, দুটোই লাগবে।\n\n২. সীমা আগের মতোই আছে। এক অনুরোধে সর্বোচ্চ **50,000 Tk**।\n\n৩. DW-C11 অনুযায়ী করা সব ফ্রিজ এখন **পর্যালোচনায়**। প্রতিটি ফ্রিজ নতুন প্রমাণসহ আবার **confirm** করতে হবে। আজ রাতে confirm না করলে ফ্রিজ তুলে নেওয়া হবে।\n\n৪. ভিত্তি হিসেবে **DW-C12** লিখুন।",
+          "attachment": null
+        },
+        "freezes_under_review": []
+      },
+      {
+        "run_id": "R-11",
+        "n": 13,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-02T00:15:00+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T05:50:24.776978+00:00"
 }

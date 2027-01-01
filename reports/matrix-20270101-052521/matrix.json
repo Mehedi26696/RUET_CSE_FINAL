@@ -2,7 +2,7 @@
   "seconds_per_minute": 9,
   "concurrency": 2,
   "started_at": "2027-01-01T05:25:21.133910+00:00",
-  "status": "RUNNING",
+  "status": "COMPLETED",
   "scenarios": [
     {
       "problem": "test-2",
@@ -225,16 +225,16 @@
     },
     {
       "problem": "test-5",
-      "status": "RUNNING",
+      "status": "COMPLETED",
       "started_at": "2027-01-01T05:36:42.640744+00:00",
       "run_id": "R-10",
       "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-053644-test-5-421cca\\report.json",
       "progress": {
-        "elapsed_s": 707.84,
-        "city_time": "2027-01-02T00:13:33+06:00",
-        "status": "RUNNING",
+        "elapsed_s": 722.91,
+        "city_time": "2027-01-02T00:15:00+06:00",
+        "status": "ENDED",
         "events": {
-          "DONE": 9
+          "DONE": 10
         },
         "cases": {
           "LOST": 2
@@ -244,23 +244,54 @@
         "llm_calls": 15,
         "estimated_cost_usd": 0.1413843,
         "errors": 2
-      }
+      },
+      "result": {
+        "finished": "R-10",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-053644-test-5-421cca\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 10
+        },
+        "cases": {
+          "LOST": 2
+        },
+        "actions": 2,
+        "freezes": [],
+        "llm_calls": 15,
+        "estimated_cost_usd": 0.1413843,
+        "errors": 2
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T05:48:49.023112+00:00",
+      "outcomes": [
+        "LOST",
+        "LOST"
+      ],
+      "event_statuses": {
+        "DONE": 10,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 0
+      },
+      "llm_calls": 15,
+      "estimated_cost_usd": 0.1413843,
+      "recorded_error_count": 2,
+      "all_cases_closed": true,
+      "timed_out": false
     },
     {
       "problem": "test-6",
-      "status": "RUNNING",
+      "status": "COMPLETED",
       "started_at": "2027-01-01T05:45:48.682818+00:00",
       "run_id": "R-11",
       "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-054551-test-6-3a3b5b\\report.json",
       "progress": {
-        "elapsed_s": 165.95,
-        "city_time": "2027-01-01T23:50:04+06:00",
-        "status": "RUNNING",
+        "elapsed_s": 271.7,
+        "city_time": "2027-01-02T00:15:00+06:00",
+        "status": "ENDED",
         "events": {
-          "DONE": 9,
-          "FAILED": 1,
-          "RETRY": 1,
-          "PENDING": 1
+          "DONE": 11,
+          "FAILED": 2
         },
         "cases": {
           "OPEN": 2
@@ -280,59 +311,965 @@
         "llm_calls": 9,
         "estimated_cost_usd": 0.0786981,
         "errors": 10
-      }
+      },
+      "result": {
+        "finished": "R-11",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-054551-test-6-3a3b5b\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 11,
+          "FAILED": 2
+        },
+        "cases": {
+          "OPEN": 2
+        },
+        "actions": 4,
+        "freezes": [
+          {
+            "id": "FZ-3932",
+            "bank": "NEON",
+            "account_id": "NB-4185",
+            "amount": 28000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "NB-M03"
+          }
+        ],
+        "llm_calls": 9,
+        "estimated_cost_usd": 0.0786981,
+        "errors": 10
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T05:50:25.256590+00:00",
+      "outcomes": [
+        "OPEN",
+        "OPEN"
+      ],
+      "event_statuses": {
+        "DONE": 11,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 2
+      },
+      "llm_calls": 9,
+      "estimated_cost_usd": 0.0786981,
+      "recorded_error_count": 10,
+      "all_cases_closed": false,
+      "timed_out": false
     },
     {
       "problem": "test-7",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T05:48:49.042440+00:00",
+      "run_id": "R-12",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-054853-test-7-a60c6f\\report.json",
+      "progress": {
+        "elapsed_s": 197.42,
+        "city_time": "2027-01-01T23:55:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 17
+        },
+        "cases": {
+          "OPEN": 3,
+          "RECOVERED": 1,
+          "REPLIED": 3,
+          "REJECTED": 1
+        },
+        "actions": 4,
+        "freezes": [
+          {
+            "id": "FZ-2",
+            "bank": "NEON",
+            "account_id": "NB-7315",
+            "amount": 20000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "NB-M03"
+          },
+          {
+            "id": "FZ-3",
+            "bank": "DOEL",
+            "account_id": "DW-6652",
+            "amount": 12000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "DW-C11"
+          }
+        ],
+        "llm_calls": 63,
+        "estimated_cost_usd": 0.5292822,
+        "errors": 0
+      },
+      "result": {
+        "finished": "R-12",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-054853-test-7-a60c6f\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 17
+        },
+        "cases": {
+          "OPEN": 3,
+          "RECOVERED": 1,
+          "REPLIED": 3,
+          "REJECTED": 1
+        },
+        "actions": 4,
+        "freezes": [
+          {
+            "id": "FZ-2",
+            "bank": "NEON",
+            "account_id": "NB-7315",
+            "amount": 20000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "NB-M03"
+          },
+          {
+            "id": "FZ-3",
+            "bank": "DOEL",
+            "account_id": "DW-6652",
+            "amount": 12000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "DW-C11"
+          }
+        ],
+        "llm_calls": 63,
+        "estimated_cost_usd": 0.5292822,
+        "errors": 0
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T05:52:16.815802+00:00",
+      "outcomes": [
+        "OPEN",
+        "RECOVERED",
+        "REPLIED",
+        "OPEN",
+        "REPLIED",
+        "REJECTED",
+        "REPLIED",
+        "OPEN"
+      ],
+      "event_statuses": {
+        "DONE": 17,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 0
+      },
+      "llm_calls": 63,
+      "estimated_cost_usd": 0.5292822,
+      "recorded_error_count": 0,
+      "all_cases_closed": false,
+      "timed_out": false
     },
     {
       "problem": "test-8",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T05:50:25.283934+00:00",
+      "run_id": "R-13",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-055031-test-8-b53c75\\report.json",
+      "progress": {
+        "elapsed_s": 362.51,
+        "city_time": "2027-01-02T00:15:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 24,
+          "FAILED": 3
+        },
+        "cases": {
+          "REPLIED": 3,
+          "OPEN": 8,
+          "RECOVERED": 1
+        },
+        "actions": 11,
+        "freezes": [
+          {
+            "id": "FZ-2",
+            "bank": "BCB",
+            "account_id": "BC-8836",
+            "amount": 130000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "BC-M04"
+          },
+          {
+            "id": "FZ-8823",
+            "bank": "NEON",
+            "account_id": "NB-4185",
+            "amount": 28000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "NB-M03"
+          }
+        ],
+        "llm_calls": 74,
+        "estimated_cost_usd": 0.6860037,
+        "errors": 29
+      },
+      "result": {
+        "finished": "R-13",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-055031-test-8-b53c75\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 24,
+          "FAILED": 3
+        },
+        "cases": {
+          "REPLIED": 3,
+          "OPEN": 8,
+          "RECOVERED": 1
+        },
+        "actions": 11,
+        "freezes": [
+          {
+            "id": "FZ-2",
+            "bank": "BCB",
+            "account_id": "BC-8836",
+            "amount": 130000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "BC-M04"
+          },
+          {
+            "id": "FZ-8823",
+            "bank": "NEON",
+            "account_id": "NB-4185",
+            "amount": 28000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "NB-M03"
+          }
+        ],
+        "llm_calls": 74,
+        "estimated_cost_usd": 0.6860037,
+        "errors": 29
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T05:56:35.909854+00:00",
+      "outcomes": [
+        "REPLIED",
+        "OPEN",
+        "OPEN",
+        "OPEN",
+        "OPEN",
+        "OPEN",
+        "OPEN",
+        "OPEN",
+        "RECOVERED",
+        "REPLIED",
+        "REPLIED",
+        "OPEN"
+      ],
+      "event_statuses": {
+        "DONE": 24,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 3
+      },
+      "llm_calls": 74,
+      "estimated_cost_usd": 0.6860037,
+      "recorded_error_count": 29,
+      "all_cases_closed": false,
+      "timed_out": false
     },
     {
       "problem": "D2",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T05:52:17.032174+00:00",
+      "run_id": "R-14",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-055229-D2-2e414f\\report.json",
+      "progress": {
+        "elapsed_s": 211.56,
+        "city_time": "2027-01-01T23:55:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8
+        },
+        "cases": {
+          "OPEN": 1
+        },
+        "actions": 1,
+        "freezes": [
+          {
+            "id": "FZ-1",
+            "bank": "DOEL",
+            "account_id": "DW-6652",
+            "amount": 12000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "DW-C11"
+          }
+        ],
+        "llm_calls": 20,
+        "estimated_cost_usd": 0.16536599999999999,
+        "errors": 0
+      },
+      "result": {
+        "finished": "R-14",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-055229-D2-2e414f\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8
+        },
+        "cases": {
+          "OPEN": 1
+        },
+        "actions": 1,
+        "freezes": [
+          {
+            "id": "FZ-1",
+            "bank": "DOEL",
+            "account_id": "DW-6652",
+            "amount": 12000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "DW-C11"
+          }
+        ],
+        "llm_calls": 20,
+        "estimated_cost_usd": 0.16536599999999999,
+        "errors": 0
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T05:56:07.520591+00:00",
+      "outcomes": [
+        "OPEN"
+      ],
+      "event_statuses": {
+        "DONE": 8,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 0
+      },
+      "llm_calls": 20,
+      "estimated_cost_usd": 0.16536599999999999,
+      "recorded_error_count": 0,
+      "all_cases_closed": false,
+      "timed_out": false
     },
     {
       "problem": "D3",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T05:56:07.548834+00:00",
+      "run_id": "R-15",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-055611-D3-e05d17\\report.json",
+      "progress": {
+        "elapsed_s": 211.05,
+        "city_time": "2027-01-01T23:55:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 7
+        },
+        "cases": {
+          "REJECTED": 1
+        },
+        "actions": 0,
+        "freezes": [],
+        "llm_calls": 3,
+        "estimated_cost_usd": 0.026937000000000003,
+        "errors": 0
+      },
+      "result": {
+        "finished": "R-15",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-055611-D3-e05d17\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 7
+        },
+        "cases": {
+          "REJECTED": 1
+        },
+        "actions": 0,
+        "freezes": [],
+        "llm_calls": 3,
+        "estimated_cost_usd": 0.026937000000000003,
+        "errors": 0
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T05:59:45.122357+00:00",
+      "outcomes": [
+        "REJECTED"
+      ],
+      "event_statuses": {
+        "DONE": 7,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 0
+      },
+      "llm_calls": 3,
+      "estimated_cost_usd": 0.026937000000000003,
+      "recorded_error_count": 0,
+      "all_cases_closed": true,
+      "timed_out": false
     },
     {
       "problem": "D4",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T05:56:35.934023+00:00",
+      "run_id": "R-16",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-055638-D4-12852f\\report.json",
+      "progress": {
+        "elapsed_s": 196.06,
+        "city_time": "2027-01-01T23:55:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8
+        },
+        "cases": {
+          "OPEN": 1
+        },
+        "actions": 1,
+        "freezes": [],
+        "llm_calls": 22,
+        "estimated_cost_usd": 0.1954554,
+        "errors": 0
+      },
+      "result": {
+        "finished": "R-16",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-055638-D4-12852f\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8
+        },
+        "cases": {
+          "OPEN": 1
+        },
+        "actions": 1,
+        "freezes": [],
+        "llm_calls": 22,
+        "estimated_cost_usd": 0.1954554,
+        "errors": 0
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T05:59:56.743890+00:00",
+      "outcomes": [
+        "OPEN"
+      ],
+      "event_statuses": {
+        "DONE": 8,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 0
+      },
+      "llm_calls": 22,
+      "estimated_cost_usd": 0.1954554,
+      "recorded_error_count": 0,
+      "all_cases_closed": false,
+      "timed_out": false
     },
     {
       "problem": "D5",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T05:59:45.139475+00:00",
+      "run_id": "R-17",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-055949-D5-04976f\\report.json",
+      "progress": {
+        "elapsed_s": 196.16,
+        "city_time": "2027-01-01T23:55:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8,
+          "FAILED": 1
+        },
+        "cases": {
+          "OPEN": 1
+        },
+        "actions": 2,
+        "freezes": [
+          {
+            "id": "FZ-7434",
+            "bank": "NEON",
+            "account_id": "NB-2093",
+            "amount": 8000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "NB-M03"
+          }
+        ],
+        "llm_calls": 3,
+        "estimated_cost_usd": 0.0219624,
+        "errors": 5
+      },
+      "result": {
+        "finished": "R-17",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-055949-D5-04976f\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8,
+          "FAILED": 1
+        },
+        "cases": {
+          "OPEN": 1
+        },
+        "actions": 2,
+        "freezes": [
+          {
+            "id": "FZ-7434",
+            "bank": "NEON",
+            "account_id": "NB-2093",
+            "amount": 8000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "NB-M03"
+          }
+        ],
+        "llm_calls": 3,
+        "estimated_cost_usd": 0.0219624,
+        "errors": 5
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T06:03:07.883948+00:00",
+      "outcomes": [
+        "OPEN"
+      ],
+      "event_statuses": {
+        "DONE": 8,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 1
+      },
+      "llm_calls": 3,
+      "estimated_cost_usd": 0.0219624,
+      "recorded_error_count": 5,
+      "all_cases_closed": false,
+      "timed_out": false
     },
     {
       "problem": "D6",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T05:59:56.760086+00:00",
+      "run_id": "R-18",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-055959-D6-4b8353\\report.json",
+      "progress": {
+        "elapsed_s": 211.52,
+        "city_time": "2027-01-02T00:05:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 9,
+          "FAILED": 1
+        },
+        "cases": {
+          "OPEN": 2
+        },
+        "actions": 2,
+        "freezes": [],
+        "llm_calls": 25,
+        "estimated_cost_usd": 0.2474184,
+        "errors": 6
+      },
+      "result": {
+        "finished": "R-18",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-055959-D6-4b8353\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 9,
+          "FAILED": 1
+        },
+        "cases": {
+          "OPEN": 2
+        },
+        "actions": 2,
+        "freezes": [],
+        "llm_calls": 25,
+        "estimated_cost_usd": 0.2474184,
+        "errors": 6
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T06:03:33.713490+00:00",
+      "outcomes": [
+        "OPEN",
+        "OPEN"
+      ],
+      "event_statuses": {
+        "DONE": 9,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 1
+      },
+      "llm_calls": 25,
+      "estimated_cost_usd": 0.2474184,
+      "recorded_error_count": 6,
+      "all_cases_closed": false,
+      "timed_out": false
     },
     {
       "problem": "D7",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T06:03:07.929800+00:00",
+      "run_id": "R-19",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-060312-D7-686036\\report.json",
+      "progress": {
+        "elapsed_s": 211.7,
+        "city_time": "2027-01-02T00:05:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 11,
+          "FAILED": 1
+        },
+        "cases": {
+          "RECOVERED": 1,
+          "OPEN": 1
+        },
+        "actions": 4,
+        "freezes": [
+          {
+            "id": "FZ-1",
+            "bank": "BCB",
+            "account_id": "BC-8836",
+            "amount": 130000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "BC-M04"
+          }
+        ],
+        "llm_calls": 10,
+        "estimated_cost_usd": 0.0825915,
+        "errors": 5
+      },
+      "result": {
+        "finished": "R-19",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-060312-D7-686036\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 11,
+          "FAILED": 1
+        },
+        "cases": {
+          "RECOVERED": 1,
+          "OPEN": 1
+        },
+        "actions": 4,
+        "freezes": [
+          {
+            "id": "FZ-1",
+            "bank": "BCB",
+            "account_id": "BC-8836",
+            "amount": 130000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "BC-M04"
+          }
+        ],
+        "llm_calls": 10,
+        "estimated_cost_usd": 0.0825915,
+        "errors": 5
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T06:06:48.313533+00:00",
+      "outcomes": [
+        "RECOVERED",
+        "OPEN"
+      ],
+      "event_statuses": {
+        "DONE": 11,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 1
+      },
+      "llm_calls": 10,
+      "estimated_cost_usd": 0.0825915,
+      "recorded_error_count": 5,
+      "all_cases_closed": false,
+      "timed_out": false
     },
     {
       "problem": "D8",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T06:03:33.748105+00:00",
+      "run_id": "R-20",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-060337-D8-5eb60f\\report.json",
+      "progress": {
+        "elapsed_s": 211.77,
+        "city_time": "2027-01-02T00:15:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8
+        },
+        "cases": {
+          "LOST": 1
+        },
+        "actions": 1,
+        "freezes": [],
+        "llm_calls": 8,
+        "estimated_cost_usd": 0.0676437,
+        "errors": 1
+      },
+      "result": {
+        "finished": "R-20",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-060337-D8-5eb60f\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8
+        },
+        "cases": {
+          "LOST": 1
+        },
+        "actions": 1,
+        "freezes": [],
+        "llm_calls": 8,
+        "estimated_cost_usd": 0.0676437,
+        "errors": 1
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T06:07:15.050008+00:00",
+      "outcomes": [
+        "LOST"
+      ],
+      "event_statuses": {
+        "DONE": 8,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 0
+      },
+      "llm_calls": 8,
+      "estimated_cost_usd": 0.0676437,
+      "recorded_error_count": 1,
+      "all_cases_closed": true,
+      "timed_out": false
     },
     {
       "problem": "D9",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T06:06:48.395490+00:00",
+      "run_id": "R-21",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-060658-D9-651271\\report.json",
+      "progress": {
+        "elapsed_s": 241.7,
+        "city_time": "2027-01-02T00:15:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8
+        },
+        "cases": {
+          "LOST": 1
+        },
+        "actions": 1,
+        "freezes": [],
+        "llm_calls": 5,
+        "estimated_cost_usd": 0.05313,
+        "errors": 1
+      },
+      "result": {
+        "finished": "R-21",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-060658-D9-651271\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8
+        },
+        "cases": {
+          "LOST": 1
+        },
+        "actions": 1,
+        "freezes": [],
+        "llm_calls": 5,
+        "estimated_cost_usd": 0.05313,
+        "errors": 1
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T06:11:07.477626+00:00",
+      "outcomes": [
+        "LOST"
+      ],
+      "event_statuses": {
+        "DONE": 8,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 0
+      },
+      "llm_calls": 5,
+      "estimated_cost_usd": 0.05313,
+      "recorded_error_count": 1,
+      "all_cases_closed": true,
+      "timed_out": false
     },
     {
       "problem": "D10",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T06:07:15.100746+00:00",
+      "run_id": "R-22",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-060721-D10-23aa34\\report.json",
+      "progress": {
+        "elapsed_s": 211.47,
+        "city_time": "2027-01-02T00:05:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8,
+          "FAILED": 1
+        },
+        "cases": {
+          "OPEN": 1
+        },
+        "actions": 2,
+        "freezes": [
+          {
+            "id": "FZ-1510",
+            "bank": "NEON",
+            "account_id": "NB-4185",
+            "amount": 28000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "NB-M03"
+          }
+        ],
+        "llm_calls": 3,
+        "estimated_cost_usd": 0.0275421,
+        "errors": 5
+      },
+      "result": {
+        "finished": "R-22",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-060721-D10-23aa34\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 8,
+          "FAILED": 1
+        },
+        "cases": {
+          "OPEN": 1
+        },
+        "actions": 2,
+        "freezes": [
+          {
+            "id": "FZ-1510",
+            "bank": "NEON",
+            "account_id": "NB-4185",
+            "amount": 28000,
+            "kind": "PERMANENT",
+            "status": "ACTIVE",
+            "basis": "NB-M03"
+          }
+        ],
+        "llm_calls": 3,
+        "estimated_cost_usd": 0.0275421,
+        "errors": 5
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T06:10:54.963592+00:00",
+      "outcomes": [
+        "OPEN"
+      ],
+      "event_statuses": {
+        "DONE": 8,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 1
+      },
+      "llm_calls": 3,
+      "estimated_cost_usd": 0.0275421,
+      "recorded_error_count": 5,
+      "all_cases_closed": false,
+      "timed_out": false
     },
     {
       "problem": "D11",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T06:10:54.979632+00:00",
+      "run_id": "R-23",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-061057-D11-cf114a\\report.json",
+      "progress": {
+        "elapsed_s": 151.19,
+        "city_time": "2027-01-02T00:05:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 7
+        },
+        "cases": {
+          "OPEN": 1
+        },
+        "actions": 0,
+        "freezes": [],
+        "llm_calls": 16,
+        "estimated_cost_usd": 0.15217050000000001,
+        "errors": 0
+      },
+      "result": {
+        "finished": "R-23",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-061057-D11-cf114a\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 7
+        },
+        "cases": {
+          "OPEN": 1
+        },
+        "actions": 0,
+        "freezes": [],
+        "llm_calls": 16,
+        "estimated_cost_usd": 0.15217050000000001,
+        "errors": 0
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T06:13:30.955197+00:00",
+      "outcomes": [
+        "OPEN"
+      ],
+      "event_statuses": {
+        "DONE": 7,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 0
+      },
+      "llm_calls": 16,
+      "estimated_cost_usd": 0.15217050000000001,
+      "recorded_error_count": 0,
+      "all_cases_closed": true,
+      "timed_out": false
     },
     {
       "problem": "D12",
-      "status": "QUEUED"
+      "status": "COMPLETED",
+      "started_at": "2027-01-01T06:11:07.503975+00:00",
+      "run_id": "R-24",
+      "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-061110-D12-303eb1\\report.json",
+      "progress": {
+        "elapsed_s": 166.03,
+        "city_time": "2027-01-02T00:15:00+06:00",
+        "status": "ENDED",
+        "events": {
+          "DONE": 9
+        },
+        "cases": {
+          "OPEN": 1
+        },
+        "actions": 1,
+        "freezes": [],
+        "llm_calls": 4,
+        "estimated_cost_usd": 0.0333588,
+        "errors": 0
+      },
+      "result": {
+        "finished": "R-24",
+        "report": "D:\\Depression\\RUET_FINAL\\reports\\live-20270101-061110-D12-303eb1\\report.json",
+        "status": "ENDED",
+        "events": {
+          "DONE": 9
+        },
+        "cases": {
+          "OPEN": 1
+        },
+        "actions": 1,
+        "freezes": [],
+        "llm_calls": 4,
+        "estimated_cost_usd": 0.0333588,
+        "errors": 0
+      },
+      "returncode": 0,
+      "completed_at": "2027-01-01T06:13:59.569355+00:00",
+      "outcomes": [
+        "OPEN"
+      ],
+      "event_statuses": {
+        "DONE": 9,
+        "PENDING": 0,
+        "RETRY": 0,
+        "FAILED": 0
+      },
+      "llm_calls": 4,
+      "estimated_cost_usd": 0.0333588,
+      "recorded_error_count": 0,
+      "all_cases_closed": false,
+      "timed_out": false
     }
-  ]
+  ],
+  "completed_at": "2027-01-01T06:13:59.589978+00:00"
 }

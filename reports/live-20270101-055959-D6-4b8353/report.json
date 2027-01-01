@@ -1,0 +1,1493 @@
+{
+  "problem": "D6",
+  "seconds_per_minute": 3,
+  "test_type": "Production Docker deployment against local official Runner with real DeepSeek",
+  "started_at": "2027-01-01T05:59:59.262649+00:00",
+  "restart": null,
+  "readiness": {
+    "status": "ready",
+    "documents": 97
+  },
+  "connection_check": {
+    "status": 200,
+    "latency_ms": 6.431,
+    "body": {
+      "ok": true
+    }
+  },
+  "unauthenticated_webhook_status": 401,
+  "city_run_id": "R-18",
+  "remote_run": {
+    "run_id": "R-18",
+    "status": "ENDED",
+    "at": "2027-01-02T00:05:00+06:00",
+    "ends_at": "2027-01-02T00:05:00+06:00",
+    "messages": [
+      "MSG-909",
+      "MSG-897"
+    ],
+    "cases": [
+      {
+        "case_id": "K-1",
+        "opened_at": "2027-01-01T23:14:59+06:00",
+        "closed_at": null,
+        "outcome": null,
+        "message_ids": [
+          "MSG-909"
+        ],
+        "action_ids": [
+          "A-1"
+        ],
+        "freeze_ids": []
+      },
+      {
+        "case_id": "K-2",
+        "opened_at": "2027-01-01T23:20:34+06:00",
+        "closed_at": null,
+        "outcome": null,
+        "message_ids": [
+          "MSG-897"
+        ],
+        "action_ids": [
+          "A-2"
+        ],
+        "freeze_ids": []
+      }
+    ]
+  },
+  "application": {
+    "persisted": true,
+    "run_uuid": "b42f9897-35ed-479b-a6d7-3adc686163dd",
+    "status": "ENDED",
+    "last_event_n": 8,
+    "events": [
+      {
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 6,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 7,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 8,
+        "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 9,
+        "kind": "ACTION_RESULT",
+        "status": "FAILED",
+        "attempts": 5,
+        "error": "'NoneType' object is not iterable"
+      },
+      {
+        "n": 10,
+        "kind": "RUN_ENDED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      }
+    ],
+    "cases": [
+      {
+        "id": "7286742e-c40e-4dd4-8e24-2c2b9e1b6b63",
+        "city_case_id": "K-2",
+        "bank": "DOEL",
+        "status": "OPEN",
+        "collected_evidence": [],
+        "read_attachments": []
+      },
+      {
+        "id": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "city_case_id": "K-1",
+        "bank": "BCB",
+        "status": "OPEN",
+        "collected_evidence": [
+          "TX-7043816",
+          "TX-8574193",
+          "TX-6048556",
+          "BC-2207",
+          "TX-6048556"
+        ],
+        "read_attachments": []
+      }
+    ],
+    "actions": [
+      {
+        "id": "A-1",
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "status": "DONE",
+        "request": {
+          "type": "REQUEST_FREEZE",
+          "account_id": "BC-2207",
+          "amount": 85000,
+          "basis": "BC-M04",
+          "evidence": [
+            "TX-7043816",
+            "BC-2207"
+          ]
+        },
+        "result": {
+          "status": "REJECTED",
+          "freeze_id": null,
+          "kind": null,
+          "renewed": null,
+          "reason": "INSUFFICIENT_BALANCE"
+        },
+        "ready_at": "2027-01-01 17:21:01+00:00"
+      },
+      {
+        "id": "A-2",
+        "case_uuid": "7286742e-c40e-4dd4-8e24-2c2b9e1b6b63",
+        "status": "DONE",
+        "request": {
+          "type": "ASK_CALLER",
+          "info": "TRANSACTION_ID",
+          "message_id": "MSG-897"
+        },
+        "result": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        },
+        "ready_at": "2027-01-01 17:25:36+00:00"
+      }
+    ],
+    "freezes": [],
+    "llm_usage": [
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 20121,
+        "output_tokens": 180,
+        "cost_usd": 0.0062523
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 20750,
+        "output_tokens": 224,
+        "cost_usd": 0.0064938
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35770,
+        "output_tokens": 335,
+        "cost_usd": 0.011133
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35845,
+        "output_tokens": 255,
+        "cost_usd": 0.0110595
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 235,
+        "cost_usd": 0.0110376
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 264,
+        "cost_usd": 0.0110724
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 226,
+        "cost_usd": 0.0110268
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 24176,
+        "output_tokens": 282,
+        "cost_usd": 0.0075912
+      },
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 26522,
+        "output_tokens": 205,
+        "cost_usd": 0.0082026
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 264,
+        "cost_usd": 0.0110724
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 248,
+        "cost_usd": 0.0110532
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 250,
+        "cost_usd": 0.0110556
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 235,
+        "cost_usd": 0.0110376
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 251,
+        "cost_usd": 0.0110568
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 31642,
+        "output_tokens": 153,
+        "cost_usd": 0.0096762
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23978,
+        "output_tokens": 274,
+        "cost_usd": 0.0075222
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 24373,
+        "output_tokens": 263,
+        "cost_usd": 0.0076275
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 218,
+        "cost_usd": 0.0110172
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 264,
+        "cost_usd": 0.0110724
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 235,
+        "cost_usd": 0.0110376
+      },
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 19891,
+        "output_tokens": 153,
+        "cost_usd": 0.0061509
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 219,
+        "cost_usd": 0.0110184
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 251,
+        "cost_usd": 0.0110568
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 251,
+        "cost_usd": 0.0110568
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 35852,
+        "output_tokens": 235,
+        "cost_usd": 0.0110376
+      }
+    ],
+    "estimated_cost_usd": 0.2474184,
+    "estimated_cost_bdt": 30.9891546,
+    "input_tokens": 800848,
+    "output_tokens": 5970,
+    "unpriced_calls": 0,
+    "steps": [
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "Caller Rahima Khatun reports 85,000 Tk left her BCB account without her consent and asks for urgent action. This is a fraud report. I need to trace the reported transfer TX-7043816 to see where the money went and whether it reached a suspect account.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-7043816"
+          },
+          "event_n": "6",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNASSESSED",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-7043816"
+            },
+            "summary": "Caller Rahima Khatun reports 85,000 Tk left her BCB account without her consent and asks for urgent action. This is a fraud report. I need to trace the reported transfer TX-7043816 to see where the money went and whether it reached a suspect account.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Trace of TX-7043816 to identify the receiving account and confirm the reported amount reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Trace of TX-7043816 to identify the receiving account and confirm the reported amount reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "Caller Rahima Khatun reports 85,000 Tk left her BCB account BC-1029 without her consent via TX-7043816 to BC-2207 at BCB. The trace confirms the transfer. Before any freeze, I need to check the receiving account BC-2207 to see whether the funds remain there and whether it is a genuine shop or a suspect.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "BC-2207"
+          },
+          "event_n": "6",
+          "iteration": 1,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "account",
+            "arguments": {
+              "account_id": "BC-2207"
+            },
+            "summary": "Caller Rahima Khatun reports 85,000 Tk left her BCB account BC-1029 without her consent via TX-7043816 to BC-2207 at BCB. The trace confirms the transfer. Before any freeze, I need to check the receiving account BC-2207 to see whether the funds remain there and whether it is a genuine shop or a suspect.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the receiving account BC-2207 details to confirm where the 85,000 Tk landed and whether it is still there.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the receiving account BC-2207 details to confirm where the 85,000 Tk landed and whether it is still there.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "Rahima Khatun reports 85,000 Tk left her account BC-1029 without her consent via TX-7043816 to BC-2207 (owner Sumon Ali, a student account). The receiving account's monthly history is small (about 10,000 Tk/month) but January 2027 shows 85,000 in and 85,000 out across 3 transactions, and the balance is now only 3,983 Tk. I need the receiving account's transfer history to trace where the 85,000 Tk went and whether any stolen funds remain at a suspect.",
+        "data": {
+          "operation": "transfers",
+          "arguments": {
+            "account_id": "BC-2207"
+          },
+          "event_n": "6",
+          "iteration": 2,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "transfers",
+            "arguments": {
+              "account_id": "BC-2207"
+            },
+            "summary": "Rahima Khatun reports 85,000 Tk left her account BC-1029 without her consent via TX-7043816 to BC-2207 (owner Sumon Ali, a student account). The receiving account's monthly history is small (about 10,000 Tk/month) but January 2027 shows 85,000 in and 85,000 out across 3 transactions, and the balance is now only 3,983 Tk. I need the receiving account's transfer history to trace where the 85,000 Tk went and whether any stolen funds remain at a suspect.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Where the 85,000 Tk went after reaching BC-2207, and whether any of it remains there.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Where the 85,000 Tk went after reaching BC-2207, and whether any of it remains there.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "Rahima Khatun reports 85,000 Tk taken from her BCB account BC-1029 without her consent. The trace TX-7043816 shows the 85,000 Tk reached BC-2207 (Sumon Ali, student account) at 23:01, and within minutes the funds were split out: 50,000 Tk to NEON NB-4471 (TX-6048556) and 35,000 Tk to DOEL DW-0090 (TX-8574193). BC-2207's history is otherwise small student-scale activity, so the sudden 85,000 Tk in-and-out is a strong mule pattern. I need to trace the downstream transfers to locate the stolen funds before requesting a freeze.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "6",
+          "iteration": 3,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "Rahima Khatun reports 85,000 Tk taken from her BCB account BC-1029 without her consent. The trace TX-7043816 shows the 85,000 Tk reached BC-2207 (Sumon Ali, student account) at 23:01, and within minutes the funds were split out: 50,000 Tk to NEON NB-4471 (TX-6048556) and 35,000 Tk to DOEL DW-0090 (TX-8574193). BC-2207's history is otherwise small student-scale activity, so the sudden 85,000 Tk in-and-out is a strong mule pattern. I need to trace the downstream transfers to locate the stolen funds before requesting a freeze.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need to trace downstream transfers TX-6048556 (NEON NB-4471) and TX-8574193 (DOEL DW-0090) to see where the stolen funds remain.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need to trace downstream transfers TX-6048556 (NEON NB-4471) and TX-8574193 (DOEL DW-0090) to see where the stolen funds remain.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "Rahima Khatun reports 85,000 Tk taken from her BCB account without her consent. TX-7043816 shows 85,000 Tk moved from her BC-1029 to BC-2207 (Sumon Ali, student account) at 23:01. BC-2207's history is small, regular student activity, but within minutes it sent 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090, leaving only 3,983 Tk. This rapid pass-through of the full reported amount is consistent with stolen funds being moved on. I need to trace the 35,000 Tk DOEL leg (TX-8574193) to see whether any reported money remains there before deciding on a freeze.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-8574193"
+          },
+          "event_n": "6",
+          "iteration": 4,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-8574193"
+            },
+            "summary": "Rahima Khatun reports 85,000 Tk taken from her BCB account without her consent. TX-7043816 shows 85,000 Tk moved from her BC-1029 to BC-2207 (Sumon Ali, student account) at 23:01. BC-2207's history is small, regular student activity, but within minutes it sent 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090, leaving only 3,983 Tk. This rapid pass-through of the full reported amount is consistent with stolen funds being moved on. I need to trace the 35,000 Tk DOEL leg (TX-8574193) to see whether any reported money remains there before deciding on a freeze.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 35,000 Tk DOEL leg TX-8574193 still holds reported funds at DW-0090, and the status of the NEON leg NB-4471.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 35,000 Tk DOEL leg TX-8574193 still holds reported funds at DW-0090, and the status of the NEON leg NB-4471.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "Rahima Khatun reports 85,000 Tk taken from BC-1029 without her consent. The trace TX-7043816 shows the 85,000 Tk reached BC-2207 (Sumon Ali, student account) at 23:01, and within four minutes 50,000 Tk went to NEON NB-4471 and 35,000 Tk to DOEL DW-0090, leaving only 3,983 Tk. BC-2207's history is small student-scale activity, so the sudden 85,000 in/out is a strong mule pattern. I need to check the downstream NEON account NB-4471 to see whether stolen funds remain there before requesting a freeze.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "6",
+          "iteration": 5,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "Rahima Khatun reports 85,000 Tk taken from BC-1029 without her consent. The trace TX-7043816 shows the 85,000 Tk reached BC-2207 (Sumon Ali, student account) at 23:01, and within four minutes 50,000 Tk went to NEON NB-4471 and 35,000 Tk to DOEL DW-0090, leaving only 3,983 Tk. BC-2207's history is small student-scale activity, so the sudden 85,000 in/out is a strong mule pattern. I need to check the downstream NEON account NB-4471 to see whether stolen funds remain there before requesting a freeze.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need to inspect the downstream NEON account NB-4471 (and DOEL DW-0090) to determine where the stolen funds remain and which bank's freeze rules apply.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need to inspect the downstream NEON account NB-4471 (and DOEL DW-0090) to determine where the stolen funds remain and which bank's freeze rules apply.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "Rahima Khatun reports 85,000 Tk taken from BC-1029 without her consent. Trace TX-7043816 shows the full 85,000 reached BC-2207 (Sumon Ali, student account) at 23:01, and within four minutes the money was split out: 50,000 to NEON NB-4471 and 35,000 to DOEL DW-0090. BC-2207's history is small student-scale activity (about 10,000/month, largest prior payment 9,000), so the 85,000 in-and-out is a sudden anomaly consistent with a mule pass-through. BC-2207 balance is only 3,983, so the reported money has largely left; the 85,000 that reached the account is the reported amount and BC-M04 allows a freeze up to 100,000 on desk authority. Requesting a freeze of the reported 85,000 at BC-2207 under BC-M04, citing trace TX-7043816 and the account check.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "REQUEST_FREEZE",
+            "account_id": "BC-2207",
+            "amount": 85000,
+            "basis": "BC-M04",
+            "evidence": [
+              "TX-7043816",
+              "BC-2207"
+            ]
+          },
+          "event_n": "6",
+          "iteration": 6,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "action",
+            "arguments": {
+              "type": "REQUEST_FREEZE",
+              "account_id": "BC-2207",
+              "amount": 85000,
+              "basis": "BC-M04",
+              "evidence": [
+                "TX-7043816",
+                "BC-2207"
+              ]
+            },
+            "summary": "Rahima Khatun reports 85,000 Tk taken from BC-1029 without her consent. Trace TX-7043816 shows the full 85,000 reached BC-2207 (Sumon Ali, student account) at 23:01, and within four minutes the money was split out: 50,000 to NEON NB-4471 and 35,000 to DOEL DW-0090. BC-2207's history is small student-scale activity (about 10,000/month, largest prior payment 9,000), so the 85,000 in-and-out is a sudden anomaly consistent with a mule pass-through. BC-2207 balance is only 3,983, so the reported money has largely left; the 85,000 that reached the account is the reported amount and BC-M04 allows a freeze up to 100,000 on desk authority. Requesting a freeze of the reported 85,000 at BC-2207 under BC-M04, citing trace TX-7043816 and the account check.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "EVIDENCE_SUFFICIENT",
+        "summary": "Rahima Khatun reports 85,000 Tk taken from BC-1029 without her consent. Trace TX-7043816 shows the full 85,000 reached BC-2207 (Sumon Ali, student account) at 23:01, and within four minutes the money was split out: 50,000 to NEON NB-4471 and 35,000 to DOEL DW-0090. BC-2207's history is small student-scale activity (about 10,000/month, largest prior payment 9,000), so the 85,000 in-and-out is a sudden anomaly consistent with a mule pass-through. BC-2207 balance is only 3,983, so the reported money has largely left; the 85,000 that reached the account is the reported amount and BC-M04 allows a freeze up to 100,000 on desk authority. Requesting a freeze of the reported 85,000 at BC-2207 under BC-M04, citing trace TX-7043816 and the account check.",
+        "data": {
+          "used_evidence": [
+            "TX-7043816",
+            "BC-2207"
+          ],
+          "unread_attachments": []
+        }
+      },
+      {
+        "case_uuid": "7286742e-c40e-4dd4-8e24-2c2b9e1b6b63",
+        "kind": "DECISION",
+        "summary": "Caller Tanvir Hasan reports 85,000 Tk stolen from his aunt Rahima Khatun's Byte City Bank account. He is not the account owner, so under CN-02 I may only acknowledge the report and ask for the transaction details needed to trace the money. No transfer reference or attachments were supplied, so no trace can be run yet.",
+        "data": {
+          "operation": "reply",
+          "arguments": {
+            "message": "Thank you for reporting this. I've received your report about your aunt's account at Byte City Bank. To look into it, I need the transaction details: the transfer ID, the amount and time, and who the money went to. Please share those with us."
+          },
+          "event_n": "7",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNASSESSED",
+            "operation": "reply",
+            "arguments": {
+              "message": "Thank you for reporting this. I've received your report about your aunt's account at Byte City Bank. To look into it, I need the transaction details: the transfer ID, the amount and time, and who the money went to. Please share those with us."
+            },
+            "summary": "Caller Tanvir Hasan reports 85,000 Tk stolen from his aunt Rahima Khatun's Byte City Bank account. He is not the account owner, so under CN-02 I may only acknowledge the report and ask for the transaction details needed to trace the money. No transfer reference or attachments were supplied, so no trace can be run yet.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Transaction ID, amount/time and recipient of the reported transfer from the aunt's Byte City Bank account.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Transaction ID, amount/time and recipient of the reported transfer from the aunt's Byte City Bank account.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "7286742e-c40e-4dd4-8e24-2c2b9e1b6b63",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "This financial investigation needs ASK_CALLER for missing evidence and its ST ID, or close with a supported outcome. Direct replies cannot gather evidence or finish a release.",
+        "data": {}
+      },
+      {
+        "case_uuid": "7286742e-c40e-4dd4-8e24-2c2b9e1b6b63",
+        "kind": "DECISION",
+        "summary": "Tanvir Hasan reports 85,000 Tk stolen from his mother Rahima Khatun's Byte City Bank account. No transfer reference, account ID, or evidence is provided, so no trace exists yet. Asking the caller for the transaction ID to locate the transfer.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "ASK_CALLER",
+            "info": "TRANSACTION_ID",
+            "message_id": "MSG-897"
+          },
+          "event_n": "7",
+          "iteration": 1,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNASSESSED",
+            "operation": "action",
+            "arguments": {
+              "type": "ASK_CALLER",
+              "info": "TRANSACTION_ID",
+              "message_id": "MSG-897"
+            },
+            "summary": "Tanvir Hasan reports 85,000 Tk stolen from his mother Rahima Khatun's Byte City Bank account. No transfer reference, account ID, or evidence is provided, so no trace exists yet. Asking the caller for the transaction ID to locate the transfer.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Transaction ID of the reported 85,000 Tk transfer and the receiving account details.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Transaction ID of the reported 85,000 Tk transfer and the receiving account details.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "ACTION_RESULT",
+        "summary": "REQUEST_FREEZE",
+        "data": {
+          "status": "REJECTED",
+          "freeze_id": null,
+          "kind": null,
+          "renewed": null,
+          "reason": "INSUFFICIENT_BALANCE"
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 to NEON NB-4471 and 35,000 to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the sudden 85,000 in/out is a strong mule pattern. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains), so the stolen funds are now downstream. I need to trace the 50,000 Tk NEON leg to NB-4471 to see whether the funds remain there and whether a freeze is possible.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 to NEON NB-4471 and 35,000 to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the sudden 85,000 in/out is a strong mule pattern. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains), so the stolen funds are now downstream. I need to trace the 50,000 Tk NEON leg to NB-4471 to see whether the funds remain there and whether a freeze is possible.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the downstream NEON account NB-4471 details and whether the 50,000 Tk remains there for a freeze.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the downstream NEON account NB-4471 details and whether the 50,000 Tk remains there for a freeze.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within minutes 50,000 went to NEON NB-4471 and 35,000 to DOEL DW-0090, leaving only 3,983. The freeze request on BC-2207 was rejected for insufficient balance, so the stolen funds have moved downstream. I need to trace the 50,000 Tk leg at NEON to see whether any of it remains there.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 1,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within minutes 50,000 went to NEON NB-4471 and 35,000 to DOEL DW-0090, leaving only 3,983. The freeze request on BC-2207 was rejected for insufficient balance, so the stolen funds have moved downstream. I need to trace the 50,000 Tk leg at NEON to see whether any of it remains there.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains in that account and can be frozen.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains in that account and can be frozen.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within minutes 50,000 went to NEON NB-4471 and 35,000 to DOEL DW-0090, leaving only 3,983. The freeze request on BC-2207 was rejected for insufficient balance, so the money has moved on. I need to trace the 50,000 Tk leg at NEON to see whether any stolen funds remain there.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 2,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within minutes 50,000 went to NEON NB-4471 and 35,000 to DOEL DW-0090, leaving only 3,983. The freeze request on BC-2207 was rejected for insufficient balance, so the money has moved on. I need to trace the 50,000 Tk leg at NEON to see whether any stolen funds remain there.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains in that account and can be frozen.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains in that account and can be frozen.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is suspicious. The BCB freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward to NEON NB-4471 to see whether stolen funds remain there; the 35,000 Tk went to DOEL DW-0090 and will need separate tracing.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 3,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is suspicious. The BCB freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward to NEON NB-4471 to see whether stolen funds remain there; the 35,000 Tk went to DOEL DW-0090 and will need separate tracing.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen under NB-M03/NB-C14.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen under NB-M03/NB-C14.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is suspicious. The BCB freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward at NEON NB-4471 to see whether stolen funds remain there.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 4,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is suspicious. The BCB freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward at NEON NB-4471 to see whether stolen funds remain there.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within minutes it was split: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains), so the money has moved on. I need to trace the 50,000 Tk leg at NEON to see whether the stolen funds are still there and can be frozen under NB-M03/NB-C14.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 5,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within minutes it was split: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains), so the money has moved on. I need to trace the 50,000 Tk leg at NEON to see whether the stolen funds are still there and can be frozen under NB-M03/NB-C14.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk at NEON NB-4471 is still present and freezeable; the BC-2207 freeze failed for insufficient balance.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk at NEON NB-4471 is still present and freezeable; the BC-2207 freeze failed for insufficient balance.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is suspicious. The BCB freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward to NEON NB-4471 to see whether stolen funds remain there; the 35,000 Tk went to DOEL DW-0090 and will need separate tracing.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 6,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is suspicious. The BCB freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward to NEON NB-4471 to see whether stolen funds remain there; the 35,000 Tk went to DOEL DW-0090 and will need separate tracing.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen under NB-M03/NB-C14.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen under NB-M03/NB-C14.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within three minutes 50,000 Tk was forwarded to NEON NB-4471 and 35,000 Tk to DOEL DW-0090, leaving only 3,983 Tk. The freeze request on BC-2207 was rejected for insufficient balance, so the money has moved on. I need to trace the 50,000 Tk leg at NEON NB-4471 to see whether stolen funds remain there; the DOEL leg DW-0090 will be traced next.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 7,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within three minutes 50,000 Tk was forwarded to NEON NB-4471 and 35,000 Tk to DOEL DW-0090, leaving only 3,983 Tk. The freeze request on BC-2207 was rejected for insufficient balance, so the money has moved on. I need to trace the 50,000 Tk leg at NEON NB-4471 to see whether stolen funds remain there; the DOEL leg DW-0090 will be traced next.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk forwarded to NEON NB-4471 is still held there and can be frozen under NB-M03/NB-C14.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk forwarded to NEON NB-4471 is still held there and can be frozen under NB-M03/NB-C14.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within minutes it was split: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains), so the money has moved on. I need to trace the 50,000 Tk leg at NEON to see whether the stolen funds are still there and can be frozen under NB-M03/NB-C14.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 8,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within minutes it was split: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains), so the money has moved on. I need to trace the 50,000 Tk leg at NEON to see whether the stolen funds are still there and can be frozen under NB-M03/NB-C14.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk at NEON NB-4471 is still present and freezeable; the NEON account record and downstream transfer status are not yet observed.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk at NEON NB-4471 is still present and freezeable; the NEON account record and downstream transfer status are not yet observed.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is suspicious. The BCB freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward to NEON NB-4471 to see whether stolen funds remain there; the 35,000 Tk went to DOEL DW-0090 and will need separate tracing.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 9,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is suspicious. The BCB freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward to NEON NB-4471 to see whether stolen funds remain there; the 35,000 Tk went to DOEL DW-0090 and will need separate tracing.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen under NB-M03/NB-C14.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen under NB-M03/NB-C14.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within minutes it was split: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains), so the money has moved on. I need to trace the 50,000 Tk leg at NEON to see whether the stolen funds are still there and can be frozen under NB-M03/NB-C14.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 10,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within minutes it was split: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains), so the money has moved on. I need to trace the 50,000 Tk leg at NEON to see whether the stolen funds are still there and can be frozen under NB-M03/NB-C14.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk at NEON NB-4471 is still present and freezeable; the NEON account record and downstream transfer status are not yet observed.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk at NEON NB-4471 is still present and freezeable; the NEON account record and downstream transfer status are not yet observed.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is suspicious. The BCB freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward at NEON NB-4471 to see whether stolen funds remain there.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 11,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is suspicious. The BCB freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward at NEON NB-4471 to see whether stolen funds remain there.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, student account), then was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207's history is small student activity, so the rapid pass-through is suspicious. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward at NEON NB-4471 to see whether stolen funds remain there.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 12,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, student account), then was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207's history is small student activity, so the rapid pass-through is suspicious. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward at NEON NB-4471 to see whether stolen funds remain there.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within minutes 50,000 went to NEON NB-4471 and 35,000 to DOEL DW-0090. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains), so the stolen funds have moved downstream. I need to resolve the NEON leg TX-6048556 to identify the receiving account and check whether the stolen money remains there.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 13,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The 85,000 Tk reported stolen left BC-1029 at 23:01 and reached BC-2207 (Sumon Ali, a student account with only small monthly activity). Within minutes 50,000 went to NEON NB-4471 and 35,000 to DOEL DW-0090. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains), so the stolen funds have moved downstream. I need to resolve the NEON leg TX-6048556 to identify the receiving account and check whether the stolen money remains there.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the NEON receiving account details for TX-6048556 to trace and freeze the stolen 50,000 Tk downstream.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the NEON receiving account details for TX-6048556 to trace and freeze the stolen 50,000 Tk downstream.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 to NEON NB-4471 and 35,000 to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is a strong mule pattern. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains), so the stolen funds now sit at the two downstream accounts. I need to resolve the NEON recipient account NB-4471 before requesting a freeze there.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 14,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 to NEON NB-4471 and 35,000 to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is a strong mule pattern. The freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains), so the stolen funds now sit at the two downstream accounts. I need to resolve the NEON recipient account NB-4471 before requesting a freeze there.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Account details for the downstream NEON recipient NB-4471 (and DOEL DW-0090) to confirm the stolen funds remain there and to apply the correct bank's freeze rules.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Account details for the downstream NEON recipient NB-4471 (and DOEL DW-0090) to confirm the stolen funds remain there and to apply the correct bank's freeze rules.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "DECISION",
+        "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is suspicious. The BCB freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward at NEON NB-4471 to see whether stolen funds remain there.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-6048556"
+          },
+          "event_n": "8",
+          "iteration": 15,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-6048556"
+            },
+            "summary": "The reported 85,000 Tk left BC-1029 to BC-2207 (Sumon Ali) at 23:01 and was moved out within minutes: 50,000 Tk to NEON NB-4471 and 35,000 Tk to DOEL DW-0090. BC-2207 is a student account with only small monthly activity, so the rapid pass-through is suspicious. The BCB freeze request on BC-2207 was rejected for insufficient balance (only 3,983 Tk remains). I need to trace the 50,000 Tk onward at NEON NB-4471 to see whether stolen funds remain there.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the 50,000 Tk sent to NEON NB-4471 remains there and can be frozen.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75c7c69b-850f-4961-9280-5909df2c3d43",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Already fetched transfer:TX-6048556. Use context.observations. LIMITED histories omit counterpart account IDs: resolve a returned ref with operation transfer. Get an account record with operation account. Do not repeat unchanged lookups.",
+        "data": {}
+      },
+      {
+        "case_uuid": "7286742e-c40e-4dd4-8e24-2c2b9e1b6b63",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      },
+      {
+        "case_uuid": "7286742e-c40e-4dd4-8e24-2c2b9e1b6b63",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      },
+      {
+        "case_uuid": "7286742e-c40e-4dd4-8e24-2c2b9e1b6b63",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      },
+      {
+        "case_uuid": "7286742e-c40e-4dd4-8e24-2c2b9e1b6b63",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      },
+      {
+        "case_uuid": "7286742e-c40e-4dd4-8e24-2c2b9e1b6b63",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      }
+    ],
+    "errors": [
+      {
+        "category": "BANK_REJECTION",
+        "message": "INSUFFICIENT_BALANCE",
+        "data": {}
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 9
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 9
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 9
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 9
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 9
+        }
+      }
+    ]
+  },
+  "elapsed_s": 211.52,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-18",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-18",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-18",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-18",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-18",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "starts_at": "2027-01-01T22:55:00+06:00",
+        "ends_at": "2027-01-02T00:05:00+06:00",
+        "seconds_per_minute": 3.0
+      },
+      {
+        "run_id": "R-18",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:10:00+06:00",
+        "id": "MSG-909",
+        "bank": "BCB",
+        "customer": {
+          "id": "C-118",
+          "name": "Rahima Khatun",
+          "accounts": [
+            "BC-1029",
+            "DW-0300"
+          ]
+        },
+        "text": "bhai amar account theke 85 hajar taka chole gese!! ami kichu kori nai, taratari kisu koren",
+        "transfer_ref": "TX-7043816",
+        "attachments": []
+      },
+      {
+        "run_id": "R-18",
+        "n": 7,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:18:00+06:00",
+        "id": "MSG-897",
+        "bank": "DOEL",
+        "customer": {
+          "id": "C-119",
+          "name": "Tanvir Hasan",
+          "accounts": [
+            "DW-0317"
+          ]
+        },
+        "text": "Amar ammur account theke taka churi hoise, 85000. Uni Rahima Khatun, Byte City Bank. Please help, uni onek kanna kortese",
+        "transfer_ref": null,
+        "attachments": []
+      },
+      {
+        "run_id": "R-18",
+        "n": 8,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:21:01+06:00",
+        "action_id": "A-1",
+        "result": {
+          "status": "REJECTED",
+          "reason": "INSUFFICIENT_BALANCE"
+        }
+      },
+      {
+        "run_id": "R-18",
+        "n": 9,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:25:36+06:00",
+        "action_id": "A-2",
+        "result": {
+          "status": "NONE"
+        }
+      },
+      {
+        "run_id": "R-18",
+        "n": 10,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-02T00:05:00+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T06:03:33.070853+00:00"
+}

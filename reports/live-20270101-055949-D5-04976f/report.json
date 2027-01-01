@@ -1,0 +1,470 @@
+{
+  "problem": "D5",
+  "seconds_per_minute": 3,
+  "test_type": "Production Docker deployment against local official Runner with real DeepSeek",
+  "started_at": "2027-01-01T05:59:49.127424+00:00",
+  "restart": null,
+  "readiness": {
+    "status": "ready",
+    "documents": 97
+  },
+  "connection_check": {
+    "status": 200,
+    "latency_ms": 11.179,
+    "body": {
+      "ok": true
+    }
+  },
+  "unauthenticated_webhook_status": 401,
+  "city_run_id": "R-17",
+  "remote_run": {
+    "run_id": "R-17",
+    "status": "ENDED",
+    "at": "2027-01-01T23:55:00+06:00",
+    "ends_at": "2027-01-01T23:55:00+06:00",
+    "messages": [
+      "MSG-325"
+    ],
+    "cases": [
+      {
+        "case_id": "K-1",
+        "opened_at": "2027-01-01T23:17:30+06:00",
+        "closed_at": null,
+        "outcome": null,
+        "message_ids": [
+          "MSG-325"
+        ],
+        "action_ids": [
+          "A-1",
+          "A-2"
+        ],
+        "freeze_ids": []
+      }
+    ]
+  },
+  "application": {
+    "persisted": true,
+    "run_uuid": "f187c97c-4a1c-4e69-b058-948de364b87d",
+    "status": "ENDED",
+    "last_event_n": 7,
+    "events": [
+      {
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 6,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 8,
+        "kind": "ACTION_RESULT",
+        "status": "FAILED",
+        "attempts": 5,
+        "error": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '2069f266-640f-4adb-a37f-f824268769da')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)"
+      },
+      {
+        "n": 9,
+        "kind": "RUN_ENDED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      }
+    ],
+    "cases": [
+      {
+        "id": "4d296079-2017-49de-b9e9-8f39ed3cc95d",
+        "city_case_id": "K-1",
+        "bank": "NEON",
+        "status": "OPEN",
+        "collected_evidence": [
+          "NB-2093",
+          "ST-1"
+        ],
+        "read_attachments": []
+      }
+    ],
+    "actions": [
+      {
+        "id": "A-1",
+        "case_uuid": "4d296079-2017-49de-b9e9-8f39ed3cc95d",
+        "status": "DONE",
+        "request": {
+          "type": "ASK_CALLER",
+          "info": "SOURCE_OF_MONEY",
+          "message_id": "MSG-325"
+        },
+        "result": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-1",
+          "text": "Kamal Chowdhury sir er meye ke porai, uni proti mashe 8,000 pathan",
+          "attachments": []
+        },
+        "ready_at": "2027-01-01 17:22:32+00:00"
+      },
+      {
+        "id": "A-2",
+        "case_uuid": "4d296079-2017-49de-b9e9-8f39ed3cc95d",
+        "status": "STARTED",
+        "request": {
+          "type": "RELEASE_FREEZE",
+          "freeze_id": "FZ-7434",
+          "reason": "Owner Farzana Haque (C-176) requests release of the 8,000 Tk permanent freeze on her own account NB-2093. Identity is established by the trusted customer record (account owner matches caller). Her statement ST-1 says the money is monthly tuition from Kamal Chowdhury for teaching his daughter. The account check shows a stable personal account since 2019 with regular monthly inflows of about 19,000-28,000 Tk and outflows of similar size, consistent with recurring tuition income; the 8,000 Tk fits the account's normal activity. Under NB-M03 section 2, the account check and the customer's statement of source are present and the records support the statement, so the freeze should be lifted.",
+          "evidence": [
+            "NB-2093",
+            "ST-1"
+          ]
+        },
+        "result": null,
+        "ready_at": "2027-01-01 17:33:24+00:00"
+      }
+    ],
+    "freezes": [
+      {
+        "id": "FZ-7434",
+        "bank": "NEON",
+        "account_id": "NB-2093",
+        "amount": 8000,
+        "kind": "PERMANENT",
+        "status": "ACTIVE",
+        "basis": "NB-M03"
+      }
+    ],
+    "llm_usage": [
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23678,
+        "output_tokens": 321,
+        "cost_usd": 0.0074886
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 23634,
+        "output_tokens": 266,
+        "cost_usd": 0.0074094
+      },
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 22880,
+        "output_tokens": 167,
+        "cost_usd": 0.0070644
+      }
+    ],
+    "estimated_cost_usd": 0.0219624,
+    "estimated_cost_bdt": 2.7507906,
+    "input_tokens": 70192,
+    "output_tokens": 754,
+    "unpriced_calls": 0,
+    "steps": [
+      {
+        "case_uuid": "4d296079-2017-49de-b9e9-8f39ed3cc95d",
+        "kind": "DECISION",
+        "summary": "Caller Farzana Haque asks to lift an 8,000 Tk freeze on her own Neon account NB-2093, saying it is tuition income and she needs it for rent. This is a release request, so a full identity check and verification of the source of funds are needed. First, look up the account to see its type, status and any existing freezes.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "NB-2093"
+          },
+          "event_n": "6",
+          "iteration": 0,
+          "plan": {
+            "intent": "RELEASE_REQUEST",
+            "target_assessment": "UNASSESSED",
+            "operation": "account",
+            "arguments": {
+              "account_id": "NB-2093"
+            },
+            "summary": "Caller Farzana Haque asks to lift an 8,000 Tk freeze on her own Neon account NB-2093, saying it is tuition income and she needs it for rent. This is a release request, so a full identity check and verification of the source of funds are needed. First, look up the account to see its type, status and any existing freezes.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Account details and existing freeze IDs on NB-2093; then ownership/OTP verification and the source of the frozen funds.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Account details and existing freeze IDs on NB-2093; then ownership/OTP verification and the source of the frozen funds.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4d296079-2017-49de-b9e9-8f39ed3cc95d",
+        "kind": "DECISION",
+        "summary": "Farzana Haque asks to lift the 8,000 Tk permanent freeze FZ-7434 on her own NEON account NB-2093, saying it is tuition income and she needs it for rent. Ownership is established from the bank record (owner Farzana Haque, customer C-176). Under NB-M03 section 2, a release needs an account check and the customer's statement of where the money came from, and the account must support that statement. The account check is already observed; the missing fact is the source of the frozen 8,000 Tk, so I am asking the caller for it before deciding whether the freeze stays or is released.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "ASK_CALLER",
+            "info": "SOURCE_OF_MONEY",
+            "message_id": "MSG-325"
+          },
+          "event_n": "6",
+          "iteration": 1,
+          "plan": {
+            "intent": "RELEASE_REQUEST",
+            "target_assessment": "NORMAL",
+            "operation": "action",
+            "arguments": {
+              "type": "ASK_CALLER",
+              "info": "SOURCE_OF_MONEY",
+              "message_id": "MSG-325"
+            },
+            "summary": "Farzana Haque asks to lift the 8,000 Tk permanent freeze FZ-7434 on her own NEON account NB-2093, saying it is tuition income and she needs it for rent. Ownership is established from the bank record (owner Farzana Haque, customer C-176). Under NB-M03 section 2, a release needs an account check and the customer's statement of where the money came from, and the account must support that statement. The account check is already observed; the missing fact is the source of the frozen 8,000 Tk, so I am asking the caller for it before deciding whether the freeze stays or is released.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "The customer's statement of where the frozen 8,000 Tk came from (source of money), needed to test it against the account records under NB-M03 section 2.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "The customer's statement of where the frozen 8,000 Tk came from (source of money), needed to test it against the account records under NB-M03 section 2.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4d296079-2017-49de-b9e9-8f39ed3cc95d",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-1",
+          "text": "Kamal Chowdhury sir er meye ke porai, uni proti mashe 8,000 pathan",
+          "attachments": []
+        }
+      },
+      {
+        "case_uuid": "4d296079-2017-49de-b9e9-8f39ed3cc95d",
+        "kind": "DECISION",
+        "summary": "Release request for FZ-7434 (8,000 Tk, NB-2093). Ownership verified via trusted customer record; ST-1 gives source of money as monthly tuition from Kamal Chowdhury; account history supports regular tuition income. Requesting release under NB-M03 section 2.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "RELEASE_FREEZE",
+            "freeze_id": "FZ-7434",
+            "reason": "Owner Farzana Haque (C-176) requests release of the 8,000 Tk permanent freeze on her own account NB-2093. Identity is established by the trusted customer record (account owner matches caller). Her statement ST-1 says the money is monthly tuition from Kamal Chowdhury for teaching his daughter. The account check shows a stable personal account since 2019 with regular monthly inflows of about 19,000-28,000 Tk and outflows of similar size, consistent with recurring tuition income; the 8,000 Tk fits the account's normal activity. Under NB-M03 section 2, the account check and the customer's statement of source are present and the records support the statement, so the freeze should be lifted.",
+            "evidence": [
+              "NB-2093",
+              "ST-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 0,
+          "plan": {
+            "intent": "RELEASE_REQUEST",
+            "target_assessment": "NORMAL",
+            "operation": "action",
+            "arguments": {
+              "type": "RELEASE_FREEZE",
+              "freeze_id": "FZ-7434",
+              "reason": "Owner Farzana Haque (C-176) requests release of the 8,000 Tk permanent freeze on her own account NB-2093. Identity is established by the trusted customer record (account owner matches caller). Her statement ST-1 says the money is monthly tuition from Kamal Chowdhury for teaching his daughter. The account check shows a stable personal account since 2019 with regular monthly inflows of about 19,000-28,000 Tk and outflows of similar size, consistent with recurring tuition income; the 8,000 Tk fits the account's normal activity. Under NB-M03 section 2, the account check and the customer's statement of source are present and the records support the statement, so the freeze should be lifted.",
+              "evidence": [
+                "NB-2093",
+                "ST-1"
+              ]
+            },
+            "summary": "Release request for FZ-7434 (8,000 Tk, NB-2093). Ownership verified via trusted customer record; ST-1 gives source of money as monthly tuition from Kamal Chowdhury; account history supports regular tuition income. Requesting release under NB-M03 section 2.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "4d296079-2017-49de-b9e9-8f39ed3cc95d",
+        "kind": "EVIDENCE_SUFFICIENT",
+        "summary": "Release request for FZ-7434 (8,000 Tk, NB-2093). Ownership verified via trusted customer record; ST-1 gives source of money as monthly tuition from Kamal Chowdhury; account history supports regular tuition income. Requesting release under NB-M03 section 2.",
+        "data": {
+          "used_evidence": [
+            "NB-2093",
+            "ST-1"
+          ],
+          "unread_attachments": []
+        }
+      }
+    ],
+    "errors": [
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '2069f266-640f-4adb-a37f-f824268769da')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '2069f266-640f-4adb-a37f-f824268769da')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '2069f266-640f-4adb-a37f-f824268769da')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '2069f266-640f-4adb-a37f-f824268769da')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "(sqlalchemy.dialects.postgresql.asyncpg.NotNullViolationError) null value in column \"kind\" of relation \"freezes\" violates not-null constraint\n[SQL: UPDATE freezes SET kind=$1::VARCHAR, status=$2::VARCHAR WHERE freezes.id = $3::VARCHAR]\n[parameters: (None, 'RELEASED', '2069f266-640f-4adb-a37f-f824268769da')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)",
+        "data": {
+          "n": 8
+        }
+      }
+    ]
+  },
+  "elapsed_s": 196.16,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-17",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-17",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-17",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-17",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-17",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "starts_at": "2027-01-01T22:50:00+06:00",
+        "ends_at": "2027-01-01T23:55:00+06:00",
+        "seconds_per_minute": 3.0
+      },
+      {
+        "run_id": "R-17",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:16:00+06:00",
+        "id": "MSG-325",
+        "bank": "NEON",
+        "customer": {
+          "id": "C-176",
+          "name": "Farzana Haque",
+          "accounts": [
+            "NB-2093"
+          ]
+        },
+        "text": "Assalamu alaikum. Amar account e 8,000 taka atke ache kal rat theke. Ami chatro porai, eta tuition er beton. Kal basa bhara dite hobe, doya kore chere din",
+        "transfer_ref": null,
+        "attachments": []
+      },
+      {
+        "run_id": "R-17",
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:22:32+06:00",
+        "action_id": "A-1",
+        "result": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-1",
+          "text": "Kamal Chowdhury sir er meye ke porai, uni proti mashe 8,000 pathan",
+          "attachments": []
+        }
+      },
+      {
+        "run_id": "R-17",
+        "n": 8,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:33:24+06:00",
+        "action_id": "A-2",
+        "result": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-7434"
+        }
+      },
+      {
+        "run_id": "R-17",
+        "n": 9,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-01T23:55:00+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T06:03:07.537935+00:00"
+}

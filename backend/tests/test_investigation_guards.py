@@ -3,19 +3,29 @@ import os
 import uuid
 from datetime import UTC, datetime
 
+import httpx
 import pytest
 from langchain_core.messages import AIMessage
 from sqlalchemy import delete, select
 
-from app.agent.graph import investigate_step
+from app.agent.graph import investigate, investigate_step
 from app.db.models import Case, CaseStep, Freeze, Run
 from app.db.session import Session, engine
 from app.rules.engine import RuleViolation
 
 
+async def test_finished_run_stops_investigation_without_retrying(monkeypatch):
+    async def investigate_step(state):
+        request = httpx.Request("POST", "http://runner/v1/runs/R-fixture/cases/K-fixture/close")
+        httpx.Response(409, json={"error": "RUN_FINISHED"}, request=request).raise_for_status()
+
+    monkeypatch.setattr("app.agent.graph.investigate_step", investigate_step)
+    assert await investigate({"iteration": 0}) == {"iteration": 1, "done": True}
+
+
 @pytest.mark.skipif(not os.getenv("TEST_DATABASE"), reason="Requires migrated PostgreSQL")
 @pytest.mark.parametrize(
-    "scenario", ["merchant_history", "financial_reply", "duplicate_lookup", "external_release"]
+    "scenario", ["merchant_history", "financial_reply", "duplicate_lookup", "external_release", "malformed_plan"]
 )
 async def test_investigation_guards(scenario, monkeypatch):
     run_id = str(uuid.uuid4())
@@ -108,9 +118,18 @@ async def test_investigation_guards(scenario, monkeypatch):
                 "evidence": [account_id, "ST-fixture"],
             },
         )
+    elif scenario == "malformed_plan":
+        plan.update(operation="wait", arguments={}, evidence_sufficient=False)
 
     class Model:
-        async def ainvoke(self, *args, **kwargs):
+        async def ainvoke(self, messages, **kwargs):
+            if scenario == "malformed_plan":
+                error = json.loads(messages[1].content)["context"].get("last_validation_error")
+                if not error:
+                    missing_fields = {"unsure", "evidence_sufficient"}
+                    incomplete = {name: value for name, value in plan.items() if name not in missing_fields}
+                    return AIMessage(content=json.dumps(incomplete))
+                assert "unsure" in error and "evidence_sufficient" in error
             return AIMessage(content=json.dumps(plan))
 
     requests = []
@@ -142,6 +161,11 @@ async def test_investigation_guards(scenario, monkeypatch):
             async with Session() as db:
                 freeze = await db.scalar(select(Freeze).where(Freeze.case_uuid == case_id))
                 assert freeze.city_freeze_id == "FZ-old-fixture" and freeze.amount == 8000
+        elif scenario == "malformed_plan":
+            retry = await investigate(state)
+            assert retry == {"iteration": 1, "done": False}
+            assert (await investigate({**state, **retry}))["done"]
+            assert not requests and not submissions
         else:
             expected = {
                 "merchant_history": "CN-03",

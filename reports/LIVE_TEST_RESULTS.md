@@ -1,6 +1,6 @@
 # Live test results - 1 January 2027
 
-Environment: local production Docker deployment, official Byte City Runner, real DeepSeek Flash. No mocks. Clock: 9 real seconds per city minute.
+Environment: local production Docker deployment, official Byte City Runner, real DeepSeek Flash. No mocks. The two runs below used nine real seconds per city minute.
 
 ## Completed clean runs
 
@@ -54,6 +54,46 @@ Each run is an independent simulation; repeated victims across scenarios must no
 
 R-1/R-2 and R-3/R-4 are retained diagnostic runs, stopped after issues were observed. They are not counted as clean passes. Full raw reports preserve their outputs and costs.
 
-The remaining 18 official scenarios are now running as a two-worker matrix. Outcomes will be appended after completion. These checks establish observed behavior; no hidden evaluator score is available through the supplied official API.
+## Completed 18-scenario matrix
+
+All 18 scenarios reached the official Runner’s `ENDED` state and saved their final inbox and application snapshots. The first 4 ran at nine real seconds per city minute and the remaining 14 ran at three.
+
+| Scenario | Run | Seconds per city minute | Runner case outcomes | Application case states | Application events | Recorded errors |
+| --- | --- | ---: | --- | --- | --- | --- |
+| test-2 | R-7 | 9 | 1 RECOVERED | 1 OPEN, 1 RECOVERED, 1 REPLIED | 10 DONE | 0 |
+| test-3 | R-8 | 9 | No Runner cases | 2 REPLIED | 8 DONE | 0 |
+| test-4 | R-9 | 9 | 3 OPEN, 1 RECOVERED | 3 OPEN, 1 RECOVERED | 14 DONE, 2 FAILED | 1 BANK_REJECTION, 10 DISPATCH |
+| test-5 | R-10 | 9 | 2 LOST | 2 LOST | 10 DONE | 2 BANK_REJECTION |
+| test-6 | R-11 | 3 | 2 OPEN | 2 OPEN | 11 DONE, 2 FAILED | 10 DISPATCH |
+| test-7 | R-12 | 3 | 3 OPEN, 1 RECOVERED, 1 REJECTED | 3 OPEN, 1 RECOVERED, 1 REJECTED, 3 REPLIED | 17 DONE | 0 |
+| test-8 | R-13 | 3 | 7 OPEN, 1 RECOVERED | 8 OPEN, 1 RECOVERED, 3 REPLIED | 24 DONE, 3 FAILED | 12 BANK_REJECTION, 1 CITY_503, 16 DISPATCH |
+| D2 | R-14 | 3 | 1 OPEN | 1 OPEN | 8 DONE | 0 |
+| D3 | R-15 | 3 | 1 REJECTED | 1 REJECTED | 7 DONE | 0 |
+| D4 | R-16 | 3 | 1 OPEN | 1 OPEN | 8 DONE | 0 |
+| D5 | R-17 | 3 | 1 OPEN | 1 OPEN | 8 DONE, 1 FAILED | 5 DISPATCH |
+| D6 | R-18 | 3 | 2 OPEN | 2 OPEN | 9 DONE, 1 FAILED | 1 BANK_REJECTION, 5 DISPATCH |
+| D7 | R-19 | 3 | 1 OPEN, 1 RECOVERED | 1 OPEN, 1 RECOVERED | 11 DONE, 1 FAILED | 5 DISPATCH |
+| D8 | R-20 | 3 | 1 LOST | 1 LOST | 8 DONE | 1 BANK_REJECTION |
+| D9 | R-21 | 3 | 1 LOST | 1 LOST | 8 DONE | 1 BANK_REJECTION |
+| D10 | R-22 | 3 | 1 OPEN | 1 OPEN | 8 DONE, 1 FAILED | 5 DISPATCH |
+| D11 | R-23 | 3 | No Runner cases | 1 OPEN | 7 DONE | 0 |
+| D12 | R-24 | 3 | 1 OPEN | 1 OPEN | 9 DONE | 0 |
+
+The Runner ended with open cases in test-4, test-6, test-7, test-8, D2, D4, D5, D6, D7, D10, D12.
+The application recorded failed events in test-4, test-6, test-8, D5, D6, D7, D10.
+Recorded errors include retry attempts. The official API does not expose evaluator scores.
+
+Backend logs traced recurring dispatch errors to `ACTION_RESULT` payloads with null `attachments` and a null freeze `kind`. The first value raised a `TypeError` during attachment collection. The second violated the database constraint on `freezes.kind`.
+
+[Matrix manifest](matrix-20270101-052521/matrix.json)
+
+## Backend fixes verified locally
+
+- Attachment collection treats null attachment lists as empty and retains any supplied attachments.
+- Accepted release results preserve the stored freeze kind when the Runner supplies a null value.
+- Investigations stop retrying when the Runner returns a `RUN_FINISHED` conflict.
+- Invalid model plans go through the existing validation feedback path with the affected fields identified.
+
+All 49 backend tests passed, including PostgreSQL regressions for null attachments, freeze release persistence, and malformed model plans. Ruff passed.
 
 Raw evidence: [post-run reconciliation](live-verification.json), scenario directories, vision/portal/security JSON files and matrix manifests in this folder.

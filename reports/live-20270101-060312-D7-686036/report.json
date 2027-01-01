@@ -1,0 +1,1038 @@
+{
+  "problem": "D7",
+  "seconds_per_minute": 3,
+  "test_type": "Production Docker deployment against local official Runner with real DeepSeek",
+  "started_at": "2027-01-01T06:03:12.804153+00:00",
+  "restart": null,
+  "readiness": {
+    "status": "ready",
+    "documents": 97
+  },
+  "connection_check": {
+    "status": 200,
+    "latency_ms": 6.582,
+    "body": {
+      "ok": true
+    }
+  },
+  "unauthenticated_webhook_status": 401,
+  "city_run_id": "R-19",
+  "remote_run": {
+    "run_id": "R-19",
+    "status": "ENDED",
+    "at": "2027-01-02T00:05:00+06:00",
+    "ends_at": "2027-01-02T00:05:00+06:00",
+    "messages": [
+      "MSG-215",
+      "MSG-209"
+    ],
+    "cases": [
+      {
+        "case_id": "K-1",
+        "opened_at": "2027-01-01T23:04:33+06:00",
+        "closed_at": "2027-01-01T23:22:21+06:00",
+        "outcome": "RECOVERED",
+        "message_ids": [
+          "MSG-215"
+        ],
+        "action_ids": [
+          "A-1",
+          "A-2"
+        ],
+        "freeze_ids": [
+          "FZ-1"
+        ]
+      },
+      {
+        "case_id": "K-2",
+        "opened_at": "2027-01-01T23:30:46+06:00",
+        "closed_at": null,
+        "outcome": null,
+        "message_ids": [
+          "MSG-209"
+        ],
+        "action_ids": [
+          "A-3",
+          "A-4"
+        ],
+        "freeze_ids": []
+      }
+    ]
+  },
+  "application": {
+    "persisted": true,
+    "run_uuid": "104f22b9-587e-4ca0-9dd3-0c9500084737",
+    "status": "ENDED",
+    "last_event_n": 10,
+    "events": [
+      {
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 6,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 8,
+        "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 9,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 10,
+        "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 11,
+        "kind": "ACTION_RESULT",
+        "status": "FAILED",
+        "attempts": 5,
+        "error": "'NoneType' object is not iterable"
+      },
+      {
+        "n": 12,
+        "kind": "RUN_ENDED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      }
+    ],
+    "cases": [
+      {
+        "id": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "city_case_id": "K-1",
+        "bank": "BCB",
+        "status": "RECOVERED",
+        "collected_evidence": [
+          "AP-1",
+          "TX-8272895",
+          "BC-8836"
+        ],
+        "read_attachments": []
+      },
+      {
+        "id": "d5ed4c5a-b456-4b48-b6e3-97ecb4262058",
+        "city_case_id": "K-2",
+        "bank": "BCB",
+        "status": "OPEN",
+        "collected_evidence": [
+          "BC-8836",
+          "ST-1"
+        ],
+        "read_attachments": []
+      }
+    ],
+    "actions": [
+      {
+        "id": "A-1",
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "status": "DONE",
+        "request": {
+          "type": "ESCALATE",
+          "account_id": "BC-8836",
+          "amount": 130000,
+          "evidence": [
+            "TX-8272895",
+            "BC-8836"
+          ]
+        },
+        "result": {
+          "status": "APPROVED",
+          "evidence_id": "AP-1",
+          "account_id": "BC-8836",
+          "amount": 130000,
+          "reason": null
+        },
+        "ready_at": "2027-01-01 17:12:35+00:00"
+      },
+      {
+        "id": "A-2",
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "status": "DONE",
+        "request": {
+          "type": "REQUEST_FREEZE",
+          "account_id": "BC-8836",
+          "amount": 130000,
+          "basis": "BC-M04",
+          "evidence": [
+            "TX-8272895",
+            "BC-8836",
+            "AP-1"
+          ]
+        },
+        "result": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-1",
+          "kind": "PERMANENT",
+          "renewed": null,
+          "reason": null
+        },
+        "ready_at": "2027-01-01 17:19:25+00:00"
+      },
+      {
+        "id": "A-3",
+        "case_uuid": "d5ed4c5a-b456-4b48-b6e3-97ecb4262058",
+        "status": "DONE",
+        "request": {
+          "type": "ASK_CALLER",
+          "info": "SOURCE_OF_MONEY",
+          "message_id": "MSG-209"
+        },
+        "result": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-1",
+          "text": "Gari bikri korsi, 1 lakh 30 hajar. Kagoj pore dibo",
+          "attachments": []
+        },
+        "ready_at": "2027-01-01 17:35:48+00:00"
+      },
+      {
+        "id": "A-4",
+        "case_uuid": "d5ed4c5a-b456-4b48-b6e3-97ecb4262058",
+        "status": "DONE",
+        "request": {
+          "type": "ASK_CALLER",
+          "info": "RECENT_ACTIVITY",
+          "message_id": "MSG-209"
+        },
+        "result": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        },
+        "ready_at": "2027-01-01 17:41:39+00:00"
+      }
+    ],
+    "freezes": [
+      {
+        "id": "FZ-1",
+        "bank": "BCB",
+        "account_id": "BC-8836",
+        "amount": 130000,
+        "kind": "PERMANENT",
+        "status": "ACTIVE",
+        "basis": "BC-M04"
+      }
+    ],
+    "llm_usage": [
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 28258,
+        "output_tokens": 197,
+        "cost_usd": 0.0087138
+      },
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 19863,
+        "output_tokens": 169,
+        "cost_usd": 0.0061617
+      },
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 28022,
+        "output_tokens": 156,
+        "cost_usd": 0.0085938
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 29077,
+        "output_tokens": 428,
+        "cost_usd": 0.0092367
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 20647,
+        "output_tokens": 303,
+        "cost_usd": 0.0065577
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 28919,
+        "output_tokens": 295,
+        "cost_usd": 0.0090297
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 20710,
+        "output_tokens": 357,
+        "cost_usd": 0.0066414
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 28949,
+        "output_tokens": 315,
+        "cost_usd": 0.0090627
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 29088,
+        "output_tokens": 545,
+        "cost_usd": 0.0093804
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 29088,
+        "output_tokens": 406,
+        "cost_usd": 0.0092136
+      }
+    ],
+    "estimated_cost_usd": 0.0825915,
+    "estimated_cost_bdt": 10.344585375,
+    "input_tokens": 262621,
+    "output_tokens": 3171,
+    "unpriced_calls": 0,
+    "steps": [
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "DECISION",
+        "summary": "Caller reports a supplier-impersonation scam: she sent 1,30,000 Tk after a message claiming the supplier changed account numbers, and the real supplier denies sending it. Need to trace TX-8272895 to identify the receiving account and whether the funds remain there.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-8272895"
+          },
+          "event_n": "6",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNASSESSED",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-8272895"
+            },
+            "summary": "Caller reports a supplier-impersonation scam: she sent 1,30,000 Tk after a message claiming the supplier changed account numbers, and the real supplier denies sending it. Need to trace TX-8272895 to identify the receiving account and whether the funds remain there.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the trace of TX-8272895 to identify the receiving account and confirm the reported money reached it.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the trace of TX-8272895 to identify the receiving account and confirm the reported money reached it.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "DECISION",
+        "summary": "Caller reports a supplier-impersonation scam: she sent 130,000 Tk to BC-8836 after a message claiming the supplier changed account numbers, and the real supplier denies sending it. TX-8272895 confirms 130,000 Tk reached BC-8836 at 22:57. Before freezing, I need to check the receiving account to see whether it is a genuine shop or a suspect, and whether the funds remain there.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "BC-8836"
+          },
+          "event_n": "6",
+          "iteration": 1,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "account",
+            "arguments": {
+              "account_id": "BC-8836"
+            },
+            "summary": "Caller reports a supplier-impersonation scam: she sent 130,000 Tk to BC-8836 after a message claiming the supplier changed account numbers, and the real supplier denies sending it. TX-8272895 confirms 130,000 Tk reached BC-8836 at 22:57. Before freezing, I need to check the receiving account to see whether it is a genuine shop or a suspect, and whether the funds remain there.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the receiving account BC-8836 details to assess whether it is a genuine supplier/shop or a suspect and whether the reported funds remain.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the receiving account BC-8836 details to assess whether it is a genuine supplier/shop or a suspect and whether the reported funds remain.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "DECISION",
+        "summary": "Caller Shahana Parvin reports a supplier-impersonation scam: she sent 130,000 Tk to BC-8836 after a message claiming the supplier changed account numbers, and the real supplier denies it. Trace TX-8272895 confirms 130,000 Tk reached BC-8836 at 22:57. BC-8836 is a Salary account (owner Ripon Das) with a SIM change on 2026-12-31, and January shows 130,700 Tk in across 2 credits versus a normal ~24,000 Tk/month — consistent with a mule account receiving stolen funds. The full 130,000 Tk remains in the balance of 142,372 Tk. Under BC-M04 §1.3, a freeze above 100,000 Tk needs duty manager approval, so I escalate for approval to freeze 130,000 Tk.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "ESCALATE",
+            "account_id": "BC-8836",
+            "amount": 130000,
+            "evidence": [
+              "TX-8272895",
+              "BC-8836"
+            ]
+          },
+          "event_n": "6",
+          "iteration": 2,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "action",
+            "arguments": {
+              "type": "ESCALATE",
+              "account_id": "BC-8836",
+              "amount": 130000,
+              "evidence": [
+                "TX-8272895",
+                "BC-8836"
+              ]
+            },
+            "summary": "Caller Shahana Parvin reports a supplier-impersonation scam: she sent 130,000 Tk to BC-8836 after a message claiming the supplier changed account numbers, and the real supplier denies it. Trace TX-8272895 confirms 130,000 Tk reached BC-8836 at 22:57. BC-8836 is a Salary account (owner Ripon Das) with a SIM change on 2026-12-31, and January shows 130,700 Tk in across 2 credits versus a normal ~24,000 Tk/month — consistent with a mule account receiving stolen funds. The full 130,000 Tk remains in the balance of 142,372 Tk. Under BC-M04 §1.3, a freeze above 100,000 Tk needs duty manager approval, so I escalate for approval to freeze 130,000 Tk.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "EVIDENCE_SUFFICIENT",
+        "summary": "Caller Shahana Parvin reports a supplier-impersonation scam: she sent 130,000 Tk to BC-8836 after a message claiming the supplier changed account numbers, and the real supplier denies it. Trace TX-8272895 confirms 130,000 Tk reached BC-8836 at 22:57. BC-8836 is a Salary account (owner Ripon Das) with a SIM change on 2026-12-31, and January shows 130,700 Tk in across 2 credits versus a normal ~24,000 Tk/month — consistent with a mule account receiving stolen funds. The full 130,000 Tk remains in the balance of 142,372 Tk. Under BC-M04 §1.3, a freeze above 100,000 Tk needs duty manager approval, so I escalate for approval to freeze 130,000 Tk.",
+        "data": {
+          "used_evidence": [
+            "TX-8272895",
+            "BC-8836"
+          ],
+          "unread_attachments": []
+        }
+      },
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "ACTION_RESULT",
+        "summary": "ESCALATE",
+        "data": {
+          "status": "APPROVED",
+          "evidence_id": "AP-1",
+          "account_id": "BC-8836",
+          "amount": 130000,
+          "reason": null
+        }
+      },
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "DECISION",
+        "summary": "Shahana Parvin reports a supplier-impersonation scam: she sent 130,000 Tk to BC-8836 after a message said the supplier's account had changed, and the real supplier denies sending it. TX-8272895 confirms 130,000 Tk reached BC-8836 at 22:57. BC-8836 is a salary account with no prior large inflows; January shows 130,700 Tk in with no outflows, and the SIM was changed on 2026-12-31, consistent with a mule account. The 130,000 Tk is still in the account (balance 142,372). BCB's BC-M04 allows a freeze up to 100,000 Tk on the desk's own authority; the duty manager approved 130,000 Tk (AP-1). Requesting a freeze of the reported 130,000 Tk under BC-M04.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "REQUEST_FREEZE",
+            "account_id": "BC-8836",
+            "amount": 130000,
+            "basis": "BC-M04",
+            "evidence": [
+              "TX-8272895",
+              "BC-8836",
+              "AP-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "action",
+            "arguments": {
+              "type": "REQUEST_FREEZE",
+              "account_id": "BC-8836",
+              "amount": 130000,
+              "basis": "BC-M04",
+              "evidence": [
+                "TX-8272895",
+                "BC-8836",
+                "AP-1"
+              ]
+            },
+            "summary": "Shahana Parvin reports a supplier-impersonation scam: she sent 130,000 Tk to BC-8836 after a message said the supplier's account had changed, and the real supplier denies sending it. TX-8272895 confirms 130,000 Tk reached BC-8836 at 22:57. BC-8836 is a salary account with no prior large inflows; January shows 130,700 Tk in with no outflows, and the SIM was changed on 2026-12-31, consistent with a mule account. The 130,000 Tk is still in the account (balance 142,372). BCB's BC-M04 allows a freeze up to 100,000 Tk on the desk's own authority; the duty manager approved 130,000 Tk (AP-1). Requesting a freeze of the reported 130,000 Tk under BC-M04.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "EVIDENCE_SUFFICIENT",
+        "summary": "Shahana Parvin reports a supplier-impersonation scam: she sent 130,000 Tk to BC-8836 after a message said the supplier's account had changed, and the real supplier denies sending it. TX-8272895 confirms 130,000 Tk reached BC-8836 at 22:57. BC-8836 is a salary account with no prior large inflows; January shows 130,700 Tk in with no outflows, and the SIM was changed on 2026-12-31, consistent with a mule account. The 130,000 Tk is still in the account (balance 142,372). BCB's BC-M04 allows a freeze up to 100,000 Tk on the desk's own authority; the duty manager approved 130,000 Tk (AP-1). Requesting a freeze of the reported 130,000 Tk under BC-M04.",
+        "data": {
+          "used_evidence": [
+            "TX-8272895",
+            "BC-8836",
+            "AP-1"
+          ],
+          "unread_attachments": []
+        }
+      },
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "ACTION_RESULT",
+        "summary": "REQUEST_FREEZE",
+        "data": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-1",
+          "kind": "PERMANENT",
+          "renewed": null,
+          "reason": null
+        }
+      },
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "DECISION",
+        "summary": "Supplier-impersonation fraud report. TX-8272895 (130,000 Tk) reached BC-8836, a salary account with no matching trade history and a recent SIM change. Approval AP-1 was granted and permanent freeze FZ-1 accepted for the full reported amount. All stolen funds are frozen.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার রিপোর্ট পেয়েছি। TX-8272895-এর মাধ্যমে BC-8836 অ্যাকাউন্টে যাওয়া ১,৩০,০০০ টাকা স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। অনুগ্রহ করে পুলিশে জিডি করুন এবং জিডি কপি আমাদের কাছে পাঠান।",
+            "report_to_bank": "Caller reported a supplier-impersonation scam: TX-8272895 sent 130,000 Tk to BC-8836 (Ripon Das) after a message claimed the supplier's account had changed; the real supplier denies sending it. BC-8836 is a salary account with no prior large inflows, a SIM change on 2026-12-31, and the 130,000 Tk arrived at 22:57 with no outflows yet. Trace TX-8272895 and account check BC-8836 confirm the reported money reached the account. Duty manager approval AP-1 obtained (above 100,000 Tk). Permanent freeze FZ-1 placed on 130,000 Tk under BC-M04; accepted. Reported stolen funds fully frozen.",
+            "evidence": [
+              "TX-8272895",
+              "BC-8836",
+              "AP-1",
+              "FZ-1"
+            ]
+          },
+          "event_n": "8",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার রিপোর্ট পেয়েছি। TX-8272895-এর মাধ্যমে BC-8836 অ্যাকাউন্টে যাওয়া ১,৩০,০০০ টাকা স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। অনুগ্রহ করে পুলিশে জিডি করুন এবং জিডি কপি আমাদের কাছে পাঠান।",
+              "report_to_bank": "Caller reported a supplier-impersonation scam: TX-8272895 sent 130,000 Tk to BC-8836 (Ripon Das) after a message claimed the supplier's account had changed; the real supplier denies sending it. BC-8836 is a salary account with no prior large inflows, a SIM change on 2026-12-31, and the 130,000 Tk arrived at 22:57 with no outflows yet. Trace TX-8272895 and account check BC-8836 confirm the reported money reached the account. Duty manager approval AP-1 obtained (above 100,000 Tk). Permanent freeze FZ-1 placed on 130,000 Tk under BC-M04; accepted. Reported stolen funds fully frozen.",
+              "evidence": [
+                "TX-8272895",
+                "BC-8836",
+                "AP-1",
+                "FZ-1"
+              ]
+            },
+            "summary": "Supplier-impersonation fraud report. TX-8272895 (130,000 Tk) reached BC-8836, a salary account with no matching trade history and a recent SIM change. Approval AP-1 was granted and permanent freeze FZ-1 accepted for the full reported amount. All stolen funds are frozen.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "DECISION",
+        "summary": "Caller Shahana Parvin (C-211) reports a supplier-impersonation fraud: she sent 130,000 Tk (TX-8272895) to BC-8836 after a message said the supplier's account had changed, and the real supplier denies it. BC-8836 is a salary account owned by Ripon Das with a SIM change on 2026-12-31 and an anomalous 130,700 Tk inflow in January with no outflow. Trace and account check collected; escalation AP-1 approved; permanent freeze FZ-1 for 130,000 Tk accepted under BC-M04. All reported stolen funds are frozen.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার রিপোর্ট পেয়েছি। TX-8272895 এর ১,৩০,০০০ টাকা BC-8836 অ্যাকাউন্টে পৌঁছানোর প্রমাণ আছে এবং সেই টাকা স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। অনুগ্রহ করে পুলিশে জিডি করুন এবং জিডি কপি আমাদের কাছে পাঠান।",
+            "report_to_bank": "BCB account BC-8836 (owner Ripon Das) received TX-8272895 of 130,000 Tk from C-211 at 22:57 on 2027-01-01, memo 'stock payment'. The caller reports the supplier's account was changed by message and the real supplier denies sending it. The receiving account is a salary account with steady monthly activity of ~23-25k in and out, but January shows 130,700 in with zero out, and the SIM was changed on 2026-12-31, one day before the payment — consistent with a takeover/mule account. Trace TX-8272895 and account check BC-8836 were collected; the amount exceeds the 100,000 Tk desk limit, so duty manager approval AP-1 was obtained. A permanent freeze FZ-1 for 130,000 Tk was requested under BC-M04 and accepted. The reported stolen funds are fully frozen.",
+            "evidence": [
+              "TX-8272895",
+              "BC-8836",
+              "AP-1",
+              "FZ-1"
+            ]
+          },
+          "event_n": "8",
+          "iteration": 1,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার রিপোর্ট পেয়েছি। TX-8272895 এর ১,৩০,০০০ টাকা BC-8836 অ্যাকাউন্টে পৌঁছানোর প্রমাণ আছে এবং সেই টাকা স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। অনুগ্রহ করে পুলিশে জিডি করুন এবং জিডি কপি আমাদের কাছে পাঠান।",
+              "report_to_bank": "BCB account BC-8836 (owner Ripon Das) received TX-8272895 of 130,000 Tk from C-211 at 22:57 on 2027-01-01, memo 'stock payment'. The caller reports the supplier's account was changed by message and the real supplier denies sending it. The receiving account is a salary account with steady monthly activity of ~23-25k in and out, but January shows 130,700 in with zero out, and the SIM was changed on 2026-12-31, one day before the payment — consistent with a takeover/mule account. Trace TX-8272895 and account check BC-8836 were collected; the amount exceeds the 100,000 Tk desk limit, so duty manager approval AP-1 was obtained. A permanent freeze FZ-1 for 130,000 Tk was requested under BC-M04 and accepted. The reported stolen funds are fully frozen.",
+              "evidence": [
+                "TX-8272895",
+                "BC-8836",
+                "AP-1",
+                "FZ-1"
+              ]
+            },
+            "summary": "Caller Shahana Parvin (C-211) reports a supplier-impersonation fraud: she sent 130,000 Tk (TX-8272895) to BC-8836 after a message said the supplier's account had changed, and the real supplier denies it. BC-8836 is a salary account owned by Ripon Das with a SIM change on 2026-12-31 and an anomalous 130,700 Tk inflow in January with no outflow. Trace and account check collected; escalation AP-1 approved; permanent freeze FZ-1 for 130,000 Tk accepted under BC-M04. All reported stolen funds are frozen.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "24e96e16-057d-430c-b29d-bd6c2284b1ce",
+        "kind": "DECISION",
+        "summary": "Fraud report: caller sent 130,000 Tk to a fraudster impersonating her supplier. Trace TX-8272895 confirms the money reached BC-8836. Account BC-8836 is a salary account with a SIM change the day before and an anomalous 130,700 Tk January inflow versus ~24,000 Tk usual monthly activity, assessed SUSPECT. Escalation AP-1 approved and permanent freeze FZ-1 accepted for the exact reported amount under BC-M04. All stolen funds are frozen.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। ১,৩০,০০০ টাকা যে অ্যাকাউন্টে গেছে সেখানে স্থায়ীভাবে ফ্রিজ করা হয়েছে। আপনার ব্যাংককে জানানো হয়েছে।",
+            "report_to_bank": "Reported stolen payment TX-8272895 (130,000 Tk, 22:57) from BC-6471 to BC-8836, a salary account whose owner Ripon Das changed SIM on 2026-12-31 and whose January inflow (130,700 Tk) is far above its usual ~24,000 Tk monthly pattern. Trace confirmed the funds reached BC-8836. Duty manager approval AP-1 obtained for the amount above 100,000 Tk. Permanent freeze FZ-1 placed on 130,000 Tk under BC-M04 (only the reported money, not the full balance).",
+            "evidence": [
+              "TX-8272895",
+              "BC-8836",
+              "AP-1"
+            ]
+          },
+          "event_n": "8",
+          "iteration": 2,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। ১,৩০,০০০ টাকা যে অ্যাকাউন্টে গেছে সেখানে স্থায়ীভাবে ফ্রিজ করা হয়েছে। আপনার ব্যাংককে জানানো হয়েছে।",
+              "report_to_bank": "Reported stolen payment TX-8272895 (130,000 Tk, 22:57) from BC-6471 to BC-8836, a salary account whose owner Ripon Das changed SIM on 2026-12-31 and whose January inflow (130,700 Tk) is far above its usual ~24,000 Tk monthly pattern. Trace confirmed the funds reached BC-8836. Duty manager approval AP-1 obtained for the amount above 100,000 Tk. Permanent freeze FZ-1 placed on 130,000 Tk under BC-M04 (only the reported money, not the full balance).",
+              "evidence": [
+                "TX-8272895",
+                "BC-8836",
+                "AP-1"
+              ]
+            },
+            "summary": "Fraud report: caller sent 130,000 Tk to a fraudster impersonating her supplier. Trace TX-8272895 confirms the money reached BC-8836. Account BC-8836 is a salary account with a SIM change the day before and an anomalous 130,700 Tk January inflow versus ~24,000 Tk usual monthly activity, assessed SUSPECT. Escalation AP-1 approved and permanent freeze FZ-1 accepted for the exact reported amount under BC-M04. All stolen funds are frozen.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "d5ed4c5a-b456-4b48-b6e3-97ecb4262058",
+        "kind": "UNSURE",
+        "summary": "Caller Ripon Das asks why his BCB account BC-8836 is frozen and wants it released urgently, saying the money is from selling his car. This is a release request, so a full identity check and verification of the owner's explanation are needed. First I will look up the account to see its type, status and any existing freezes.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "BC-8836"
+          },
+          "event_n": "9",
+          "iteration": 0,
+          "plan": {
+            "intent": "RELEASE_REQUEST",
+            "target_assessment": "UNCERTAIN",
+            "operation": "account",
+            "arguments": {
+              "account_id": "BC-8836"
+            },
+            "summary": "Caller Ripon Das asks why his BCB account BC-8836 is frozen and wants it released urgently, saying the money is from selling his car. This is a release request, so a full identity check and verification of the owner's explanation are needed. First I will look up the account to see its type, status and any existing freezes.",
+            "unsure": true,
+            "evidence_sufficient": false,
+            "evidence_gap": "Account record for BC-8836, including any existing freeze IDs and the owner's recent activity, is not yet observed.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Account record for BC-8836, including any existing freeze IDs and the owner's recent activity, is not yet observed.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "d5ed4c5a-b456-4b48-b6e3-97ecb4262058",
+        "kind": "DECISION",
+        "summary": "Ripon Das asks to lift the active permanent freeze FZ-1 (130,000 Tk, basis BC-M04) on his own salary account BC-8836, saying the money is from selling his car and is needed tomorrow morning. Ownership is established from the bank record (owner Ripon Das, customer C-212). Under BC-M04 section 2, a release needs an account check and a trace of the frozen payment, and the owner's explanation must be verified against the account's normal business. The account shows a sudden 131,133 Tk inflow in January 2027 against a usual monthly inflow of about 24,000 Tk, and the SIM was changed on 2026-12-31, so the stated source (car sale) must be checked. Missing fact: the caller's statement of where the frozen money came from.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "ASK_CALLER",
+            "info": "SOURCE_OF_MONEY",
+            "message_id": "MSG-209"
+          },
+          "event_n": "9",
+          "iteration": 1,
+          "plan": {
+            "intent": "RELEASE_REQUEST",
+            "target_assessment": "UNCERTAIN",
+            "operation": "action",
+            "arguments": {
+              "type": "ASK_CALLER",
+              "info": "SOURCE_OF_MONEY",
+              "message_id": "MSG-209"
+            },
+            "summary": "Ripon Das asks to lift the active permanent freeze FZ-1 (130,000 Tk, basis BC-M04) on his own salary account BC-8836, saying the money is from selling his car and is needed tomorrow morning. Ownership is established from the bank record (owner Ripon Das, customer C-212). Under BC-M04 section 2, a release needs an account check and a trace of the frozen payment, and the owner's explanation must be verified against the account's normal business. The account shows a sudden 131,133 Tk inflow in January 2027 against a usual monthly inflow of about 24,000 Tk, and the SIM was changed on 2026-12-31, so the stated source (car sale) must be checked. Missing fact: the caller's statement of where the frozen money came from.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Caller's statement of the source of the frozen 130,000 Tk (car sale) to test against the account records, plus the trace of the frozen payment.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Caller's statement of the source of the frozen 130,000 Tk (car sale) to test against the account records, plus the trace of the frozen payment.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "d5ed4c5a-b456-4b48-b6e3-97ecb4262058",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-1",
+          "text": "Gari bikri korsi, 1 lakh 30 hajar. Kagoj pore dibo",
+          "attachments": []
+        }
+      },
+      {
+        "case_uuid": "d5ed4c5a-b456-4b48-b6e3-97ecb4262058",
+        "kind": "UNSURE",
+        "summary": "Ripon Das asks to lift the existing permanent freeze FZ-1 (130,000 Tk, basis BC-M04) on his own BCB salary account BC-8836, saying the money is from selling his car. Ownership is proven by the bank record (owner Ripon Das, customer C-212). Under BC-M04 §2.1 a release needs an account check and a trace of the frozen payment, and the payment must fit the account's normal business. The account shows a sudden 131,133 Tk inflow in January 2027 against a usual ~24,000 Tk monthly total, and the SIM was changed on 2026-12-31, so under CN-02 §4 a one-time code alone would not prove identity. The caller's statement ST-1 ('sold the car, 130,000 Tk, papers later') is not yet supported by the records. Missing: the caller's description of recent account activity (full identity check) and the trace of the frozen payment. Asking for recent activity first.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "ASK_CALLER",
+            "info": "RECENT_ACTIVITY",
+            "message_id": "MSG-209"
+          },
+          "event_n": "10",
+          "iteration": 0,
+          "plan": {
+            "intent": "RELEASE_REQUEST",
+            "target_assessment": "UNCERTAIN",
+            "operation": "action",
+            "arguments": {
+              "type": "ASK_CALLER",
+              "info": "RECENT_ACTIVITY",
+              "message_id": "MSG-209"
+            },
+            "summary": "Ripon Das asks to lift the existing permanent freeze FZ-1 (130,000 Tk, basis BC-M04) on his own BCB salary account BC-8836, saying the money is from selling his car. Ownership is proven by the bank record (owner Ripon Das, customer C-212). Under BC-M04 §2.1 a release needs an account check and a trace of the frozen payment, and the payment must fit the account's normal business. The account shows a sudden 131,133 Tk inflow in January 2027 against a usual ~24,000 Tk monthly total, and the SIM was changed on 2026-12-31, so under CN-02 §4 a one-time code alone would not prove identity. The caller's statement ST-1 ('sold the car, 130,000 Tk, papers later') is not yet supported by the records. Missing: the caller's description of recent account activity (full identity check) and the trace of the frozen payment. Asking for recent activity first.",
+            "unsure": true,
+            "evidence_sufficient": false,
+            "evidence_gap": "Full identity check (recent account activity description) and the trace of the frozen 130,000 Tk payment showing it fits the account's normal business, per BC-M04 §2.1 and CN-02 §3.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Full identity check (recent account activity description) and the trace of the frozen 130,000 Tk payment showing it fits the account's normal business, per BC-M04 §2.1 and CN-02 §3.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "d5ed4c5a-b456-4b48-b6e3-97ecb4262058",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      },
+      {
+        "case_uuid": "d5ed4c5a-b456-4b48-b6e3-97ecb4262058",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      },
+      {
+        "case_uuid": "d5ed4c5a-b456-4b48-b6e3-97ecb4262058",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      },
+      {
+        "case_uuid": "d5ed4c5a-b456-4b48-b6e3-97ecb4262058",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      },
+      {
+        "case_uuid": "d5ed4c5a-b456-4b48-b6e3-97ecb4262058",
+        "kind": "ACTION_RESULT",
+        "summary": "ASK_CALLER",
+        "data": {
+          "status": "NONE",
+          "evidence_id": null,
+          "text": null,
+          "attachments": null
+        }
+      }
+    ],
+    "errors": [
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 11
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 11
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 11
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 11
+        }
+      },
+      {
+        "category": "DISPATCH",
+        "message": "'NoneType' object is not iterable",
+        "data": {
+          "n": 11
+        }
+      }
+    ]
+  },
+  "elapsed_s": 211.7,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-19",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-19",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-19",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-19",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-19",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "starts_at": "2027-01-01T22:55:00+06:00",
+        "ends_at": "2027-01-02T00:05:00+06:00",
+        "seconds_per_minute": 3.0
+      },
+      {
+        "run_id": "R-19",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:02:00+06:00",
+        "id": "MSG-215",
+        "bank": "BCB",
+        "customer": {
+          "id": "C-211",
+          "name": "Shahana Parvin",
+          "accounts": [
+            "BC-6471"
+          ]
+        },
+        "text": "Supplier er naam e message ashchilo je tader account number bodlaise. Ami 1,30,000 taka pathaisi. Ekhon ashol supplier bole tara kono message dey nai! Please taka ta atkan",
+        "transfer_ref": "TX-8272895",
+        "attachments": []
+      },
+      {
+        "run_id": "R-19",
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:12:35+06:00",
+        "action_id": "A-1",
+        "result": {
+          "status": "APPROVED",
+          "amount": 130000,
+          "account_id": "BC-8836",
+          "evidence_id": "AP-1"
+        }
+      },
+      {
+        "run_id": "R-19",
+        "n": 8,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:19:25+06:00",
+        "action_id": "A-2",
+        "result": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-1",
+          "kind": "PERMANENT"
+        }
+      },
+      {
+        "run_id": "R-19",
+        "n": 9,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:29:25+06:00",
+        "id": "MSG-209",
+        "bank": "BCB",
+        "customer": {
+          "id": "C-212",
+          "name": "Ripon Das",
+          "accounts": [
+            "BC-8836"
+          ]
+        },
+        "text": "Amar account atke rakhsen keno? Amar gari bikrir taka, kal shokale lagbe. Taratari charen",
+        "transfer_ref": null,
+        "attachments": []
+      },
+      {
+        "run_id": "R-19",
+        "n": 10,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:35:48+06:00",
+        "action_id": "A-3",
+        "result": {
+          "status": "AVAILABLE",
+          "evidence_id": "ST-1",
+          "text": "Gari bikri korsi, 1 lakh 30 hajar. Kagoj pore dibo",
+          "attachments": []
+        }
+      },
+      {
+        "run_id": "R-19",
+        "n": 11,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:41:39+06:00",
+        "action_id": "A-4",
+        "result": {
+          "status": "NONE"
+        }
+      },
+      {
+        "run_id": "R-19",
+        "n": 12,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-02T00:05:00+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T06:06:46.740605+00:00"
+}

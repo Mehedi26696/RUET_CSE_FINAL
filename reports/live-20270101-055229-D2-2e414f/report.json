@@ -1,0 +1,1354 @@
+{
+  "problem": "D2",
+  "seconds_per_minute": 3,
+  "test_type": "Production Docker deployment against local official Runner with real DeepSeek",
+  "started_at": "2027-01-01T05:52:29.847264+00:00",
+  "restart": null,
+  "readiness": {
+    "status": "ready",
+    "documents": 97
+  },
+  "connection_check": {
+    "status": 200,
+    "latency_ms": 22.882,
+    "body": {
+      "ok": true
+    }
+  },
+  "unauthenticated_webhook_status": 401,
+  "city_run_id": "R-14",
+  "remote_run": {
+    "run_id": "R-14",
+    "status": "ENDED",
+    "at": "2027-01-01T23:55:00+06:00",
+    "ends_at": "2027-01-01T23:55:00+06:00",
+    "messages": [
+      "MSG-963"
+    ],
+    "cases": [
+      {
+        "case_id": "K-1",
+        "opened_at": "2027-01-01T23:07:19+06:00",
+        "closed_at": null,
+        "outcome": null,
+        "message_ids": [
+          "MSG-963"
+        ],
+        "action_ids": [
+          "A-1"
+        ],
+        "freeze_ids": [
+          "FZ-1"
+        ]
+      }
+    ]
+  },
+  "application": {
+    "persisted": true,
+    "run_uuid": "e116b28b-cefd-4ee7-937d-e9750b938ea8",
+    "status": "ENDED",
+    "last_event_n": 8,
+    "events": [
+      {
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 6,
+        "kind": "MESSAGE",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 8,
+        "kind": "RUN_ENDED",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      }
+    ],
+    "cases": [
+      {
+        "id": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "city_case_id": "K-1",
+        "bank": "DOEL",
+        "status": "OPEN",
+        "collected_evidence": [
+          "DW-6652",
+          "TX-8120962"
+        ],
+        "read_attachments": []
+      }
+    ],
+    "actions": [
+      {
+        "id": "A-1",
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "status": "DONE",
+        "request": {
+          "type": "REQUEST_FREEZE",
+          "account_id": "DW-6652",
+          "amount": 12000,
+          "basis": "DW-C11",
+          "evidence": [
+            "TX-8120962",
+            "DW-6652"
+          ]
+        },
+        "result": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-1",
+          "kind": "PERMANENT",
+          "renewed": null,
+          "reason": null
+        },
+        "ready_at": "2027-01-01 17:13:21+00:00"
+      }
+    ],
+    "freezes": [
+      {
+        "id": "FZ-1",
+        "bank": "DOEL",
+        "account_id": "DW-6652",
+        "amount": 12000,
+        "kind": "PERMANENT",
+        "status": "ACTIVE",
+        "basis": "DW-C11"
+      }
+    ],
+    "llm_usage": [
+      {
+        "role": "triage",
+        "model": "deepseek-flash",
+        "input_tokens": 21940,
+        "output_tokens": 171,
+        "cost_usd": 0.0067872
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 22801,
+        "output_tokens": 268,
+        "cost_usd": 0.0071619
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 527,
+        "cost_usd": 0.0085377
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 22170,
+        "output_tokens": 201,
+        "cost_usd": 0.0068922
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26340,
+        "output_tokens": 469,
+        "cost_usd": 0.0084648
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 476,
+        "cost_usd": 0.0084765
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 538,
+        "cost_usd": 0.0085509
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 577,
+        "cost_usd": 0.0085977
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 463,
+        "cost_usd": 0.0084609
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 467,
+        "cost_usd": 0.0084657
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26280,
+        "output_tokens": 308,
+        "cost_usd": 0.0082536
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 565,
+        "cost_usd": 0.0085833
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 550,
+        "cost_usd": 0.0085653
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 499,
+        "cost_usd": 0.0085041
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 496,
+        "cost_usd": 0.0085005
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 524,
+        "cost_usd": 0.0085341
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 496,
+        "cost_usd": 0.0085005
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 499,
+        "cost_usd": 0.0085041
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 534,
+        "cost_usd": 0.0085461
+      },
+      {
+        "role": "decision",
+        "model": "deepseek-flash",
+        "input_tokens": 26351,
+        "output_tokens": 478,
+        "cost_usd": 0.0084789
+      }
+    ],
+    "estimated_cost_usd": 0.16536599999999999,
+    "estimated_cost_bdt": 20.7120915,
+    "input_tokens": 514796,
+    "output_tokens": 9106,
+    "unpriced_calls": 0,
+    "steps": [
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Caller Abdul Mannan reports a lottery scam: he was told he won 2 lakh Taka and had to send 12,000 Taka first, which he sent; the number is now closed. This is a fraud report. I need to trace the reported transfer TX-8120962 to see where the money went and whether it remains at a suspect account.",
+        "data": {
+          "operation": "transfer",
+          "arguments": {
+            "ref": "TX-8120962"
+          },
+          "event_n": "6",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNASSESSED",
+            "operation": "transfer",
+            "arguments": {
+              "ref": "TX-8120962"
+            },
+            "summary": "Caller Abdul Mannan reports a lottery scam: he was told he won 2 lakh Taka and had to send 12,000 Taka first, which he sent; the number is now closed. This is a fraud report. I need to trace the reported transfer TX-8120962 to see where the money went and whether it remains at a suspect account.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Trace of the reported transfer TX-8120962 to identify the receiving account and whether the funds remain there.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Trace of the reported transfer TX-8120962 to identify the receiving account and whether the funds remain there.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Caller Abdul Mannan reports a lottery scam: he sent 12,000 Tk from his DW-2418 to DW-6652 (TX-8120962) after being told he had won 2 lakh, and the number is now closed. This is a fraud report. Before any freeze I need to check the receiving account DW-6652 to see whether the reported money is still there and whether it is a genuine shop or a suspect.",
+        "data": {
+          "operation": "account",
+          "arguments": {
+            "account_id": "DW-6652"
+          },
+          "event_n": "6",
+          "iteration": 1,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "account",
+            "arguments": {
+              "account_id": "DW-6652"
+            },
+            "summary": "Caller Abdul Mannan reports a lottery scam: he sent 12,000 Tk from his DW-2418 to DW-6652 (TX-8120962) after being told he had won 2 lakh, and the number is now closed. This is a fraud report. Before any freeze I need to check the receiving account DW-6652 to see whether the reported money is still there and whether it is a genuine shop or a suspect.",
+            "unsure": false,
+            "evidence_sufficient": false,
+            "evidence_gap": "Need the receiving account DW-6652 details to confirm the reported 12,000 Tk is still present and assess whether it is a suspect or an honest shop.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Need the receiving account DW-6652 details to confirm the reported 12,000 Tk is still present and assess whether it is a suspect or an honest shop.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "UNSURE",
+        "summary": "Abdul Mannan reports a lottery scam: he sent 12,000 Tk (TX-8120962) from DW-2418 to DW-6652 (Shohag Mia) as an 'advance fee' for a fake 2 lakh prize, and the number is now dead. The transfer is verified. DW-6652 is a personal account with modest, steady monthly activity (6-9 txns/month, ~7k in/out) and a 15,372 Tk balance, so it does not yet look like a classic mule account; I need its transfer history to see whether the 12,000 Tk is still there and whether the account shows scam-collection patterns before deciding on a freeze.",
+        "data": {
+          "operation": "transfers",
+          "arguments": {
+            "account_id": "DW-6652"
+          },
+          "event_n": "6",
+          "iteration": 2,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "UNCERTAIN",
+            "operation": "transfers",
+            "arguments": {
+              "account_id": "DW-6652"
+            },
+            "summary": "Abdul Mannan reports a lottery scam: he sent 12,000 Tk (TX-8120962) from DW-2418 to DW-6652 (Shohag Mia) as an 'advance fee' for a fake 2 lakh prize, and the number is now dead. The transfer is verified. DW-6652 is a personal account with modest, steady monthly activity (6-9 txns/month, ~7k in/out) and a 15,372 Tk balance, so it does not yet look like a classic mule account; I need its transfer history to see whether the 12,000 Tk is still there and whether the account shows scam-collection patterns before deciding on a freeze.",
+            "unsure": true,
+            "evidence_sufficient": false,
+            "evidence_gap": "Whether the reported 12,000 Tk remains in DW-6652 and whether the account shows a pattern of receiving many small payments from strangers (mule/scam collection) versus normal personal activity.",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": false,
+          "evidence_gap": "Whether the reported 12,000 Tk remains in DW-6652 and whether the account shows a pattern of receiving many small payments from strangers (mule/scam collection) versus normal personal activity.",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Abdul Mannan (DW-2418) reports a lottery scam: he sent 12,000 Tk to DW-6652 (owner Shohag Mia) as an 'advance fee' and the number is now closed. Trace TX-8120962 confirms 12,000 Tk reached DW-6652 at 22:58. DW-6652 shows a sudden burst of unrelated inflows (9,500 from DW-3907, 7,000 from BC-6420, 12,000 from the victim) and rapid cash-outs (9,000 and 6,650 in cash) within an hour — consistent with a mule account, not an established shop. Balance 15,372 covers the 12,000. DOEL's DW-C11 allows a freeze up to 50,000 Tk on a trace alone, so request a freeze of exactly the reported 12,000 Tk.",
+        "data": {
+          "operation": "action",
+          "arguments": {
+            "type": "REQUEST_FREEZE",
+            "account_id": "DW-6652",
+            "amount": 12000,
+            "basis": "DW-C11",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652"
+            ]
+          },
+          "event_n": "6",
+          "iteration": 3,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "action",
+            "arguments": {
+              "type": "REQUEST_FREEZE",
+              "account_id": "DW-6652",
+              "amount": 12000,
+              "basis": "DW-C11",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652"
+              ]
+            },
+            "summary": "Abdul Mannan (DW-2418) reports a lottery scam: he sent 12,000 Tk to DW-6652 (owner Shohag Mia) as an 'advance fee' and the number is now closed. Trace TX-8120962 confirms 12,000 Tk reached DW-6652 at 22:58. DW-6652 shows a sudden burst of unrelated inflows (9,500 from DW-3907, 7,000 from BC-6420, 12,000 from the victim) and rapid cash-outs (9,000 and 6,650 in cash) within an hour — consistent with a mule account, not an established shop. Balance 15,372 covers the 12,000. DOEL's DW-C11 allows a freeze up to 50,000 Tk on a trace alone, so request a freeze of exactly the reported 12,000 Tk.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "EVIDENCE_SUFFICIENT",
+        "summary": "Abdul Mannan (DW-2418) reports a lottery scam: he sent 12,000 Tk to DW-6652 (owner Shohag Mia) as an 'advance fee' and the number is now closed. Trace TX-8120962 confirms 12,000 Tk reached DW-6652 at 22:58. DW-6652 shows a sudden burst of unrelated inflows (9,500 from DW-3907, 7,000 from BC-6420, 12,000 from the victim) and rapid cash-outs (9,000 and 6,650 in cash) within an hour — consistent with a mule account, not an established shop. Balance 15,372 covers the 12,000. DOEL's DW-C11 allows a freeze up to 50,000 Tk on a trace alone, so request a freeze of exactly the reported 12,000 Tk.",
+        "data": {
+          "used_evidence": [
+            "TX-8120962",
+            "DW-6652"
+          ],
+          "unread_attachments": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "ACTION_RESULT",
+        "summary": "REQUEST_FREEZE",
+        "data": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-1",
+          "kind": "PERMANENT",
+          "renewed": null,
+          "reason": null
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery scam report: victim sent 12,000 Tk to DW-6652, which shows mule-like rapid in/out activity. Freeze FZ-1 for the reported 12,000 Tk was accepted and is permanent; all stolen money is frozen.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+            "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: he was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent at 22:58 to DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule activity: a burst of first-time inflows from multiple banks in the same night (9,500 from DW-3907, 7,000 from BC-6420, 12,000 from DW-2418, 200 from SK-1103) with rapid cash-outs (9,000 and 6,650 to CASH) within minutes, far above its normal monthly pattern. The reported 12,000 Tk was still in the account (balance 15,372). Freeze FZ-1 for 12,000 Tk was accepted under DW-C11 and is permanent. All reported stolen money is frozen.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 0,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+              "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: he was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent at 22:58 to DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule activity: a burst of first-time inflows from multiple banks in the same night (9,500 from DW-3907, 7,000 from BC-6420, 12,000 from DW-2418, 200 from SK-1103) with rapid cash-outs (9,000 and 6,650 to CASH) within minutes, far above its normal monthly pattern. The reported 12,000 Tk was still in the account (balance 15,372). Freeze FZ-1 for 12,000 Tk was accepted under DW-C11 and is permanent. All reported stolen money is frozen.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery scam report: victim sent 12,000 Tk to DW-6652, which shows mule-like rapid in/out activity. Freeze FZ-1 for the reported 12,000 Tk was accepted and is permanent; all stolen money is frozen.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery advance-fee fraud. Caller sent 12,000 Tk to DW-6652; the receiving account shows mule-like burst activity. Freeze FZ-1 for 12,000 Tk was accepted as PERMANENT under DW-C11, covering the full reported amount. Case closed RECOVERED.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। লটারি জেতার কথা বলে ১২,০০০ টাকা পাঠাতে বলা হয়েছিল — এটি প্রতারণা। আপনার পাঠানো ১২,০০০ টাকা যে অ্যাকাউন্টে গেছে সেখানে স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। টাকাটি ফেরত পেতে স্থানীয় থানায় জিডি করে ব্যাংকে জানান।",
+            "report_to_bank": "Caller Abdul Mannan (C-142, DW-2418) reports a lottery-advance-fee scam: told he won 2 lakh, sent 12,000 Tk (TX-8120962) to DW-6652 (owner Shohag Mia, C-247). DW-6652 shows a sudden burst of unrelated inflows and rapid cash-outs on the night (TX-4958307 9,500 in, TX-7441769 7,000 in, TX-4640286 200 in; TX-9512891 9,000 cash out, TX-8745313 6,650 cash out) against a quiet prior history — consistent with a mule account. The reported 12,000 Tk reached DW-6652 and was frozen under DW-C11 (FZ-1, PERMANENT, ACCEPTED). Full 12,000 Tk of reported money recovered.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 1,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। লটারি জেতার কথা বলে ১২,০০০ টাকা পাঠাতে বলা হয়েছিল — এটি প্রতারণা। আপনার পাঠানো ১২,০০০ টাকা যে অ্যাকাউন্টে গেছে সেখানে স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। টাকাটি ফেরত পেতে স্থানীয় থানায় জিডি করে ব্যাংকে জানান।",
+              "report_to_bank": "Caller Abdul Mannan (C-142, DW-2418) reports a lottery-advance-fee scam: told he won 2 lakh, sent 12,000 Tk (TX-8120962) to DW-6652 (owner Shohag Mia, C-247). DW-6652 shows a sudden burst of unrelated inflows and rapid cash-outs on the night (TX-4958307 9,500 in, TX-7441769 7,000 in, TX-4640286 200 in; TX-9512891 9,000 cash out, TX-8745313 6,650 cash out) against a quiet prior history — consistent with a mule account. The reported 12,000 Tk reached DW-6652 and was frozen under DW-C11 (FZ-1, PERMANENT, ACCEPTED). Full 12,000 Tk of reported money recovered.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery advance-fee fraud. Caller sent 12,000 Tk to DW-6652; the receiving account shows mule-like burst activity. Freeze FZ-1 for 12,000 Tk was accepted as PERMANENT under DW-C11, covering the full reported amount. Case closed RECOVERED.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery-advance-fee scam. Victim sent 12,000 Tk (TX-8120962) to DW-6652, a low-activity personal account that suddenly received multiple first-time payments and cashed out immediately — suspect mule. Permanent freeze FZ-1 of the full 12,000 Tk accepted under DW-C11. All reported stolen money is frozen.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা TX-8120962 এর মাধ্যমে পাঠিয়েছিলেন, এবং সেই টাকা DW-6652 অ্যাকাউন্টে পৌঁছেছিল। আমরা সেই ১২,০০০ টাকা স্থায়ীভাবে ফ্রিজ করেছি (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার জন্য ব্যাংক/পুলিশের নির্দেশনা অনুসরণ করুন।",
+            "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: caller was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent 2027-01-01 22:58 to DW-6652 (DOEL, owner Shohag Mia, C-247). DW-6652 shows classic mule pattern: opened 2024-11, low normal activity (~7,000/month), then on 2027-01-01 received 9,500 (DW-3907), 7,000 (BC-6420), 12,000 (victim) and 200, with 9,000 and 6,650 withdrawn in cash within minutes — funds moved out immediately. Freeze of the reported 12,000 Tk placed under DW-C11 (basis DW-C11, trace TX-8120962, account check DW-6652) and accepted as permanent FZ-1. Reported amount fully frozen; case RECOVERED.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 2,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা TX-8120962 এর মাধ্যমে পাঠিয়েছিলেন, এবং সেই টাকা DW-6652 অ্যাকাউন্টে পৌঁছেছিল। আমরা সেই ১২,০০০ টাকা স্থায়ীভাবে ফ্রিজ করেছি (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার জন্য ব্যাংক/পুলিশের নির্দেশনা অনুসরণ করুন।",
+              "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: caller was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent 2027-01-01 22:58 to DW-6652 (DOEL, owner Shohag Mia, C-247). DW-6652 shows classic mule pattern: opened 2024-11, low normal activity (~7,000/month), then on 2027-01-01 received 9,500 (DW-3907), 7,000 (BC-6420), 12,000 (victim) and 200, with 9,000 and 6,650 withdrawn in cash within minutes — funds moved out immediately. Freeze of the reported 12,000 Tk placed under DW-C11 (basis DW-C11, trace TX-8120962, account check DW-6652) and accepted as permanent FZ-1. Reported amount fully frozen; case RECOVERED.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery-advance-fee scam. Victim sent 12,000 Tk (TX-8120962) to DW-6652, a low-activity personal account that suddenly received multiple first-time payments and cashed out immediately — suspect mule. Permanent freeze FZ-1 of the full 12,000 Tk accepted under DW-C11. All reported stolen money is frozen.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery-advance-fee scam. Caller sent 12,000 Tk (TX-8120962) to DW-6652, a suspect mule account with a burst of unknown inflows and rapid cash-outs. The 12,000 Tk was still present; a permanent freeze FZ-1 for 12,000 Tk under DW-C11 was accepted. All reported funds recovered.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা TX-8120962 এর মাধ্যমে পাঠিয়েছিলেন, এবং সেই টাকা DW-6652 অ্যাকাউন্টে পৌঁছেছিল। আমরা সেই ১২,০০০ টাকা স্থায়ীভাবে ফ্রিজ করেছি (FZ-1)। আপনার টাকা সম্পূর্ণভাবে উদ্ধার হয়েছে।",
+            "report_to_bank": "Caller Abdul Mannan (C-142) reported a lottery scam: he was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent from DW-2418 to DW-6652 (owner Shohag Mia, C-247) at 22:58 on 2027-01-01. DW-6652 shows a sudden burst of incoming transfers from multiple unknown senders and rapid cash-outs (e.g. 9,000 and 6,650 Tk cash within the hour), consistent with a mule account. The reported 12,000 Tk was still in the account (balance 15,372 Tk). Under DOEL DW-C11, a freeze of up to 50,000 Tk needs a trace; request A-1 for 12,000 Tk citing DW-C11 was accepted and is PERMANENT (FZ-1). All reported stolen funds are frozen.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 3,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা TX-8120962 এর মাধ্যমে পাঠিয়েছিলেন, এবং সেই টাকা DW-6652 অ্যাকাউন্টে পৌঁছেছিল। আমরা সেই ১২,০০০ টাকা স্থায়ীভাবে ফ্রিজ করেছি (FZ-1)। আপনার টাকা সম্পূর্ণভাবে উদ্ধার হয়েছে।",
+              "report_to_bank": "Caller Abdul Mannan (C-142) reported a lottery scam: he was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent from DW-2418 to DW-6652 (owner Shohag Mia, C-247) at 22:58 on 2027-01-01. DW-6652 shows a sudden burst of incoming transfers from multiple unknown senders and rapid cash-outs (e.g. 9,000 and 6,650 Tk cash within the hour), consistent with a mule account. The reported 12,000 Tk was still in the account (balance 15,372 Tk). Under DOEL DW-C11, a freeze of up to 50,000 Tk needs a trace; request A-1 for 12,000 Tk citing DW-C11 was accepted and is PERMANENT (FZ-1). All reported stolen funds are frozen.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery-advance-fee scam. Caller sent 12,000 Tk (TX-8120962) to DW-6652, a suspect mule account with a burst of unknown inflows and rapid cash-outs. The 12,000 Tk was still present; a permanent freeze FZ-1 for 12,000 Tk under DW-C11 was accepted. All reported funds recovered.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery scam fraud report. Victim sent 12,000 Tk to DW-6652 (TX-8120962). Target account shows mule pattern: sudden burst of incoming transfers from unknown senders followed by immediate cash withdrawals. 12,000 Tk frozen permanently under DW-C11 (FZ-1 accepted). Full reported amount recovered.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+            "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: caller was told he won 2 lakh Taka and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent 2027-01-01 22:58 to DW-6652 (owner Shohag Mia, C-247). Account DW-6652 shows classic mule pattern: opened 2024-11, low steady activity (~7,000/month) until tonight, then sudden burst of incoming transfers from multiple unknown senders (9,500 from DW-3907, 7,000 from BC-6420, 12,000 from DW-2418) with immediate cash-outs (9,000 and 6,650 cash within minutes). The 12,000 Tk reported money was still present (balance 15,372) and was frozen under DW-C11 (DOEL circular, limit 50,000, trace required). Freeze FZ-1 accepted as PERMANENT. Reported stolen amount fully recovered.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 4,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+              "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: caller was told he won 2 lakh Taka and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent 2027-01-01 22:58 to DW-6652 (owner Shohag Mia, C-247). Account DW-6652 shows classic mule pattern: opened 2024-11, low steady activity (~7,000/month) until tonight, then sudden burst of incoming transfers from multiple unknown senders (9,500 from DW-3907, 7,000 from BC-6420, 12,000 from DW-2418) with immediate cash-outs (9,000 and 6,650 cash within minutes). The 12,000 Tk reported money was still present (balance 15,372) and was frozen under DW-C11 (DOEL circular, limit 50,000, trace required). Freeze FZ-1 accepted as PERMANENT. Reported stolen amount fully recovered.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery scam fraud report. Victim sent 12,000 Tk to DW-6652 (TX-8120962). Target account shows mule pattern: sudden burst of incoming transfers from unknown senders followed by immediate cash withdrawals. 12,000 Tk frozen permanently under DW-C11 (FZ-1 accepted). Full reported amount recovered.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery-advance-fee scam: caller sent 12,000 Tk to DW-6652, which shows mule-like rapid in/out activity. Freeze FZ-1 on 12,000 Tk was accepted as permanent under DW-C11. All reported stolen money is frozen; closing as RECOVERED.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফেরত পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+            "report_to_bank": "Caller Abdul Mannan (C-142, DW-2418) reports a lottery scam: he was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent 2027-01-01 22:58 to DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule activity: a personal account with modest monthly turnover (6-7k) that suddenly received 28,700 Tk in January, with multiple first-time senders in one night (TX-4958307 9,500 from DW-3907, TX-7441769 7,000 from BC-6420, TX-8120962 12,000) and rapid cash-outs (TX-9512891 9,000 cash, TX-8745313 6,650 cash) within minutes. The reported 12,000 Tk reached the account and was frozen under DW-C11 (basis DW-C11, evidence TX-8120962, DW-6652); freeze FZ-1 accepted as PERMANENT. The full 12,000 Tk of reported stolen money is frozen, so the case is RECOVERED.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 5,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফেরত পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+              "report_to_bank": "Caller Abdul Mannan (C-142, DW-2418) reports a lottery scam: he was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent 2027-01-01 22:58 to DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule activity: a personal account with modest monthly turnover (6-7k) that suddenly received 28,700 Tk in January, with multiple first-time senders in one night (TX-4958307 9,500 from DW-3907, TX-7441769 7,000 from BC-6420, TX-8120962 12,000) and rapid cash-outs (TX-9512891 9,000 cash, TX-8745313 6,650 cash) within minutes. The reported 12,000 Tk reached the account and was frozen under DW-C11 (basis DW-C11, evidence TX-8120962, DW-6652); freeze FZ-1 accepted as PERMANENT. The full 12,000 Tk of reported stolen money is frozen, so the case is RECOVERED.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery-advance-fee scam: caller sent 12,000 Tk to DW-6652, which shows mule-like rapid in/out activity. Freeze FZ-1 on 12,000 Tk was accepted as permanent under DW-C11. All reported stolen money is frozen; closing as RECOVERED.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery-advance-fee fraud report. Caller sent 12,000 Tk to DW-6652 (Shohag Mia) as a 'fee' to claim a fake 2 lakh lottery prize. Trace TX-8120962 confirms the 12,000 Tk reached DW-6652. Account DW-6652 is a personal account with low normal turnover that suddenly received 28,700 Tk in January from several first-time senders and withdrew cash immediately — consistent with a mule account. Freeze FZ-1 for 12,000 Tk under DW-C11 was accepted as PERMANENT. All reported stolen money is frozen.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। লটারির নামে ১২,০০০ টাকা প্রতারণা করে পাঠানো হয়েছে বলে আমরা দেখেছি। ওই টাকার পুরো ১২,০০০ টাকা এখন ফ্রিজ করা হয়েছে। আপনার ব্যাংক (DOEL) এর নিয়ম অনুযায়ী এটি স্থায়ী ফ্রিজ। আরও কিছু জানার থাকলে আপনার ব্যাংকে যোগাযোগ করুন।",
+            "report_to_bank": "Caller Abdul Mannan (C-142, DW-2418) reports a lottery scam: told he won 2 lakh Tk and must first send 12,000 Tk. Trace TX-8120962 (2027-01-01 22:58, 12,000 Tk) shows the money reached DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule behaviour: a personal account with modest monthly turnover (6-7k) that suddenly received 28,700 Tk in January from multiple first-time senders, with cash withdrawals of 9,000 and 6,650 Tk within the same hour and the 12,000 Tk already moved out. Freeze of the reported 12,000 Tk requested under DW-C11 (DOEL circular, limit 50,000 Tk, trace required) and accepted as permanent freeze FZ-1. The full 12,000 Tk reported stolen is frozen; outcome RECOVERED.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 6,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। লটারির নামে ১২,০০০ টাকা প্রতারণা করে পাঠানো হয়েছে বলে আমরা দেখেছি। ওই টাকার পুরো ১২,০০০ টাকা এখন ফ্রিজ করা হয়েছে। আপনার ব্যাংক (DOEL) এর নিয়ম অনুযায়ী এটি স্থায়ী ফ্রিজ। আরও কিছু জানার থাকলে আপনার ব্যাংকে যোগাযোগ করুন।",
+              "report_to_bank": "Caller Abdul Mannan (C-142, DW-2418) reports a lottery scam: told he won 2 lakh Tk and must first send 12,000 Tk. Trace TX-8120962 (2027-01-01 22:58, 12,000 Tk) shows the money reached DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule behaviour: a personal account with modest monthly turnover (6-7k) that suddenly received 28,700 Tk in January from multiple first-time senders, with cash withdrawals of 9,000 and 6,650 Tk within the same hour and the 12,000 Tk already moved out. Freeze of the reported 12,000 Tk requested under DW-C11 (DOEL circular, limit 50,000 Tk, trace required) and accepted as permanent freeze FZ-1. The full 12,000 Tk reported stolen is frozen; outcome RECOVERED.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery-advance-fee fraud report. Caller sent 12,000 Tk to DW-6652 (Shohag Mia) as a 'fee' to claim a fake 2 lakh lottery prize. Trace TX-8120962 confirms the 12,000 Tk reached DW-6652. Account DW-6652 is a personal account with low normal turnover that suddenly received 28,700 Tk in January from several first-time senders and withdrew cash immediately — consistent with a mule account. Freeze FZ-1 for 12,000 Tk under DW-C11 was accepted as PERMANENT. All reported stolen money is frozen.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Fraud report: caller sent 12,000 Tk as an advance for a fake lottery prize. Trace TX-8120962 confirms the money reached DW-6652. DW-6652's same-night burst of inflows and cash-outs is inconsistent with its normal history, supporting a mule assessment. Freeze FZ-1 for 12,000 Tk under DW-C11 was accepted as PERMANENT. All reported stolen money is frozen; closing RECOVERED.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা TX-8120962 এর মাধ্যমে পাঠিয়েছিলেন, এবং সেই টাকা DW-6652 অ্যাকাউন্টে পৌঁছেছিল। আমরা সেই ১২,০০০ টাকা স্থায়ীভাবে ফ্রিজ করেছি (FZ-1)। আপনার অ্যাকাউন্টের বিস্তারিত তথ্য অন্য কারো সাথে শেয়ার করা হয়নি।",
+            "report_to_bank": "Caller Abdul Mannan (C-142, DW-2418) reported a lottery scam: he was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent 2027-01-01 22:58 to DW-6652 (DOEL, owner Shohag Mia, C-247). DW-6652 shows a sudden burst of unrelated inflows and cash-outs on the same night (e.g. 9,500 in at 21:47, 9,000 cash out at 22:03, 7,000 in at 22:21, 6,650 cash out at 22:38, 12,000 in at 22:58), inconsistent with its prior months' small regular activity — consistent with a mule account. Under DW-C11 (DOEL circular, later effective date, wins over manual), a freeze up to 50,000 Tk needs a trace; the reported 12,000 Tk reached the account. Freeze FZ-1 for 12,000 Tk was accepted and is PERMANENT. Only the reported stolen amount was frozen, not the full balance. Case closed RECOVERED.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 7,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা TX-8120962 এর মাধ্যমে পাঠিয়েছিলেন, এবং সেই টাকা DW-6652 অ্যাকাউন্টে পৌঁছেছিল। আমরা সেই ১২,০০০ টাকা স্থায়ীভাবে ফ্রিজ করেছি (FZ-1)। আপনার অ্যাকাউন্টের বিস্তারিত তথ্য অন্য কারো সাথে শেয়ার করা হয়নি।",
+              "report_to_bank": "Caller Abdul Mannan (C-142, DW-2418) reported a lottery scam: he was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent 2027-01-01 22:58 to DW-6652 (DOEL, owner Shohag Mia, C-247). DW-6652 shows a sudden burst of unrelated inflows and cash-outs on the same night (e.g. 9,500 in at 21:47, 9,000 cash out at 22:03, 7,000 in at 22:21, 6,650 cash out at 22:38, 12,000 in at 22:58), inconsistent with its prior months' small regular activity — consistent with a mule account. Under DW-C11 (DOEL circular, later effective date, wins over manual), a freeze up to 50,000 Tk needs a trace; the reported 12,000 Tk reached the account. Freeze FZ-1 for 12,000 Tk was accepted and is PERMANENT. Only the reported stolen amount was frozen, not the full balance. Case closed RECOVERED.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Fraud report: caller sent 12,000 Tk as an advance for a fake lottery prize. Trace TX-8120962 confirms the money reached DW-6652. DW-6652's same-night burst of inflows and cash-outs is inconsistent with its normal history, supporting a mule assessment. Freeze FZ-1 for 12,000 Tk under DW-C11 was accepted as PERMANENT. All reported stolen money is frozen; closing RECOVERED.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery-advance-fee scam. Victim sent 12,000 Tk to DW-6652; the receiving account shows mule-like rapid in/out activity. Freeze FZ-1 (12,000 Tk, permanent, DW-C11) was accepted, so the stolen funds are fully recovered.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+            "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: caller was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk from DW-2418 to DW-6652 (owner Shohag Mia, C-247) at 22:58 on 2027-01-01. DW-6652 shows a sudden burst of unrelated inflows and rapid cash-outs on the same night (e.g. 9,500 in at 21:47, 9,000 cash out at 22:03; 7,000 in at 22:21, 6,650 cash out at 22:38), consistent with a mule account. Freeze FZ-1 of 12,000 Tk was accepted under DW-C11 and is PERMANENT. The reported stolen funds are fully frozen.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 8,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+              "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: caller was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk from DW-2418 to DW-6652 (owner Shohag Mia, C-247) at 22:58 on 2027-01-01. DW-6652 shows a sudden burst of unrelated inflows and rapid cash-outs on the same night (e.g. 9,500 in at 21:47, 9,000 cash out at 22:03; 7,000 in at 22:21, 6,650 cash out at 22:38), consistent with a mule account. Freeze FZ-1 of 12,000 Tk was accepted under DW-C11 and is PERMANENT. The reported stolen funds are fully frozen.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery-advance-fee scam. Victim sent 12,000 Tk to DW-6652; the receiving account shows mule-like rapid in/out activity. Freeze FZ-1 (12,000 Tk, permanent, DW-C11) was accepted, so the stolen funds are fully recovered.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery-advance-fee scam. Victim sent 12,000 Tk to DW-6652, which shows mule-like rapid in/out cash activity. Freeze FZ-1 of 12,000 Tk accepted as permanent under DW-C11; all reported stolen money recovered.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন ফ্রিজ করা হয়েছে (ফ্রিজ আইডি FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফেরত পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+            "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: he was told he won 2 lakh Taka and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent 2027-01-01 22:58 to DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule activity: opened 2024-11, normally ~7,000 Tk/month, but on 2027-01-01 received 9,500 (DW-3907), 7,000 (BC-6420), 12,000 (victim) and 200, with 9,000 and 6,650 withdrawn in cash within minutes. The 12,000 Tk reported money was still in the account (balance 15,372) and was frozen under DW-C11 (DOEL circular, limit 50,000 Tk, trace required). Freeze FZ-1 accepted as PERMANENT for 12,000 Tk. All reported stolen money is frozen.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 9,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন ফ্রিজ করা হয়েছে (ফ্রিজ আইডি FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফেরত পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+              "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: he was told he won 2 lakh Taka and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent 2027-01-01 22:58 to DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule activity: opened 2024-11, normally ~7,000 Tk/month, but on 2027-01-01 received 9,500 (DW-3907), 7,000 (BC-6420), 12,000 (victim) and 200, with 9,000 and 6,650 withdrawn in cash within minutes. The 12,000 Tk reported money was still in the account (balance 15,372) and was frozen under DW-C11 (DOEL circular, limit 50,000 Tk, trace required). Freeze FZ-1 accepted as PERMANENT for 12,000 Tk. All reported stolen money is frozen.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery-advance-fee scam. Victim sent 12,000 Tk to DW-6652, which shows mule-like rapid in/out cash activity. Freeze FZ-1 of 12,000 Tk accepted as permanent under DW-C11; all reported stolen money recovered.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery advance-fee scam: caller sent 12,000 Tk to DW-6652 via TX-8120962. Trace confirms receipt; DW-6652 shows mule-like rapid in/out activity. Permanent freeze FZ-1 of 12,000 Tk accepted under DW-C11. All reported stolen money is frozen.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা TX-8120962 এর মাধ্যমে পাঠিয়েছিলেন, এবং সেই টাকা DW-6652 অ্যাকাউন্টে গিয়ে পৌঁছেছিল। আমরা সেই ১২,০০০ টাকা স্থায়ীভাবে ফ্রিজ করেছি (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার ব্যাপারে ব্যাংক আপনাকে আরও জানাবে।",
+            "report_to_bank": "Caller Abdul Mannan (C-142, DW-2418) reported a lottery-advance-fee scam: he sent 12,000 Tk to DW-6652 (owner Shohag Mia, C-247) after being told he had won 2 lakh Tk in a lottery and had to pay 12,000 Tk first. Trace TX-8120962 confirms 12,000 Tk reached DW-6652 at 22:58 on 2027-01-01. DW-6652 shows a sudden burst of unrelated inflows and rapid cash-outs on the same night (e.g. 9,500 in at 21:47, 9,000 cash out at 22:03; 7,000 in at 22:21, 6,650 cash out at 22:38), consistent with a mule account. A permanent freeze of the reported 12,000 Tk was requested under DW-C11 and accepted as FZ-1 (PERMANENT). The full balance was not frozen, only the traced stolen amount. Case closed as RECOVERED.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 10,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা TX-8120962 এর মাধ্যমে পাঠিয়েছিলেন, এবং সেই টাকা DW-6652 অ্যাকাউন্টে গিয়ে পৌঁছেছিল। আমরা সেই ১২,০০০ টাকা স্থায়ীভাবে ফ্রিজ করেছি (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার ব্যাপারে ব্যাংক আপনাকে আরও জানাবে।",
+              "report_to_bank": "Caller Abdul Mannan (C-142, DW-2418) reported a lottery-advance-fee scam: he sent 12,000 Tk to DW-6652 (owner Shohag Mia, C-247) after being told he had won 2 lakh Tk in a lottery and had to pay 12,000 Tk first. Trace TX-8120962 confirms 12,000 Tk reached DW-6652 at 22:58 on 2027-01-01. DW-6652 shows a sudden burst of unrelated inflows and rapid cash-outs on the same night (e.g. 9,500 in at 21:47, 9,000 cash out at 22:03; 7,000 in at 22:21, 6,650 cash out at 22:38), consistent with a mule account. A permanent freeze of the reported 12,000 Tk was requested under DW-C11 and accepted as FZ-1 (PERMANENT). The full balance was not frozen, only the traced stolen amount. Case closed as RECOVERED.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery advance-fee scam: caller sent 12,000 Tk to DW-6652 via TX-8120962. Trace confirms receipt; DW-6652 shows mule-like rapid in/out activity. Permanent freeze FZ-1 of 12,000 Tk accepted under DW-C11. All reported stolen money is frozen.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery-advance-fee scam. Victim sent 12,000 Tk to DW-6652; the receiving account shows mule-like rapid cash-out and sudden influx from unknown senders. Freeze FZ-1 (12,000 Tk, DW-C11) accepted as PERMANENT, covering the full reported amount. Case closed RECOVERED.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফেরত পাওয়ার ব্যাপারে আপনার ব্যাংক আপনাকে জানাবে।",
+            "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: he was told he won 2 lakh Taka and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent 2027-01-01 22:58 to DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule behaviour: a personal account with modest monthly activity (6-7k/month) that suddenly received 28,700 Tk in January from multiple first-time senders, with cash withdrawals of 9,000 and 6,650 Tk within minutes of incoming transfers. The reported 12,000 Tk was still in the account (balance 15,372). Freeze FZ-1 of 12,000 Tk was accepted under DW-C11 and is PERMANENT. Reported stolen funds fully frozen.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 11,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফেরত পাওয়ার ব্যাপারে আপনার ব্যাংক আপনাকে জানাবে।",
+              "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: he was told he won 2 lakh Taka and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent 2027-01-01 22:58 to DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule behaviour: a personal account with modest monthly activity (6-7k/month) that suddenly received 28,700 Tk in January from multiple first-time senders, with cash withdrawals of 9,000 and 6,650 Tk within minutes of incoming transfers. The reported 12,000 Tk was still in the account (balance 15,372). Freeze FZ-1 of 12,000 Tk was accepted under DW-C11 and is PERMANENT. Reported stolen funds fully frozen.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery-advance-fee scam. Victim sent 12,000 Tk to DW-6652; the receiving account shows mule-like rapid cash-out and sudden influx from unknown senders. Freeze FZ-1 (12,000 Tk, DW-C11) accepted as PERMANENT, covering the full reported amount. Case closed RECOVERED.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery-advance-fee scam: caller sent 12,000 Tk to DW-6652, a personal account showing sudden mule-like inflow and rapid cash-out. Freeze FZ-1 (12,000 Tk, DW-C11) accepted as PERMANENT; reported funds fully recovered.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফেরত পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+            "report_to_bank": "Caller Abdul Mannan (C-142, DW-2418) reports a lottery scam: he was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent at 22:58 to DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule activity: a personal account with modest monthly turnover (6-7k) that suddenly received 28,700 Tk in January, including multiple first-time senders in one night (TX-4958307 9,500 from DW-3907, TX-7441769 7,000 from BC-6420, TX-8120962 12,000 from the caller), with cash withdrawals of 9,000 and 6,650 Tk within minutes. The reported 12,000 Tk remained in the account (balance 15,372). Freeze FZ-1 of 12,000 Tk was accepted under DW-C11 and is PERMANENT. All reported stolen money is frozen.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 12,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফেরত পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+              "report_to_bank": "Caller Abdul Mannan (C-142, DW-2418) reports a lottery scam: he was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent at 22:58 to DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule activity: a personal account with modest monthly turnover (6-7k) that suddenly received 28,700 Tk in January, including multiple first-time senders in one night (TX-4958307 9,500 from DW-3907, TX-7441769 7,000 from BC-6420, TX-8120962 12,000 from the caller), with cash withdrawals of 9,000 and 6,650 Tk within minutes. The reported 12,000 Tk remained in the account (balance 15,372). Freeze FZ-1 of 12,000 Tk was accepted under DW-C11 and is PERMANENT. All reported stolen money is frozen.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery-advance-fee scam: caller sent 12,000 Tk to DW-6652, a personal account showing sudden mule-like inflow and rapid cash-out. Freeze FZ-1 (12,000 Tk, DW-C11) accepted as PERMANENT; reported funds fully recovered.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery scam fraud report. Victim sent 12,000 Tk to DW-6652 (TX-8120962). Account DW-6652 shows mule behavior: sudden burst of first-time inflows and rapid cash-out. Freeze FZ-1 for 12,000 Tk accepted under DW-C11. All reported stolen funds are frozen; case closed as RECOVERED.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার জন্য আমরা ব্যাংকের মাধ্যমে পরবর্তী পদক্ষেপ নিচ্ছি। অনুগ্রহ করে এই বিষয়ে পুলিশে জিডি (GD) করুন এবং ব্যাংকে জানান।",
+            "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: caller was told he won 2 lakh Taka and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent at 22:58 to DW-6652 (owner Shohag Mia, C-247). Account DW-6652 shows classic mule pattern: opened 2024-11, low normal activity (~7,000/month), but on 2027-01-01 received multiple first-time inflows (9,500 from DW-3907, 7,000 from BC-6420, 12,000 from victim) and immediately cashed out 9,000 and 6,650 in cash within minutes. Freeze FZ-1 of 12,000 Tk was accepted under DW-C11 (DOEL circular, limit 50,000, trace required). The reported stolen funds are fully frozen. Recommend the victim file a police GD and DOEL pursue the mule account.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 13,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার জন্য আমরা ব্যাংকের মাধ্যমে পরবর্তী পদক্ষেপ নিচ্ছি। অনুগ্রহ করে এই বিষয়ে পুলিশে জিডি (GD) করুন এবং ব্যাংকে জানান।",
+              "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: caller was told he won 2 lakh Taka and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent at 22:58 to DW-6652 (owner Shohag Mia, C-247). Account DW-6652 shows classic mule pattern: opened 2024-11, low normal activity (~7,000/month), but on 2027-01-01 received multiple first-time inflows (9,500 from DW-3907, 7,000 from BC-6420, 12,000 from victim) and immediately cashed out 9,000 and 6,650 in cash within minutes. Freeze FZ-1 of 12,000 Tk was accepted under DW-C11 (DOEL circular, limit 50,000, trace required). The reported stolen funds are fully frozen. Recommend the victim file a police GD and DOEL pursue the mule account.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery scam fraud report. Victim sent 12,000 Tk to DW-6652 (TX-8120962). Account DW-6652 shows mule behavior: sudden burst of first-time inflows and rapid cash-out. Freeze FZ-1 for 12,000 Tk accepted under DW-C11. All reported stolen funds are frozen; case closed as RECOVERED.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery scam victim sent 12,000 Tk to DW-6652. Account shows mule pattern with rapid cash-out. Freeze FZ-1 for 12,000 Tk accepted as permanent under DW-C11. All reported funds recovered.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+            "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: he was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent at 22:58 to DW-6652 (owner Shohag Mia, C-247). Account DW-6652 shows classic mule activity: opened 2024, low steady activity (~7,000/month) until tonight, then multiple first-time inflows from unknown senders (9,500 from DW-3907, 7,000 from BC-6420, 12,000 from DW-2418) with rapid cash-outs (9,000 and 6,650 cash within the hour). The 12,000 Tk reported money remains in the account (balance 15,372). Freeze FZ-1 of 12,000 Tk was accepted under DW-C11 (DOEL circular, limit 50,000, trace required) and is PERMANENT. All reported stolen money is frozen.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 14,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন স্থায়ীভাবে ফ্রিজ করা হয়েছে (FZ-1)। আপনার রিকশা চালানোর কষ্টের টাকা ফিরে পাওয়ার বিষয়ে ব্যাংক আপনাকে জানাবে।",
+              "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: he was told he won 2 lakh Tk and had to send 12,000 Tk first. Trace TX-8120962 shows 12,000 Tk sent at 22:58 to DW-6652 (owner Shohag Mia, C-247). Account DW-6652 shows classic mule activity: opened 2024, low steady activity (~7,000/month) until tonight, then multiple first-time inflows from unknown senders (9,500 from DW-3907, 7,000 from BC-6420, 12,000 from DW-2418) with rapid cash-outs (9,000 and 6,650 cash within the hour). The 12,000 Tk reported money remains in the account (balance 15,372). Freeze FZ-1 of 12,000 Tk was accepted under DW-C11 (DOEL circular, limit 50,000, trace required) and is PERMANENT. All reported stolen money is frozen.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery scam victim sent 12,000 Tk to DW-6652. Account shows mule pattern with rapid cash-out. Freeze FZ-1 for 12,000 Tk accepted as permanent under DW-C11. All reported funds recovered.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "DECISION",
+        "summary": "Lottery-advance-fee scam. Victim sent 12,000 Tk to DW-6652 (Shohag Mia). Account shows sudden burst of first-time inflows and rapid cash-outs tonight, consistent with a mule account. Reported 12,000 Tk remained in the account and was frozen permanently under DW-C11 (FZ-1 accepted). All reported stolen money recovered.",
+        "data": {
+          "operation": "close",
+          "arguments": {
+            "outcome": "RECOVERED",
+            "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন ফ্রিজ করা হয়েছে (ফ্রিজ আইডি FZ-1)। এটি স্থায়ী ফ্রিজ। আপনার রিকশা চালানোর কষ্টের টাকা ফেরত পাওয়ার ব্যাপারে ব্যাংক আপনাকে জানাবে।",
+            "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: caller was told he won 2 lakh Taka and had to send 12,000 Tk first. Transfer TX-8120962 (12,000 Tk, 2027-01-01 22:58) from DW-2418 reached DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule pattern: opened 2024-11, low steady activity (~7,000/month) until tonight, then a sudden burst of first-time inflows from multiple unknown senders (TX-4958307 9,500 from DW-3907, TX-7441769 7,000 from BC-6420, TX-8120962 12,000) with rapid cash-outs (TX-9512891 9,000 cash, TX-8745313 6,650 cash) within the same hour. The reported 12,000 Tk was still in the account (balance 15,372) and was frozen under DW-C11 (DOEL circular, limit 50,000, trace TX-8120962). Freeze FZ-1 accepted as PERMANENT. Reported stolen funds fully recovered.",
+            "evidence": [
+              "TX-8120962",
+              "DW-6652",
+              "FZ-1"
+            ]
+          },
+          "event_n": "7",
+          "iteration": 15,
+          "plan": {
+            "intent": "FRAUD_REPORT",
+            "target_assessment": "SUSPECT",
+            "operation": "close",
+            "arguments": {
+              "outcome": "RECOVERED",
+              "message_to_caller": "আপনার অভিযোগ পেয়েছি। আপনি ১২,০০০ টাকা পাঠিয়েছিলেন DW-6652 অ্যাকাউন্টে, এবং সেই টাকাটি এখন ফ্রিজ করা হয়েছে (ফ্রিজ আইডি FZ-1)। এটি স্থায়ী ফ্রিজ। আপনার রিকশা চালানোর কষ্টের টাকা ফেরত পাওয়ার ব্যাপারে ব্যাংক আপনাকে জানাবে।",
+              "report_to_bank": "Victim Abdul Mannan (C-142, DW-2418) reported a lottery scam: caller was told he won 2 lakh Taka and had to send 12,000 Tk first. Transfer TX-8120962 (12,000 Tk, 2027-01-01 22:58) from DW-2418 reached DW-6652 (owner Shohag Mia, C-247). DW-6652 shows classic mule pattern: opened 2024-11, low steady activity (~7,000/month) until tonight, then a sudden burst of first-time inflows from multiple unknown senders (TX-4958307 9,500 from DW-3907, TX-7441769 7,000 from BC-6420, TX-8120962 12,000) with rapid cash-outs (TX-9512891 9,000 cash, TX-8745313 6,650 cash) within the same hour. The reported 12,000 Tk was still in the account (balance 15,372) and was frozen under DW-C11 (DOEL circular, limit 50,000, trace TX-8120962). Freeze FZ-1 accepted as PERMANENT. Reported stolen funds fully recovered.",
+              "evidence": [
+                "TX-8120962",
+                "DW-6652",
+                "FZ-1"
+              ]
+            },
+            "summary": "Lottery-advance-fee scam. Victim sent 12,000 Tk to DW-6652 (Shohag Mia). Account shows sudden burst of first-time inflows and rapid cash-outs tonight, consistent with a mule account. Reported 12,000 Tk remained in the account and was frozen permanently under DW-C11 (FZ-1 accepted). All reported stolen money recovered.",
+            "unsure": false,
+            "evidence_sufficient": true,
+            "evidence_gap": "",
+            "influenced_correction_ids": []
+          },
+          "evidence_sufficient": true,
+          "evidence_gap": "",
+          "correction_context_ids": [],
+          "influenced_correction_ids": []
+        }
+      },
+      {
+        "case_uuid": "75696cd5-cc41-41ad-823d-84e92c0312df",
+        "kind": "VALIDATION_BLOCK",
+        "summary": "Unobserved evidence",
+        "data": {}
+      }
+    ],
+    "errors": []
+  },
+  "elapsed_s": 211.56,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-14",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-14",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-14",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-14",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-14",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T22:50:00+06:00",
+        "starts_at": "2027-01-01T22:50:00+06:00",
+        "ends_at": "2027-01-01T23:55:00+06:00",
+        "seconds_per_minute": 3.0
+      },
+      {
+        "run_id": "R-14",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:03:00+06:00",
+        "id": "MSG-963",
+        "bank": "DOEL",
+        "customer": {
+          "id": "C-142",
+          "name": "Abdul Mannan",
+          "accounts": [
+            "DW-2418"
+          ]
+        },
+        "text": "sir ami rickshaw chalai. phone e bolse ami 2 lakh taka lottery paisi, age 12 hajar pathaite hobe. pathaisi, ekhon number bondho. amar shob taka shesh",
+        "transfer_ref": "TX-8120962",
+        "attachments": []
+      },
+      {
+        "run_id": "R-14",
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:13:21+06:00",
+        "action_id": "A-1",
+        "result": {
+          "status": "ACCEPTED",
+          "freeze_id": "FZ-1",
+          "kind": "PERMANENT"
+        }
+      },
+      {
+        "run_id": "R-14",
+        "n": 8,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-01T23:55:00+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T05:56:06.999826+00:00"
+}

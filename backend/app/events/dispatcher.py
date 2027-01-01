@@ -107,7 +107,8 @@ async def handle(run_uuid, payload, graph):
                     db.add(freeze)
                 if freeze:
                     freeze.status = "RELEASED" if action.payload["type"] == "RELEASE_FREEZE" else "ACTIVE"
-                    freeze.kind = result.get("kind", freeze.kind)
+                    if result.get("kind") is not None:
+                        freeze.kind = result["kind"]
                     freeze.basis = action.payload.get("basis", freeze.basis)
                     freeze.expires_at = (
                         datetime.fromisoformat(result["expires_at"]) if result.get("expires_at") else None

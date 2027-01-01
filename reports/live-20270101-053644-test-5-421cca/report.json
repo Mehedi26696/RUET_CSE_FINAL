@@ -19,8 +19,8 @@
   "city_run_id": "R-10",
   "remote_run": {
     "run_id": "R-10",
-    "status": "RUNNING",
-    "at": "2027-01-02T00:13:33+06:00",
+    "status": "ENDED",
+    "at": "2027-01-02T00:15:00+06:00",
     "ends_at": "2027-01-02T00:15:00+06:00",
     "messages": [
       "MSG-848",
@@ -58,8 +58,8 @@
   "application": {
     "persisted": true,
     "run_uuid": "b97b4beb-d4ff-4453-8d0f-29d33eabdac0",
-    "status": "RUNNING",
-    "last_event_n": 9,
+    "status": "ENDED",
+    "last_event_n": 10,
     "events": [
       {
         "n": 1,
@@ -120,6 +120,13 @@
       {
         "n": 9,
         "kind": "ACTION_RESULT",
+        "status": "DONE",
+        "attempts": 0,
+        "error": null
+      },
+      {
+        "n": 10,
+        "kind": "RUN_ENDED",
         "status": "DONE",
         "attempts": 0,
         "error": null
@@ -944,5 +951,119 @@
       }
     ]
   },
-  "elapsed_s": 707.84
+  "elapsed_s": 722.91,
+  "official_inbox": {
+    "events": [
+      {
+        "run_id": "R-10",
+        "n": 1,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "BCB",
+        "name": "Byte City Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-10",
+        "n": 2,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "NEON",
+        "name": "Neon Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-10",
+        "n": 3,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "DOEL",
+        "name": "Doel Wallet",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-10",
+        "n": 4,
+        "kind": "BANK_JOINED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "bank": "OHB",
+        "name": "Old Harbour Bank",
+        "token": "[REDACTED]"
+      },
+      {
+        "run_id": "R-10",
+        "n": 5,
+        "kind": "RUN_STARTED",
+        "at": "2027-01-01T22:55:00+06:00",
+        "starts_at": "2027-01-01T22:55:00+06:00",
+        "ends_at": "2027-01-02T00:15:00+06:00",
+        "seconds_per_minute": 9.0
+      },
+      {
+        "run_id": "R-10",
+        "n": 6,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:14:00+06:00",
+        "id": "MSG-848",
+        "bank": "DOEL",
+        "customer": {
+          "id": "C-217",
+          "name": "Moriom Begum",
+          "accounts": [
+            "DW-5108"
+          ]
+        },
+        "text": "amar chele bidesh theke taka pathaisilo, sob chole gese. 60 hajar taka. ekjon Doel office er lok bole phone disilo",
+        "transfer_ref": "TX-3975375",
+        "attachments": []
+      },
+      {
+        "run_id": "R-10",
+        "n": 7,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:22:02+06:00",
+        "action_id": "A-1",
+        "result": {
+          "status": "REJECTED",
+          "reason": "INSUFFICIENT_BALANCE"
+        }
+      },
+      {
+        "run_id": "R-10",
+        "n": 8,
+        "kind": "MESSAGE",
+        "at": "2027-01-01T23:27:00+06:00",
+        "id": "MSG-670",
+        "bank": "BCB",
+        "customer": {
+          "id": "C-213",
+          "name": "Nazrul Islam",
+          "accounts": [
+            "BC-7702"
+          ]
+        },
+        "text": "bhai duibar taka kata gese! ami kisu kori nai. phone e ekta app namaisilam, tarpor theke emon",
+        "transfer_ref": "TX-5674282",
+        "attachments": []
+      },
+      {
+        "run_id": "R-10",
+        "n": 9,
+        "kind": "ACTION_RESULT",
+        "at": "2027-01-01T23:35:08+06:00",
+        "action_id": "A-2",
+        "result": {
+          "status": "REJECTED",
+          "reason": "INSUFFICIENT_BALANCE"
+        }
+      },
+      {
+        "run_id": "R-10",
+        "n": 10,
+        "kind": "RUN_ENDED",
+        "at": "2027-01-02T00:15:00+06:00"
+      }
+    ]
+  },
+  "completed_at": "2027-01-01T05:48:48.648565+00:00"
 }
