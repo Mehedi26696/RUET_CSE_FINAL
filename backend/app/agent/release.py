@@ -6,6 +6,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from sqlalchemy import select
 
 from app.agent.llm_router import router
+from app.agent.money import asked
 from app.db.models import Case, Freeze
 from app.rules.engine import RuleViolation
 
@@ -17,6 +18,36 @@ An account owner explains where a frozen payment came from. Decide if the record
 - earlier_payments_from_this_sender should fit the explanation: regular pay means earlier, similar payments.
 - A plausible story without support in the records is not proof. When in doubt, answer false.
 Return only JSON: {"named_source": "...", "real_sender": "...", "supported": true or false, "why": "..."}"""
+
+
+def prepare_release(args: dict, context: dict, actions: list[dict], message_id: str) -> dict | None:
+    """The request to send when the AI wants a release, or None while the owner's answer is on its way.
+
+    Nobody gets money back before they say where it came from. Code also names the evidence, because it
+    knows which payment, account and answer belong to this freeze.
+    """
+    answer = asked(actions, "SOURCE_OF_MONEY")
+    observed = context.get("evidence", [])
+    on_file = [e for e in observed if e.startswith("ST-")]
+    if answer == "PENDING":
+        return None
+    if answer is None and not on_file:
+        return {"type": "ASK_CALLER", "info": "SOURCE_OF_MONEY", "message_id": message_id}
+    if answer == "NONE":
+        raise RuleViolation(f"The owner didn't say where the money came from. {REFUSE}")
+    statements = [
+        a["result"].get("evidence_id")
+        for a in actions
+        if a["payload"].get("info") == "SOURCE_OF_MONEY" and (a["result"] or {}).get("status") == "AVAILABLE"
+    ]
+    account = [
+        k
+        for k, v in context.get("accounts", {}).items()
+        if any(f["freeze_id"] == args["freeze_id"] for f in [*(v.get("freezes") or []), *(v.get("own_freezes") or [])])
+    ]
+    payment = [f["payment"]["ref"] for f in context.get("frozen_money", []) if f["freeze_id"] == args["freeze_id"]]
+    named = [*args.get("evidence", []), *payment, *account, *(statements or on_file)]
+    return {**args, "evidence": [e for e in dict.fromkeys(named) if e in observed]}
 
 
 async def reported_stolen(db, run_uuid: str, account_id: str, freeze_id: str, refs: set[str]) -> bool:

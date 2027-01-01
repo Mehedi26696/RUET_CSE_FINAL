@@ -48,7 +48,7 @@ async def lifespan(app):
     await engine.dispose()
 
 
-app = FastAPI(title="Golden Hour", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Apricot", version="0.1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings().cors_origins,

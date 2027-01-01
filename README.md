@@ -1,4 +1,4 @@
-# Golden Hour
+# Apricot
 
 Autonomous Byte City fraud investigation middleware, with an administrator workspace and a bank officer portal. The supplied [PRD](golden_hour_prd.md), [build prompt](golden_hour_build_prompt.md), [OpenAPI](openapi.json), bank documents and PDFs remain in the repository. Implementation progress and evidence are in [tracker.md](tracker.md).
 

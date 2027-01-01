@@ -49,6 +49,7 @@ BLOCKS = [
     ("number with no source", "A message to the caller had a number that no record supports, so it was rewritten"),
     ("names an account", "A message to the caller named someone else's account, so it was rewritten"),
     ("nobserved evidence", "The AI named evidence that isn't on file, so the step wasn't sent"),
+    ("These judgements are already saved", "This decision was already made, so nothing was sent again"),
     ("EVIDENCE_MISSING", "The bank needs more evidence for this request"),
     ("Already fetched", "The AI asked for a record that it already had"),
     ("This financial investigation needs", "The AI wanted to reply before it had the evidence, so it had to go on"),

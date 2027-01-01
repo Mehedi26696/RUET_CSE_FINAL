@@ -13,7 +13,7 @@ from app.agent.identity import verified_identity_factors
 from app.agent.llm_router import router
 from app.agent.pdf_ocr import extract
 from app.agent.prompts import SYSTEM
-from app.agent.release import guard_release
+from app.agent.release import guard_release, prepare_release
 from app.agent.retrieval import (
     core_documents,
     library,
@@ -401,6 +401,11 @@ async def investigate_step(state: State):
             }
             if on_trail - set(verdicts):
                 raise RuleViolation(f"Also judge these accounts: {sorted(on_trail - set(verdicts))}")
+            nothing_new = (
+                set(refs) == set(context.get("stolen_refs", []))
+                and verdicts == context.get("verdicts")
+                and set(context.get("reported_refs", [])) == set(context.get("considered_refs") or [])
+            )
             context.update(
                 intent="FRAUD_REPORT",
                 stolen_refs=refs,
@@ -413,6 +418,10 @@ async def investigate_step(state: State):
             from app.agent.casework import advance
 
             working = await advance(case.id, state["event"]) == "WORKING"
+            if nothing_new and not working:
+                raise RuleViolation(
+                    "These judgements are already saved and every request is finished. Do what next_step says."
+                )
             return {"iteration": state["iteration"] + 1, "done": working}
         if op == "link":
             from app.agent.casework import link_case
@@ -512,6 +521,24 @@ async def investigate_step(state: State):
                 raise RuleViolation("The action doesn't match the NewAction schema") from exc
             if args["type"] in ("REQUEST_FREEZE", "ESCALATE") and context.get("money_trail"):
                 raise RuleViolation("Use freeze_trail. Code writes the freeze requests and the escalation.")
+            if args["type"] == "RELEASE_FREEZE":
+                from app.agent.casework import action_rows, case_rows
+
+                sent = action_rows((await case_rows(db, case))[0])
+                args = prepare_release(args, context, sent, case.message_id)
+                if args is None:
+                    return {"iteration": state["iteration"] + 1, "done": True}
+                if args["type"] == "ASK_CALLER":
+                    plan.evidence_sufficient = False
+                    db.add(
+                        CaseStep(
+                            case_uuid=case.id,
+                            kind="PLAN",
+                            summary="Before a release, ask the owner where the money came from.",
+                            data={"requests": [args]},
+                        )
+                    )
+                    await db.commit()
             if args["type"] == "ASK_CALLER":
                 from app.agent.casework import action_rows, case_rows
                 from app.agent.money import asked

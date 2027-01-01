@@ -3,7 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 export const metadata: Metadata = {
-  title: "Golden Hour",
+  title: "Apricot",
   description:
     "Fraud response for the banks of Byte City",
 };

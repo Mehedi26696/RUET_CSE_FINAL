@@ -26,7 +26,15 @@ async def test_finished_run_stops_investigation_without_retrying(monkeypatch):
 
 @pytest.mark.skipif(not os.getenv("TEST_DATABASE"), reason="Requires migrated PostgreSQL")
 @pytest.mark.parametrize(
-    "scenario", ["merchant_history", "financial_reply", "duplicate_lookup", "external_release", "malformed_plan"]
+    "scenario",
+    [
+        "merchant_history",
+        "financial_reply",
+        "duplicate_lookup",
+        "external_release",
+        "malformed_plan",
+        "same_decision",
+    ],
 )
 async def test_investigation_guards(scenario, monkeypatch):
     run_id = str(uuid.uuid4())
@@ -59,6 +67,16 @@ async def test_investigation_guards(scenario, monkeypatch):
         "transfers": {"TX-fixture": {"ref": "TX-fixture", "to_account": account_id, "amount": 8000}},
         "observations": {},
     }
+    if scenario == "same_decision":
+        context.update(
+            stolen_refs=["TX-fixture"], verdicts={account_id: "SUSPECT"}, reported_refs=["TX-fixture"]
+        )
+        context.update(considered_refs=["TX-fixture"])
+
+        async def finished(*_):
+            return "FINISHED"
+
+        monkeypatch.setattr("app.agent.casework.advance", finished)
     if scenario == "duplicate_lookup":
         context["lookup_events"] = {f"account:{account_id}": "1"}
         context["observations"] = {f"account:{account_id}": account}
@@ -100,6 +118,11 @@ async def test_investigation_guards(scenario, monkeypatch):
             operation="reply",
             arguments={"message": "Where did this money come from?"},
             evidence_sufficient=False,
+        )
+    elif scenario == "same_decision":
+        plan.update(
+            operation="freeze_trail",
+            arguments={"stolen_refs": ["TX-fixture"], "verdicts": {account_id: "SUSPECT"}},
         )
     elif scenario == "duplicate_lookup":
         plan.update(
@@ -175,6 +198,7 @@ async def test_investigation_guards(scenario, monkeypatch):
                 "merchant_history": "CN-03",
                 "financial_reply": "ASK_CALLER",
                 "duplicate_lookup": "Already fetched",
+                "same_decision": "already saved",
             }[scenario]
             with pytest.raises(RuleViolation, match=expected):
                 await investigate_step(state)
